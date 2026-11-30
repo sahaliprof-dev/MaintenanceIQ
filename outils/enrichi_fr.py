@@ -100,3 +100,13 @@ CAS_TYPE = {
 "pompe-de-relevage-ne-demarre-plus": ("Le poste de relevage bloqué par des lingettes", "Une alarme de niveau haut sonne au poste de relevage d’un bâtiment. La roue de la pompe est entourée de lingettes. Après nettoyage, la pompe repart ; une affiche est posée dans les sanitaires.", "Les lingettes sont la première cause de panne des pompes de relevage."),
 "circulateur-chauffage-bloque": ("Les radiateurs froids du premier jour de chauffe", "Au premier jour de chauffe, la chaudière fonctionne mais les radiateurs restent froids. Le circulateur, immobile tout l’été, est grippé. Débloqué selon la notice du constructeur, il repart et le circuit est purgé.", "Après l’été, le circulateur est le premier suspect."),
 }
+
+# ---- Ajouts du 30/11/2026 ----
+REPERES.update({
+"onduleur-qui-bipe": [("Durée de vie courante d’une batterie d’onduleur","Souvent 3 à 5 ans selon le modèle et la température"),("Température conseillée du local","Autour de 20 à 25 °C ; la chaleur use la batterie beaucoup plus vite"),("Charge recommandée","Rester nettement sous la puissance nominale, souvent pas plus de 70 à 80 %")],
+"automate-defaut-intermittent": [("Tension d’alimentation 24 V DC admissible","Souvent de l’ordre de 20,4 à 28,8 V selon les constructeurs : voir la fiche technique"),("Écart entre câbles de commande et de puissance","Séparer les chemins ; à défaut, plusieurs dizaines de centimètres et croisements à angle droit"),("Température dans l’armoire","Souvent limitée à 40 à 55 °C selon les équipements")],
+})
+CAS_TYPE.update({
+"onduleur-qui-bipe": ("L’onduleur qui bipait « pour rien »", "Dans un petit atelier, l’onduleur du poste de supervision bipe de temps en temps depuis des semaines et personne n’y prête attention. Lors d’une coupure de courant, il s’éteint au bout de quelques secondes : sa batterie, âgée de plusieurs années dans un local très chaud, n’avait plus d’autonomie. Une batterie neuve et un local mieux ventilé règlent le problème.", "Un bip d’onduleur est un message : on le lit, on traite la cause, puis seulement on coupe l’alarme."),
+"automate-defaut-intermittent": ("Le défaut qui arrivait toujours vers 14 h", "Une ensacheuse s’arrête plusieurs fois par semaine sur un défaut de capteur qui disparaît au réarmement. Le carnet des défauts montre qu’ils arrivent l’après-midi, quand l’armoire est la plus chaude. La mesure du 24 V révèle une alimentation fatiguée dont la tension chute à chaud. Après son remplacement et le nettoyage du filtre de ventilation, les arrêts cessent.", "Sur un défaut intermittent, noter l’heure et les conditions de chaque arrêt vaut souvent mieux que des heures de recherche à l’aveugle."),
+})

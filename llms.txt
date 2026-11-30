@@ -116,6 +116,8 @@ Contact : sahali.prof@gmail.com · WhatsApp +33 6 98 71 18 48
 - [Groupe de sécurité qui goutte : normal ou pas ?](https://www.maintenanceiq.fr/fiches/groupe-de-securite-chauffe-eau-qui-goutte/): Le groupe de sécurité du chauffe-eau goutte pendant la chauffe ou coule en continu ? Ce qui est normal, ce qui ne l’est pas, et quoi faire.
 - [Pompe de relevage en panne : vérifications](https://www.maintenanceiq.fr/fiches/pompe-de-relevage-ne-demarre-plus/): Le poste de relevage se remplit et la pompe ne part plus ? Flotteur coincé, alimentation, roue bouchée, clapet : les vérifications avant le débordement.
 - [Circulateur de chauffage bloqué : causes](https://www.maintenanceiq.fr/fiches/circulateur-chauffage-bloque/): Radiateurs froids alors que la chaudière chauffe ? Circulateur grippé après l’été, air dans le circuit, vitesse : les vérifications et le déblocage.
+- [Onduleur qui bipe : causes et que faire](https://www.maintenanceiq.fr/fiches/onduleur-qui-bipe/): Votre onduleur (ASI) bipe ou affiche un voyant rouge ? Coupure secteur, surcharge, batterie usée, surchauffe : lire l’alarme et réagir dans l’ordre.
+- [Automate en défaut intermittent : méthode](https://www.maintenanceiq.fr/fiches/automate-defaut-intermittent/): Une machine s’arrête au hasard sur un défaut automate qui disparaît au réarmement ? Alimentation, connectique, capteurs, CEM : la méthode pour le trouver.
 
 ## Méthodes (FR)
 - [Types de maintenance : corrective, préventive…](https://www.maintenanceiq.fr/methodes/types-de-maintenance/): Corrective, préventive systématique, conditionnelle, prévisionnelle : définitions, avantages, limites et comment les combiner sur un petit site.
@@ -128,6 +130,7 @@ Contact : sahali.prof@gmail.com · WhatsApp +33 6 98 71 18 48
 - [TPM et TRS : principes et calcul](https://www.maintenanceiq.fr/methodes/tpm-et-trs/): La TPM (maintenance productive totale), la maintenance autonome des opérateurs et le calcul du TRS (disponibilité × performance × qualité), avec exemple.
 - [Gestion des pièces de rechange : méthode](https://www.maintenanceiq.fr/methodes/gestion-des-pieces-de-rechange/): Quelles pièces garder en stock, comment calculer le point de commande et le stock de sécurité, surtout sur un site éloigné des fournisseurs.
 - [Consignation des machines : les étapes clés](https://www.maintenanceiq.fr/methodes/consignation-securite-des-interventions/): Séparer, condamner, identifier, vérifier, dissiper les énergies : les étapes de la consignation avant d’intervenir sur une machine, et qui peut le faire.
+- [Lubrification des machines : méthode simple](https://www.maintenanceiq.fr/methodes/lubrification-des-machines/): Graissage des roulements, huile des réducteurs, propreté, fréquences : organiser la lubrification d’un site pour éviter les pannes les plus courantes.
 
 ## Guides (EN)
 - [Pump making a gravel noise: cavitation](https://www.maintenanceiq.fr/en/guides/pump-cavitation/): Gravel noise, vibration, falling flow: how to recognise cavitation in a centrifugal pump, what to check and what to do before it breaks.
@@ -139,12 +142,15 @@ Contact : sahali.prof@gmail.com · WhatsApp +33 6 98 71 18 48
 - [Reading a vibration spectrum: typical faults](https://www.maintenanceiq.fr/en/guides/reading-a-vibration-spectrum/): Unbalance at 1×, misalignment at 1× and 2× axial, looseness, bearing defects: how to recognise common faults on an FFT spectrum.
 - [Air conditioner leaking water: causes](https://www.maintenanceiq.fr/en/guides/air-conditioner-leaking-water/): Water dripping from the indoor unit? Blocked condensate drain, failed condensate pump, dirty filters causing ice: the causes and what to do.
 - [RCD keeps tripping: how to find the fault](https://www.maintenanceiq.fr/en/guides/rcd-keeps-tripping/): A tripping RCD (or GFCI) means current is leaking to earth. How to isolate the faulty circuit or appliance, and what needs an electrician.
+- [Pump will not prime: causes and fixes](https://www.maintenanceiq.fr/en/guides/pump-will-not-prime/): The motor runs but the pump delivers nothing? Air leak on the suction side, foot valve, empty casing: the checks, in order, to get it primed again.
+- [Motor hums but won’t start: causes](https://www.maintenanceiq.fr/en/guides/motor-hums-but-will-not-start/): The motor hums without turning? Missing phase, capacitor, locked rotor, seized bearing: how to find the cause without burning the winding.
 - [Types of maintenance explained](https://www.maintenanceiq.fr/en/methods/types-of-maintenance/): Corrective, time-based preventive, condition-based and predictive maintenance: definitions, pros, limits and how to combine them on a small site.
 - [The P-F curve and P-F interval explained](https://www.maintenanceiq.fr/en/methods/p-f-curve/): Point P (detectable defect), point F (failure) and the P-F interval: how this curve sets the frequency of your inspections.
 - [Machine criticality: the A, B, C grid](https://www.maintenanceiq.fr/en/methods/machine-criticality/): A simple four-criteria grid to rank your machines A, B or C and decide how often to inspect them. Worked example included.
 - [MTBF, MTTR and availability: formulas](https://www.maintenanceiq.fr/en/methods/mtbf-mttr-availability/): Definitions and formulas for MTBF, MTTR and availability, with a worked example and practical levers to improve each one.
 - [Root cause analysis: the 5 Whys method](https://www.maintenanceiq.fr/en/methods/root-cause-analysis/): Why the same failure keeps coming back: find the root cause with the 5 Whys and the Ishikawa (fishbone) diagram. Method and real example.
 - [Preventive maintenance plan: 6 steps](https://www.maintenanceiq.fr/en/methods/preventive-maintenance-plan/): Asset list, criticality, manufacturer recommendations, task lists, intervals, follow-up: build a simple preventive maintenance plan your team will keep.
+- [Lockout/tagout (LOTO): the key steps](https://www.maintenanceiq.fr/en/methods/lockout-tagout/): Isolate, lock, tag, dissipate stored energy, verify: the lockout/tagout steps before working on a machine, and who is allowed to do it.
 
 ## Territoires d'outre-mer (FR)
 - [Mayotte](https://www.maintenanceiq.fr/mayotte/)
