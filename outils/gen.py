@@ -48,7 +48,11 @@ WA = "https://wa.me/33698711848"
 NEWSLETTER = "https://f91f7b52.sibforms.com/serve/MUIFAE3mTHOHHnIqAx6XriVNf0kF2q94i1T1sqUD_fUxcWgm9xXpYHQdRz3DVkORU_Trk67I03HwSelgxsTai8I6QkUo0lNF5dvb2g8qNoxJ0LvPhV72kSb2pihQ2ooRTTA8CjpW8GoL322ZxPbguX6AelR780rlV9cmqvEyWNshj5CgfdPo_Gem0q8SmJ332ewyCTsXBWsARAnFAQ=="  # formulaire Brevo (liste « Votre première liste »)
 NL_CARD = ('<div class="card nl"><strong>Recevez 1 fiche de dépannage par semaine</strong><br>Une panne réelle expliquée simplement, gratuitement, dans votre boîte mail. <strong>Cadeau à l’inscription : 2 fiches terrain du guide</strong> (tableau des seuils vert/jaune/orange/rouge et fiche machine). Désinscription en 1 clic.<br>'
            f'<a class="btn" href="{NEWSLETTER}" target="_blank" rel="noopener">Je m’inscris gratuitement</a></div>')
-TODAY = "2026-11-22"
+TODAY = "2026-12-03"
+GUIDE = "/guide-diagnostiquer-avant-la-panne/"
+BUY = "https://buy.stripe.com/cNieVea8x0ORcLd92Xgfu02"
+NAV_FR = ('<nav class="sub" aria-label="Menu"><div class="wrap"><a href="/trouver-ma-panne/">Trouver ma panne</a><a href="/fiches/">Fiches</a>'
+          '<a href="/habilitation-electrique/">Habilitation</a><a href="/qcm-habilitation-electrique/">QCM</a><a href="/calculateurs/">Outils</a><a href="/methodes/">Méthodes</a><a href="/guide-diagnostiquer-avant-la-panne/">Le guide</a></div></nav>')
 # Ne pas supprimer : code Google AdSense (compte ca-pub-6829528595387726)
 ADSENSE = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6829528595387726" crossorigin="anonymous"></script>\n'
 
@@ -124,7 +128,7 @@ def page(path, title, desc, body, ld, og_type="website", lang="fr", alt=None):
 <script type="application/ld+json">{ldjson}</script>
 <link rel="alternate" type="application/rss+xml" title="MaintenanceIQ" href="{'/en/feed.xml' if lang=='en' else '/feed.xml'}">
 {ADSENSE}</head><body>
-<header class="top"><div class="wrap"><a href="{'/en/' if lang=='en' else '/'}">MaintenanceIQ</a><span>{head_link}{switch}</span></div></header>
+<header class="top"><div class="wrap"><a href="{'/en/' if lang=='en' else '/'}">MaintenanceIQ</a><span>{head_link}{switch}</span></div></header>{'' if lang=='en' else NAV_FR.replace(f'href="{path}"', f'href="{path}" aria-current="page"')}
 <main><div class="wrap">
 {body}
 </div></main>
@@ -319,6 +323,27 @@ def cas_block(slug):
     return (f'<div class="card cas"><h2 style="margin-top:0">{c["titre"]}</h2><p class="muted">Témoignage de <a href="/a-propos/">SAHALI</a>, auteur de MaintenanceIQ, photos prises par l’auteur.</p>'
             + "".join(f"<p>{t}</p>" for t in c["texte"]) + figs + f'<p><strong>Ce qu’il faut en retenir.</strong> {c["lecon"]}</p></div>\n')
 
+GUIDE_CARD = (f'<div class="card guide"><img src="/ebook/couverture-diagnostiquer-avant-la-panne.jpg" alt="Couverture du guide Diagnostiquer avant la panne" width="827" height="1170" loading="lazy">'
+    '<div><strong>Le guide complet : « Diagnostiquer avant la panne »</strong><br>Le diagnostic machine par machine en tableaux symptôme → cause → vérification → action, '
+    'la routine à installer en 30 jours et 6 fiches à imprimer. 37 pages, 29 €, téléchargement immédiat.<br>'
+    f'<a class="btn" href="{GUIDE}">Voir le contenu du guide</a> <a href="{EXTRAIT}">ou lire les chapitres 1 et 2 gratuitement</a></div></div>')
+REF_ELEC = "NF C 18-510 : prévention du risque électrique et <a href=\"/habilitation-electrique/\">habilitation électrique</a>"
+REF_VIB = "ISO 20816 : mesure et évaluation des vibrations des machines (remplace l’ISO 10816)"
+REFS = {
+ "Moteur électrique": [REF_ELEC, REF_VIB], "Variateur de vitesse": [REF_ELEC], "Armoire électrique": [REF_ELEC],
+ "Électricité du bâtiment": [REF_ELEC, "NF C 15-100 : installations électriques à basse tension"],
+ "Roulements": [REF_VIB], "Courroies et transmissions": [REF_VIB], "Réducteur": [REF_VIB], "Ventilateur": [REF_VIB], "Analyse vibratoire": [REF_VIB], "Convoyeur": [],
+ "Pompe": [REF_VIB], "Hydraulique": ["ISO 4406 : classes de propreté des fluides hydrauliques"],
+ "Groupe froid": ["Réglementation sur les fluides frigorigènes : leur manipulation est réservée aux opérateurs titulaires d’une attestation de capacité"],
+ "Climatisation": ["Réglementation sur les fluides frigorigènes : leur manipulation est réservée aux opérateurs titulaires d’une attestation de capacité"],
+ "Chauffe-eau": ["NF EN 1487 : groupes de sécurité hydrauliques", REF_ELEC], "Groupe électrogène": [REF_ELEC], "Batterie": [],
+ "Onduleur": [REF_ELEC], "Automate programmable": [REF_ELEC], "Compresseur d’air": [], "Pneumatique": [], "Ventilation": [], "Chauffage": [],
+}
+def refs_block(f):
+    L = REFS.get(f["machine"], []) + ["INRS (inrs.fr) : consignation et déconsignation des équipements de travail avant toute intervention",
+                              "La notice et le plan de maintenance du constructeur de votre équipement, qui passent avant cette fiche"]
+    return '<h2>Références</h2><ul class="refs">' + "".join(f"<li>{x}</li>" for x in L) + "</ul>\n"
+
 def schema_block(slug):
     sc = SCHEMAS.get(slug)
     f = FICHES_BY_SLUG[slug]
@@ -340,10 +365,11 @@ for f in FICHES:
     faq_html = "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in f["faq"])
     body = f'''<p class="muted"><a href="/">Accueil</a> › <a href="/fiches/">Fiches terrain</a> › {f["machine"]}</p>
 <h1>{f["h1"]}</h1>
-<p class="muted"><span class="niv {NIV_CLASS[f["niveau"]]}">Niveau : {f["niveau"]}</span> {f["domaine"]} · {f["machine"]} · publiée le {fr_date(f["date"])} · par <a href="/a-propos/">SAHALI</a>, MaintenanceIQ</p>
+<p class="muted"><span class="niv {NIV_CLASS[f["niveau"]]}">Niveau : {f["niveau"]}</span> {f["domaine"]} · {f["machine"]} · publiée le {fr_date(f["date"])}, mise à jour le {fr_date(TODAY)} · par <a href="/a-propos/">SAHALI</a>, MaintenanceIQ</p>
 <p>{f["intro"]}</p>
 <h2>Les signes qui doivent alerter</h2>
 <ul>{"".join(f"<li>{x}</li>" for x in f["signes"])}</ul>
+<p class="muted noprint">Ce n’est pas tout à fait votre symptôme ? <a href="/trouver-ma-panne/">Trouvez la bonne fiche en 3 questions</a>.</p>
 <h2>Causes probables et comment les vérifier</h2>
 <div class="tw"><table><thead><tr><th>Cause probable</th><th>Comment vérifier</th></tr></thead><tbody>{causes}</tbody></table></div>
 {schema_block(f["slug"])}{cas_block(f["slug"])}<h2>Que faire</h2>
@@ -351,9 +377,10 @@ for f in FICHES:
 <div class="card"><strong>Sécurité d’abord.</strong> {f["secu"]} Les consignes de votre site et du constructeur passent toujours avant cette fiche.</div>
 <h2>Questions fréquentes</h2>
 {faq_html}
+{refs_block(f)}
 <div class="card"><strong>Un doute sur cette machine ?</strong><br>Faites le <a href="/#diagnostic">diagnostic gratuit</a> en 2 minutes sur téléphone, ou demandez le <a href="/#demande-pilote">pilote gratuit de 30 jours</a> : nous suivons 5 machines avec vous, à distance.<br>
 <a class="btn" href="https://wa.me/33698711848" target="_blank" rel="noopener">Demander l’avis de MaintenanceIQ sur WhatsApp</a></div>
-<p>Pour aller plus loin : <a href="{EXTRAIT}">lisez gratuitement les chapitres 1 et 2</a> du guide « Diagnostiquer avant la panne » (37 pages, 29 €), qui détaille le diagnostic machine par machine.</p>
+{GUIDE_CARD}
 <h2>Fiches liées</h2>
 <ul>{rel}</ul>
 <p class="muted">Territoires : <a href="/mayotte/">Mayotte</a> · <a href="/la-reunion/">La Réunion</a> · <a href="/guadeloupe/">Guadeloupe</a> · <a href="/martinique/">Martinique</a> · <a href="/guyane/">Guyane</a></p>'''
@@ -464,6 +491,7 @@ for m in METHODES:
 {secs}
 <h2>Questions fréquentes</h2>
 {faq_html}
+{refs_block(f)}
 <div class="card"><strong>Passer à la pratique</strong><br>Faites le <a href="/#diagnostic">diagnostic gratuit</a>, <a href="/calculateur-cout-panne/">calculez le coût d’une panne</a>, ou demandez le <a href="/#demande-pilote">pilote gratuit de 30 jours</a> : nous mettons la méthode en place avec vous, à distance.</div>
 <h2>Fiches terrain liées</h2><ul>{fl}</ul>
 <h2>Autres méthodes</h2><ul>{others}</ul>'''
@@ -972,11 +1000,143 @@ def _carnet():
         open(fm, "w").write(h.replace("<head>", '<head><meta name="robots" content="noindex">', 1))
 _carnet()
 
+# ---------- Assistant « Trouver ma panne » ----------
+FAM = [
+ ("pompe", "Pompe", ["Pompe"]),
+ ("moteur", "Moteur électrique ou variateur", ["Moteur électrique", "Variateur de vitesse"]),
+ ("transmission", "Roulement, courroie, réducteur, convoyeur", ["Roulements", "Courroies et transmissions", "Réducteur", "Convoyeur", "Analyse vibratoire"]),
+ ("air", "Air comprimé et pneumatique", ["Compresseur d’air", "Pneumatique"]),
+ ("hydraulique", "Hydraulique", ["Hydraulique"]),
+ ("groupe", "Groupe électrogène ou batterie", ["Groupe électrogène", "Batterie"]),
+ ("froid", "Froid et climatisation", ["Groupe froid", "Climatisation"]),
+ ("elec", "Armoire, automate, électricité", ["Armoire électrique", "Électricité du bâtiment", "Onduleur", "Automate programmable"]),
+ ("batiment", "Ventilation, chauffage, eau chaude", ["Ventilateur", "Ventilation", "Chauffage", "Chauffe-eau"]),
+]
+_FAM_OF = {m: k for k, _, ms in FAM for m in ms}
+# une nouvelle machine non classée va automatiquement dans « Autres équipements » (aucune fiche n'est jamais perdue)
+for _f in FICHES:
+    if _f["machine"] not in _FAM_OF:
+        if FAM[-1][0] != "autre": FAM.append(("autre", "Autres équipements", []))
+        FAM[-1][2].append(_f["machine"]); _FAM_OF[_f["machine"]] = "autre"
+def _label(f):
+    return f["h1"].split(" : ")[0]
+
+def _assistant():
+    data = [{"s": f["slug"], "h": f["h1"], "l": _label(f), "m": f["machine"], "f": _FAM_OF[f["machine"]], "n": f["niveau"],
+             "g": f["signes"][:3], "c": [list(c) for c in f["causes"][:3]], "x": f["secu"], "d": f["desc"]} for f in FICHES]
+    fams = [{"k": k, "t": t, "n": sum(1 for f in FICHES if _FAM_OF[f["machine"]] == k)} for k, t, _ in FAM]
+    static = ""
+    for k, t, _ in FAM:
+        static += f'<h3>{t}</h3><ul>' + "".join(f'<li><a href="/fiches/{f["slug"]}/">{f["h1"]}</a></li>' for f in FICHES if _FAM_OF[f["machine"]] == k) + "</ul>"
+    app = r'''<div class="card tmp" id="tmp">
+<label for="tq"><strong>Décrivez ce que vous voyez</strong> (un mot suffit : fuit, chauffe, vibre, disjoncte…)</label>
+<input id="tq" type="search" autocomplete="off" placeholder="Ex. : moteur chauffe, pompe bruit, compresseur">
+<div id="tqr" aria-live="polite"></div>
+<p class="muted" style="margin:14px 0 4px">Ou laissez-vous guider :</p>
+<div id="tsteps"></div>
+</div>
+<script>(function(){var D=DATA,F=FAMS,st={};
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function norm(s){return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’']/g," ")}
+var IDX=D.map(function(x){return norm(x.h+" "+x.m+" "+x.g.join(" ")+" "+x.d)});
+function stem(w){return w.length>5?w.slice(0,w.length-2):w}
+$("tq").addEventListener("input",function(){var q=norm(this.value).split(/\s+/).filter(function(w){return w.length>1}).map(stem);
+ if(!q.length){$("tqr").innerHTML="";return}
+ var r=[];D.forEach(function(x,i){var sc=0,t=IDX[i],h=norm(x.h);q.forEach(function(w){if(t.indexOf(w)>-1)sc+=1;if(h.indexOf(w)>-1)sc+=2});if(sc>=q.length)r.push([sc,x])});
+ r.sort(function(a,b){return b[0]-a[0]});
+ $("tqr").innerHTML=r.length?'<ul class="tlist">'+r.slice(0,8).map(function(p){return '<li><a href="#f='+p[1].s+'" data-s="'+p[1].s+'">'+esc(p[1].h)+'</a></li>'}).join("")+"</ul>":'<p class="muted">Aucune fiche ne correspond. Essayez un autre mot, ou utilisez les étapes ci-dessous.</p>'});
+$("tqr").addEventListener("click",function(e){var a=e.target.closest("a[data-s]");if(!a)return;e.preventDefault();st={f:D.filter(function(x){return x.s===a.dataset.s})[0].f,s:a.dataset.s};go()});
+function chips(items,key){return '<div class="tchips">'+items.map(function(it){return '<button type="button" class="tchip" data-'+key+'="'+it[0]+'">'+esc(it[1])+'</button>'}).join("")+"</div>"}
+function go(){var h="";
+ h+='<h2 class="tst">1. Quel équipement ?</h2>'+chips(F.map(function(f){return[f.k,f.t+" ("+f.n+")"]}),"f");
+ if(st.f){var L=D.filter(function(x){return x.f===st.f});h+='<h2 class="tst">2. Quel symptôme ?</h2>'+chips(L.map(function(x){return[x.s,x.l]}),"s")}
+ if(st.s){h+='<h2 class="tst">3. Y a-t-il un danger immédiat ?</h2><p class="muted" style="margin:0 0 6px">Fumée, odeur de brûlé, étincelles, grosse fuite, bruit violent ou pièce qui se détache.</p>'+chips([["oui","Oui"],["non","Non"]],"d")}
+ if(st.s&&st.d){var x=D.filter(function(y){return y.s===st.s})[0];
+  h+='<div class="tres" id="tres">'+(st.d==="oui"?'<div class="tstop"><strong>Arrêtez d’abord.</strong> Si vous pouvez le faire sans risque, arrêtez la machine, consignez-la et éloignez les personnes. Prévenez votre responsable. Sur une partie électrique, n’intervenez que si vous êtes habilité. Le diagnostic vient après.</div>':"")+
+  '<h2 style="margin-top:0">'+esc(x.h)+'</h2><p><span class="niv '+({"Simple":"n1","Intermédiaire":"n2","Avancé":"n3"}[x.n])+'">Niveau : '+esc(x.n)+'</span></p>'+
+  '<h3>Vous devriez aussi remarquer</h3><ul>'+x.g.map(function(g){return"<li>"+esc(g)+"</li>"}).join("")+'</ul>'+
+  '<h3>À vérifier en premier</h3><ol>'+x.c.map(function(c){return"<li><strong>"+esc(c[0])+"</strong> : "+esc(c[1])+"</li>"}).join("")+'</ol>'+
+  '<p><strong>Sécurité.</strong> '+esc(x.x)+'</p>'+
+  '<p><a class="btn" href="/fiches/'+x.s+'/">Lire la fiche complète</a></p>'+
+  '<p class="muted"><a href="https://wa.me/?text='+encodeURIComponent(x.h+" "+location.origin+"/fiches/"+x.s+"/")+'" target="_blank" rel="noopener">Envoyer à un collègue sur WhatsApp</a> · <a href="#" id="treset">Recommencer</a></p></div>'}
+ $("tsteps").innerHTML=h;
+ [["f","f"],["s","s"],["d","d"]].forEach(function(k){document.querySelectorAll("#tsteps [data-"+k[0]+"]").forEach(function(b){var v=b.dataset[k[0]];b.setAttribute("aria-pressed",st[k[1]]===v?"true":"false");
+  b.onclick=function(){st[k[1]]=v;if(k[1]==="f"){delete st.s;delete st.d}if(k[1]==="s")delete st.d;go();var t=k[1]==="d"?$("tres"):null;if(t)t.scrollIntoView({behavior:"smooth",block:"start"})}})});
+ var r=$("treset");if(r)r.onclick=function(e){e.preventDefault();st={};go();$("tmp").scrollIntoView({behavior:"smooth"})};
+ try{history.replaceState(null,"",st.s?"#f="+st.s:st.f?"#m="+st.f:location.pathname)}catch(_){}}
+var m=location.hash.match(/^#(f|m)=([\w-]+)/);if(m){if(m[1]==="f"){var x=D.filter(function(y){return y.s===m[2]})[0];if(x)st={f:x.f,s:x.s}}else if(F.some(function(f){return f.k===m[2]}))st={f:m[2]}}
+go()})();</script>'''
+    app = app.replace("DATA", json.dumps(data, ensure_ascii=False).replace("</", "<\\/")).replace("FAMS", json.dumps(fams, ensure_ascii=False))
+    body = f'''<p class="muted"><a href="/">Accueil</a> › Trouver ma panne</p>
+<h1>Trouver ma panne</h1>
+<p>Choisissez l’équipement, puis le symptôme : l’assistant vous dit quoi vérifier en premier et vous ouvre la bonne fiche parmi les {len(FICHES)} fiches terrain. Gratuit, sans inscription, pensé pour le téléphone, devant la machine.</p>
+{app}
+<h2>Toutes les pannes, par équipement</h2>
+{static}
+<p class="muted">Repères généraux. Les consignes de sécurité du site, la notice du constructeur et l’avis d’un technicien qualifié passent avant ce résultat.</p>'''
+    ld = [ORG, {"@type": "WebApplication", "name": "Trouver ma panne — MaintenanceIQ", "url": SITE + "/trouver-ma-panne/", "applicationCategory": "UtilitiesApplication",
+                "operatingSystem": "Tous (navigateur)", "inLanguage": "fr", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+                "description": "Assistant gratuit de diagnostic de panne : équipement, symptôme, puis les vérifications à faire en premier et la fiche terrain adaptée.", "publisher": {"@id": SITE + "/#org"}},
+          crumbs([("Accueil", "/"), ("Trouver ma panne", "/trouver-ma-panne/")])]
+    page("/trouver-ma-panne/", "Trouver ma panne : diagnostic guidé gratuit — MaintenanceIQ",
+         f"Assistant de diagnostic gratuit : choisissez l’équipement et le symptôme, voyez quoi vérifier en premier et ouvrez la bonne fiche parmi {len(FICHES)} pannes.", body, ld)
+_assistant()
+
+# ---------- Page de vente du guide ----------
+def _guide():
+    faq = [
+     ("Sous quelle forme est le guide ?", "Un PDF de 37 pages, protégé par un mot de passe affiché après le paiement. Il se lit sur téléphone, tablette ou ordinateur, et les fiches s’impriment en A4."),
+     ("Comment se passe le paiement ?", "Par carte bancaire sur la page sécurisée de Stripe. Vous êtes ensuite dirigé vers la page de téléchargement. En cas de difficulté, le guide vous est renvoyé par e-mail sur simple demande."),
+     ("Faut-il des capteurs ou un logiciel ?", "Non. La méthode repose sur vos sens et cinq instruments à petit prix (thermomètre infrarouge, stéthoscope, vibromètre, pince ampèremétrique, contrôleur d’isolement), plus votre téléphone."),
+     ("À qui s’adresse-t-il ?", "Aux techniciens et responsables de maintenance des petits sites : ateliers de 5 à 50 machines, petites usines, sites isolés, hôtels, stations de pompage, entreprises du BTP."),
+     ("Puis-je me faire rembourser ?", "Pour un contenu numérique, vous demandez l’accès immédiat au moment du paiement : le droit de rétractation prend fin dès le début du téléchargement (article L221-28, 13° du Code de la consommation). Lisez donc d’abord les chapitres 1 et 2, offerts, pour juger si le guide vous convient."),
+    ]
+    body = f'''<p class="muted"><a href="/">Accueil</a> › Le guide</p>
+<h1>Diagnostiquer avant la panne</h1>
+<p><strong>Le guide terrain de la maintenance conditionnelle, sans capteurs ni logiciel coûteux.</strong> Repérez les défauts des semaines avant l’arrêt, avec vos sens et cinq outils à petit prix.</p>
+<div class="gtop"><img src="/ebook/couverture-diagnostiquer-avant-la-panne.jpg" alt="Couverture du guide Diagnostiquer avant la panne" width="827" height="1170">
+<div><p class="gprice">29 €</p><p>PDF de 37 pages · 4 chapitres · 6 fiches à imprimer · téléchargement immédiat</p>
+<p><a class="btn" href="{BUY}" target="_blank" rel="noopener">Acheter le guide</a></p>
+<p><a href="{EXTRAIT}">Lire gratuitement les chapitres 1 et 2 (16 pages)</a></p>
+<p class="muted">Paiement sécurisé par Stripe. En payant, vous acceptez les <a href="/cgv/">conditions de vente</a>.</p></div></div>
+<h2>Pour qui</h2>
+<p>Pour tous ceux qui n’ont ni capteurs connectés ni service méthodes, mais pour qui une seule panne peut arrêter l’activité pendant des jours : l’atelier de 5 à 50 machines, la petite usine, le site isolé, l’hôtel, la station de pompage, la boulangerie industrielle, l’entreprise de BTP.</p>
+<h2>La méthode en trois idées</h2>
+<ul><li><strong>Mesurer peu, mais toujours de la même façon.</strong> Une température prise au même point chaque semaine vaut mieux que cent mesures prises au hasard.</li>
+<li><strong>Comparer plutôt que deviner.</strong> Une valeur comparée à la semaine dernière, à la machine jumelle ou à la phase voisine dit presque tout.</li>
+<li><strong>Décider avec un code couleur.</strong> Vert, jaune, orange, rouge : chaque mesure débouche sur une action et un délai.</li></ul>
+<h2>Sommaire</h2>
+<ol class="som">
+<li><strong>Comprendre la panne avant qu’elle arrive</strong> (gratuit) : la courbe P-F, les six causes qui détruisent la plupart des machines, l’effet de la chaleur, de l’humidité et de l’air salin, la grille pour classer vos machines en 10 minutes.</li>
+<li><strong>Vos sens et cinq outils à petit prix</strong> (gratuit) : regarder, écouter, sentir, toucher ; thermomètre infrarouge, stéthoscope, vibromètre, pince ampèremétrique, contrôleur d’isolement, et le smartphone.</li>
+<li><strong>Le diagnostic machine par machine</strong>, en tableaux symptôme → cause → vérification → action : moteurs, roulements, pompes, courroies et accouplements, réducteurs, compresseurs d’air, ventilateurs, groupes électrogènes, froid et climatisation, armoires électriques.</li>
+<li><strong>Votre routine en 30 jours</strong> : semaine par semaine, le feu tricolore de décision, le calcul du coût d’une panne pour convaincre votre direction, les 10 erreurs à éviter.</li></ol>
+<p><strong>Les 6 fiches à imprimer :</strong> tableau des seuils, fiche machine, tournée hebdomadaire, essai mensuel du groupe électrogène, registre des mesures, glossaire.</p>
+<div class="card"><strong>Deux fiches offertes.</strong> Inscrivez-vous à la lettre gratuite (une panne expliquée par semaine) et recevez le tableau des seuils et la fiche machine du guide.<br><a class="btn" href="{NEWSLETTER}" target="_blank" rel="noopener">Recevoir les 2 fiches</a></div>
+<h2>Ce que le guide n’est pas</h2>
+<p>Il ne remplace ni la notice du constructeur, ni les consignes de sécurité de votre site, ni une habilitation électrique. Il ne prédit pas la date d’une panne : il vous aide à voir les signes à temps et à décider quoi faire.</p>
+<h2>L’auteur</h2>
+<p>Écrit par <a href="/a-propos/">SAHALI</a>, agent de maintenance industrielle habilité BR, après plusieurs années en production industrielle. Les <a href="/fiches/">{len(FICHES)} fiches terrain</a> du site, gratuites, suivent la même méthode.</p>
+<h2>Questions fréquentes</h2>
+{"".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in faq)}
+<p><a class="btn" href="{BUY}" target="_blank" rel="noopener">Acheter le guide, 29 €</a></p>'''
+    ld = [ORG, {"@type": "Book", "@id": SITE + GUIDE + "#livre", "name": "Diagnostiquer avant la panne", "bookFormat": "https://schema.org/EBook", "inLanguage": "fr", "numberOfPages": 37,
+                "author": {"@type": "Person", "name": "SAHALI", "url": SITE + "/a-propos/"}, "publisher": {"@id": SITE + "/#org"},
+                "image": SITE + "/ebook/couverture-diagnostiquer-avant-la-panne.jpg", "url": SITE + GUIDE,
+                "description": "Guide terrain de la maintenance conditionnelle sans capteurs : diagnostic machine par machine, routine en 30 jours, 6 fiches à imprimer.",
+                "offers": {"@type": "Offer", "price": "29.00", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": BUY}},
+          {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
+          crumbs([("Accueil", "/"), ("Le guide", GUIDE)])]
+    page(GUIDE, "Guide « Diagnostiquer avant la panne » (PDF, 29 €) — MaintenanceIQ",
+         "Le guide terrain de la maintenance conditionnelle sans capteurs : diagnostic machine par machine, routine en 30 jours, 6 fiches à imprimer. Chapitres 1 et 2 gratuits.", body, ld)
+_guide()
+
 # ---------- sitemap et llms.txt ----------
 urls = [("/", TODAY)] + [(f"/{t}/", TODAY) for t in ["mayotte","la-reunion","guadeloupe","martinique","guyane"]] + \
        [("/fiches/", TODAY)] + [(f"/fiches/{f['slug']}/", TODAY) for f in FICHES] + \
        [("/methodes/", TODAY)] + [(f"/methodes/{m['slug']}/", TODAY) for m in METHODES] + \
-       [("/calculateur-cout-panne/", TODAY), ("/glossaire/", TODAY), ("/a-propos/", TODAY), ("/calculateurs/", TODAY), ("/carnet-idees/", TODAY), ("/habilitation-electrique/", TODAY), ("/qcm-habilitation-electrique/", TODAY), ("/qcm-habilitation-electrique/integrer/", TODAY)] + [(f"/habilitation-electrique/{x['slug']}/", TODAY) for x in SYMBOLES] + \
+       [("/trouver-ma-panne/", TODAY), (GUIDE, TODAY), ("/calculateur-cout-panne/", TODAY), ("/glossaire/", TODAY), ("/a-propos/", TODAY), ("/calculateurs/", TODAY), ("/carnet-idees/", TODAY), ("/habilitation-electrique/", TODAY), ("/qcm-habilitation-electrique/", TODAY), ("/qcm-habilitation-electrique/integrer/", TODAY)] + [(f"/habilitation-electrique/{x['slug']}/", TODAY) for x in SYMBOLES] + \
        [(f"/calculateurs/{c['slug']}/", TODAY) for c in CALCS] + [(f"/modeles/{m['slug']}/", TODAY) for m in MODELES] + \
        [("/en/", TODAY), ("/en/guides/", TODAY), ("/en/methods/", TODAY), ("/en/about/", TODAY), ("/en/downtime-cost-calculator/", TODAY)] + \
        [(f"/en/guides/{g['slug']}/", TODAY) for g in GUIDES_EN] + [(f"/en/methods/{m['slug']}/", TODAY) for m in METHODS_EN] + \
@@ -989,7 +1149,7 @@ L = ["# MaintenanceIQ", "",
  "Ce que MaintenanceIQ ne fait pas : pas de capteurs, pas de connexion aux machines, pas de prédiction de date de panne, ne remplace pas un technicien sur place.",
  "Contact : sahali.prof@gmail.com · WhatsApp +33 6 98 71 18 48", "",
  "## Pages principales (FR)",
- "- [Accueil, diagnostic gratuit et offres](https://www.maintenanceiq.fr/)", "- [Fiches terrain](https://www.maintenanceiq.fr/fiches/)", "- [Méthodes de maintenance](https://www.maintenanceiq.fr/methodes/)",
+ "- [Accueil, diagnostic gratuit et offres](https://www.maintenanceiq.fr/)", "- [Trouver ma panne : assistant de diagnostic guidé](https://www.maintenanceiq.fr/trouver-ma-panne/)", "- [Guide « Diagnostiquer avant la panne » (PDF, 29 €)](https://www.maintenanceiq.fr/guide-diagnostiquer-avant-la-panne/)", "- [Fiches terrain](https://www.maintenanceiq.fr/fiches/)", "- [Méthodes de maintenance](https://www.maintenanceiq.fr/methodes/)",
  "- [Calculateur du coût d'une panne](https://www.maintenanceiq.fr/calculateur-cout-panne/)", "- [Glossaire](https://www.maintenanceiq.fr/glossaire/)", "- [À propos](https://www.maintenanceiq.fr/a-propos/)", "",
  "## English", "- [Home and plans](https://www.maintenanceiq.fr/en/)", "- [Troubleshooting guides](https://www.maintenanceiq.fr/en/guides/)", "- [Maintenance methods](https://www.maintenanceiq.fr/en/methods/)", "- [Downtime cost calculator](https://www.maintenanceiq.fr/en/downtime-cost-calculator/)", "- [About](https://www.maintenanceiq.fr/en/about/)", ""]
 L += ["## Habilitations électriques (FR)", f"- [Tous les symboles d'habilitation électrique par thème, avec quiz]({SITE}/habilitation-electrique/)", f"- [QCM habilitation électrique gratuit, examen blanc corrigé]({SITE}/qcm-habilitation-electrique/)"] + [f"- [{H1(x)}]({SITE}/habilitation-electrique/{x['slug']}/): {x['resume']}" for x in SYMBOLES] + [""]

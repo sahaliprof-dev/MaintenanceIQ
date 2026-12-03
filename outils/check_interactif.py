@@ -32,6 +32,25 @@ with sync_playwright() as p:
         u = "/" + f[:-len("index.html")]; pg.goto(BASE + u); errs.clear(); pg.wait_for_timeout(150)
         out = pg.evaluate("(document.getElementById('out')||document.getElementById('tot')||{}).innerText||''")
         if errs or not out.strip() or "Vérifiez" in out or "NaN" in out or "Infinity" in out: bad.append(f"{u} calculateur : « {out[:80]} » {errs[:1]}")
+    # assistant « Trouver ma panne » : chaque équipement, chaque symptôme, danger oui/non, recherche, lien direct
+    pg.goto(BASE + "/trouver-ma-panne/"); errs.clear(); vus = set()
+    fams = pg.eval_on_selector_all("#tsteps [data-f]", "o => o.map(x => x.dataset.f)")
+    for fk in fams:
+        pg.click(f'#tsteps [data-f="{fk}"]')
+        for sl in pg.eval_on_selector_all("#tsteps [data-s]", "o => o.map(x => x.dataset.s)"):
+            pg.click(f'#tsteps [data-s="{sl}"]'); pg.click('#tsteps [data-d="non"]')
+            href = pg.get_attribute("#tres a.btn", "href")
+            if href != f"/fiches/{sl}/" or not os.path.exists(f"fiches/{sl}/index.html"): bad.append(f"assistant {fk}/{sl} : lien {href}")
+            vus.add(sl)
+        pg.click('#tsteps [data-d="oui"]')
+        if not pg.locator(".tstop").count(): bad.append(f"assistant {fk} : pas d’alerte danger")
+    if len(vus) != len(glob.glob("fiches/*/index.html")): bad.append(f"assistant : {len(vus)} fiches atteignables")
+    for mot in ["chauffe", "pompe fuit", "disjoncte", "givre"]:
+        pg.fill("#tq", mot)
+        if not pg.locator("#tqr a[data-s]").count(): bad.append(f"assistant recherche « {mot} » : aucun résultat")
+    pg.goto(BASE + "/trouver-ma-panne/#f=cavitation-pompe"); pg.reload()
+    if not pg.locator('#tsteps [data-s="cavitation-pompe"][aria-pressed="true"]').count(): bad.append("assistant : lien direct #f= inopérant")
+    if errs: bad.append(f"assistant erreurs JS {errs[:1]}")
     b.close()
 for x in bad: print("PROBLÈME", x)
 print(f"{len(bad)} problème(s) sur les parties interactives"); sys.exit(1 if bad else 0)

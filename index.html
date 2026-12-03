@@ -43,7 +43,7 @@
   --enamel:#1D3831; --enamel-2:#274A41; --enamel-line:#41645A;
   --btn:#E8EDE5; --btn-ink:#14201D; color-scheme:dark}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:112px}
 body{background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 .wrap{max-width:1040px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -56,6 +56,7 @@ p{margin:0}
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:8px 20px;min-height:56px}
 .brand{font-family:var(--display);font-weight:900;font-size:26px;text-decoration:none;color:inherit;margin-right:auto}
+nav.sub{border-top:1px solid var(--line)}nav.sub .wrap{display:flex;gap:4px 18px;overflow-x:auto;white-space:nowrap;padding-block:9px;scrollbar-width:none}nav.sub .wrap::-webkit-scrollbar{display:none}nav.sub a{color:var(--ink);font:600 15px var(--body);text-decoration:none}nav.sub a:first-child{text-decoration:underline;text-underline-offset:4px}
 .bar a.lk{font-weight:600;font-size:15px;color:var(--muted);text-decoration:none}
 .hero{padding-block:24px 22px}
 .hero h1{font-size:clamp(42px,9vw,92px);font-weight:900;line-height:.92;max-width:15ch}
@@ -82,7 +83,7 @@ details.mes summary{font-weight:600;cursor:pointer}
 .f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--on-enamel-2);min-width:0}
 .f input,.f textarea{background:var(--enamel-2);color:var(--on-enamel);border:1px solid var(--enamel-line);border-radius:3px;padding:9px;font:500 16px var(--body);width:100%;min-width:0}
 
-.verdict{--lv:var(--watch);background:var(--bg-2);color:var(--ink);border-radius:4px;overflow:hidden;position:sticky;top:72px}
+.verdict{--lv:var(--watch);background:var(--bg-2);color:var(--ink);border-radius:4px;overflow:hidden;position:sticky;top:112px}
 @media(max-width:820px){.verdict{position:static}}
 .vhead{background:var(--lv);color:var(--zone-ink);padding:14px 16px}
 .vhead b{display:block;font:900 clamp(44px,8vw,64px)/.95 var(--display)}
@@ -148,13 +149,13 @@ footer .legal{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px}footer .le
   <a class="brand" href="#diagnostic">MaintenanceIQ</a>
   <a class="lk" href="#demande-pilote">Pilote gratuit</a>
   <a class="lk" href="/en/" hreflang="en" style="margin-left:14px">EN</a>
-</div></header>
+</div><nav class="sub" aria-label="Menu"><div class="wrap"><a href="/trouver-ma-panne/">Trouver ma panne</a><a href="/fiches/">Fiches</a><a href="/habilitation-electrique/">Habilitation</a><a href="/qcm-habilitation-electrique/">QCM</a><a href="/calculateurs/">Outils</a><a href="/methodes/">Méthodes</a><a href="/guide-diagnostiquer-avant-la-panne/">Le guide</a></div></nav></header>
 
 <main>
 <div class="hero"><div class="wrap">
   <h1>Votre machine a un souci&nbsp;? Sachez quoi faire en 2 minutes.</h1>
   <p class="lead">Un diagnostic simple sur téléphone, sans capteur ni logiciel, puis des fiches pour résoudre les pannes, du plus simple au plus complexe, et des méthodes pour organiser la maintenance. Pour les sites industriels et les bâtiments, en France, en outre-mer et partout dans le monde.</p>
-  <div class="btns" style="margin-top:18px"><a class="btn" href="#diagnostic">Faire le diagnostic gratuit</a><a class="btn ghost" href="#demande-pilote">Demander le pilote gratuit de 30 jours</a></div>
+  <div class="btns" style="margin-top:18px"><a class="btn" href="/trouver-ma-panne/">Trouver ma panne en 3 questions</a><a class="btn ghost" href="#diagnostic">Évaluer l’urgence ci-dessous</a></div>
 </div></div>
 
 <section class="inst" id="diagnostic" aria-label="Diagnostic"><div class="wrap"><div class="deck">
@@ -186,6 +187,7 @@ footer .legal{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px}footer .le
       <div><h3>À vérifier en premier</h3><ul id="vCauses"></ul></div>
       <div><h3>Que faire</h3><ul id="vActs"></ul></div>
       <div id="vParts"><h3>Pièces à prévoir</h3><p id="vPartsTxt"></p></div>
+      <p><a id="vFiche" href="/trouver-ma-panne/" style="color:inherit;font-weight:600">Voir les pannes de cette machine et quoi vérifier</a></p>
       <div class="btns">
         <a class="btn" id="waMe" href="https://wa.me/33698711848" target="_blank" rel="noopener">Demander l’avis de MaintenanceIQ</a>
         <a class="btn ghost" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Partager sur WhatsApp</a>
@@ -234,7 +236,7 @@ footer .legal{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px}footer .le
   </div>
   <div class="two" style="margin-top:28px;align-items:center">
     <div><h3>Diagnostiquer avant la panne</h3><p style="margin-top:6px;color:var(--muted)">Le guide terrain de la maintenance conditionnelle, sans capteurs : 4 chapitres et 6 fiches à imprimer (37 pages) pour repérer les défauts avant l’arrêt de production. Moteurs, pompes, compresseurs, groupes électrogènes, froid, armoires électriques. 29 €, téléchargement immédiat après paiement.</p><p style="font-size:14px;color:var(--muted);margin-top:6px">Paiement sécurisé par Stripe. En payant, vous acceptez les <a href="/cgv/" style="color:inherit">conditions de vente</a>.</p></div>
-    <div class="btns"><a class="btn" href="https://buy.stripe.com/cNieVea8x0ORcLd92Xgfu02" target="_blank" rel="noopener">Acheter l’e-book</a><a class="btn ghost" href="/ebook/extrait-diagnostiquer-avant-la-panne.pdf">Lire les chapitres 1 et 2 gratuitement</a></div>
+    <div class="btns"><a class="btn" href="https://buy.stripe.com/cNieVea8x0ORcLd92Xgfu02" target="_blank" rel="noopener">Acheter l’e-book</a><a class="btn ghost" href="/guide-diagnostiquer-avant-la-panne/">Voir le sommaire</a><a class="btn ghost" href="/ebook/extrait-diagnostiquer-avant-la-panne.pdf">Lire les chapitres 1 et 2 gratuitement</a></div>
   </div>
   <form class="pf" id="demande-pilote" onsubmit="return false">
     <h3>Demander mon pilote gratuit</h3>
@@ -250,7 +252,7 @@ footer .legal{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px}footer .le
 </div></section>
 
 <section class="s" id="fiche-terrain"><div class="wrap">
-  <div class="head"><h2>Résoudre une panne, organiser la maintenance</h2><p class="lead">50 fiches de dépannage, du plus simple au plus complexe, chacune avec un arbre de diagnostic, des repères chiffrés et un cas concret, et 10 méthodes de maintenance expliquées avec des exemples. En français et <a href="/en/" hreflang="en" style="color:inherit">en anglais</a>.</p></div>
+  <div class="head"><h2>Résoudre une panne, organiser la maintenance</h2><p class="lead">plus de 50 fiches de dépannage, du plus simple au plus complexe, chacune avec un arbre de diagnostic, des repères chiffrés et un cas concret, et 10 méthodes de maintenance expliquées avec des exemples. En français et <a href="/en/" hreflang="en" style="color:inherit">en anglais</a>.</p></div>
   <div class="two">
     <div><h3>Machines industrielles</h3><ul><li><a href="/fiches/cavitation-pompe/" style="color:inherit">La pompe qui « mange du gravier » : reconnaître la cavitation</a> <small style="background:#F2CC55;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Intermédiaire</small></li><li><a href="/fiches/pompe-garniture-mecanique-fuit/" style="color:inherit">Pompe qui fuit à la garniture mécanique : causes et bons réflexes</a> <small style="background:#F2CC55;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Intermédiaire</small></li><li><a href="/fiches/roulement-qui-siffle-ou-gronde/" style="color:inherit">Roulement qui siffle ou qui gronde : que faire avant la casse</a> <small style="background:#79D49B;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Simple</small></li><li><a href="/fiches/moteur-electrique-qui-chauffe/" style="color:inherit">Moteur électrique qui chauffe : 5 causes à vérifier</a> <small style="background:#F2CC55;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Intermédiaire</small></li><li><a href="/fiches/moteur-qui-disjoncte/" style="color:inherit">Moteur qui disjoncte : humidité, surcharge ou réglage ?</a> <small style="background:#F2CC55;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Intermédiaire</small></li><li><a href="/fiches/groupe-electrogene-ne-demarre-pas/" style="color:inherit">Groupe électrogène qui ne démarre pas : la batterie d’abord</a> <small style="background:#79D49B;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Simple</small></li><li><a href="/fiches/compresseur-tourne-sans-arret/" style="color:inherit">Compresseur qui tourne même quand l’atelier est à l’arrêt : chasser les fuites d’air</a> <small style="background:#79D49B;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Simple</small></li><li><a href="/fiches/eau-dans-l-air-comprime/" style="color:inherit">Eau dans l’air comprimé : purges, sécheur et réseau</a> <small style="background:#F2CC55;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Intermédiaire</small></li><li><a href="/fiches/chambre-froide-temperature-remonte/" style="color:inherit">Chambre froide dont la température remonte : le condenseur d’abord</a> <small style="background:#F2CC55;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Intermédiaire</small></li><li><a href="/fiches/courroie-qui-siffle-ou-patine/" style="color:inherit">Courroie qui siffle ou qui patine : tension et alignement</a> <small style="background:#79D49B;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Simple</small></li><li><a href="/fiches/huile-reducteur-laiteuse/" style="color:inherit">Huile de réducteur laiteuse ou noire : ce qu’elle vous dit</a> <small style="background:#79D49B;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Simple</small></li><li><a href="/fiches/armoire-electrique-connexion-qui-chauffe/" style="color:inherit">Armoire électrique : repérer une connexion qui chauffe</a> <small style="background:#F39A4C;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Avancé</small></li><li><a href="/fiches/ventilateur-qui-vibre/" style="color:inherit">Ventilateur ou extracteur qui vibre : nettoyer avant de démonter</a> <small style="background:#79D49B;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Simple</small></li><li><a href="/fiches/lire-un-spectre-vibratoire/" style="color:inherit">Lire un spectre vibratoire : balourd, désalignement, roulement</a> <small style="background:#F39A4C;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Avancé</small></li><li><a href="/fiches/courants-de-palier-variateur/" style="color:inherit">Roulements qui lâchent sur un moteur à variateur : les courants de palier</a> <small style="background:#F39A4C;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Avancé</small></li><li><a href="/fiches/hydraulique-huile-qui-chauffe/" style="color:inherit">Centrale hydraulique dont l’huile chauffe : chercher où part l’énergie</a> <small style="background:#F39A4C;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Avancé</small></li><li><a href="/fiches/automate-defaut-intermittent/" style="color:inherit">Automate en défaut intermittent : méthode pour trouver la cause</a> <small style="background:#F39A4C;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Avancé</small></li></ul>
     <h3 style="margin-top:22px">Bâtiment et installations</h3><ul><li><a href="/fiches/climatisation-ne-refroidit-plus/" style="color:inherit">Climatisation qui ne refroidit plus : les vérifications avant d’appeler</a> <small style="background:#79D49B;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Simple</small></li><li><a href="/fiches/climatisation-qui-coule/" style="color:inherit">Climatisation qui coule : d’où vient l’eau et comment l’arrêter</a> <small style="background:#79D49B;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Simple</small></li><li><a href="/fiches/differentiel-qui-saute/" style="color:inherit">Disjoncteur différentiel qui saute : trouver le circuit en défaut</a> <small style="background:#F2CC55;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Intermédiaire</small></li><li><a href="/fiches/surpresseur-demarre-sans-arret/" style="color:inherit">Surpresseur qui démarre et s’arrête sans cesse : le réservoir d’abord</a> <small style="background:#F2CC55;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Intermédiaire</small></li><li><a href="/fiches/chauffe-eau-electrique-plus-d-eau-chaude/" style="color:inherit">Chauffe-eau électrique sans eau chaude : les vérifications dans l’ordre</a> <small style="background:#79D49B;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Simple</small></li><li><a href="/fiches/onduleur-qui-bipe/" style="color:inherit">Onduleur qui bipe : comprendre l’alarme et quoi faire</a> <small style="background:#79D49B;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Simple</small></li></ul>
@@ -274,7 +276,7 @@ footer .legal{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px}footer .le
   <p><a class="btn" href="/qcm-habilitation-electrique/">Passer le QCM gratuit</a> &nbsp; <a href="/habilitation-electrique/">Voir tous les symboles</a></p>
 </div></section>
 
-<section class="s" id="carnet"><div class="wrap">
+<section class="s" id="idees"><div class="wrap">
   <div class="head"><h2>Le carnet d’idées : améliorez le site avec nous</h2></div>
   <p>Une erreur, une fiche qui manque, un outil qui vous aiderait ? Cet espace est réservé aux visiteurs : chaque note est lue, et les idées retenues font évoluer MaintenanceIQ.</p>
   <p><a class="btn" href="/carnet-idees/#ecrire">Écrire dans le carnet d’idées</a></p>
@@ -319,15 +321,15 @@ footer .legal{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px}footer .le
 (function(){
 var $=function(i){return document.getElementById(i)};
 var MACH=[
-{k:"genset",n:"Groupe électrogène",p:"filtres à huile, gasoil et air, courroie, batterie"},
-{k:"pump",n:"Pompe",p:"garniture mécanique, roulements, accouplement"},
-{k:"motor",n:"Moteur électrique",p:"roulements, ventilateur, contacteur"},
-{k:"comp",n:"Compresseur d’air",p:"filtres, huile, courroie, clapet"},
-{k:"cold",n:"Groupe froid",p:"contacteur, ventilateur du condenseur, à voir avec votre frigoriste"},
-{k:"fan",n:"Ventilateur",p:"courroie, roulements, paliers"},
-{k:"conv",n:"Convoyeur",p:"rouleaux, bande, paliers"},
-{k:"crush",n:"Broyeur ou mélangeur",p:"pièces d’usure, courroies, roulements"},
-{k:"gear",n:"Réducteur",p:"joints, huile, roulements"}];
+{k:"genset",f:"groupe",n:"Groupe électrogène",p:"filtres à huile, gasoil et air, courroie, batterie"},
+{k:"pump",f:"pompe",n:"Pompe",p:"garniture mécanique, roulements, accouplement"},
+{k:"motor",f:"moteur",n:"Moteur électrique",p:"roulements, ventilateur, contacteur"},
+{k:"comp",f:"air",n:"Compresseur d’air",p:"filtres, huile, courroie, clapet"},
+{k:"cold",f:"froid",n:"Groupe froid",p:"contacteur, ventilateur du condenseur, à voir avec votre frigoriste"},
+{k:"fan",f:"batiment",n:"Ventilateur",p:"courroie, roulements, paliers"},
+{k:"conv",f:"transmission",n:"Convoyeur",p:"rouleaux, bande, paliers"},
+{k:"crush",f:"transmission",n:"Broyeur ou mélangeur",p:"pièces d’usure, courroies, roulements"},
+{k:"gear",f:"transmission",n:"Réducteur",p:"joints, huile, roulements"}];
 var SYM=[
 {k:"smoke",l:3,t:"Fumée, odeur de brûlé ou étincelles",c:"Échauffement électrique ou frottement important",a:"Arrêtez la machine si les consignes le permettent et éloignez les personnes."},
 {k:"fuel",l:3,t:"Fuite de carburant ou de gaz",c:"Durite, raccord ou joint défaillant",a:"Arrêtez, écartez toute source de chaleur et appliquez les consignes du site."},
@@ -378,7 +380,7 @@ function render(){
  $("vLevel").textContent=L[0];$("vDelay").textContent=L[2];
  $("vCauses").innerHTML=li(r.c);$("vActs").innerHTML=li(r.a);
  $("vParts").hidden=!r.lv;$("vPartsTxt").textContent=m.p+". Vérifiez le stock et le délai dès maintenant.";
- $("vEx").hidden=!example;
+ $("vEx").hidden=!example;$("vFiche").href="/trouver-ma-panne/#m="+m.f;$("vFiche").textContent="Voir les pannes « "+m.n+" » et quoi vérifier";
  last=report(r);$("wa").href="https://wa.me/?text="+encodeURIComponent(last);$("waMe").href="https://wa.me/33698711848?text="+encodeURIComponent("Bonjour MaintenanceIQ, voici le diagnostic de ma machine. Pouvez-vous me conseiller ?\n\n"+last);
  Array.prototype.forEach.call(document.querySelectorAll("#machines .chip"),function(b){b.setAttribute("aria-pressed",String(b.dataset.k===st.m))});
 }
