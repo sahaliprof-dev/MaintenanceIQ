@@ -75,7 +75,7 @@ def crumbs(items):
 
 # Pages gardées en ligne mais exclues de Google (contenu trop proche ou trop court, voir AdSense 06/12/2026)
 NOINDEX = {"/mayotte/", "/la-reunion/", "/guadeloupe/", "/martinique/", "/guyane/",
-           "/modeles/check-list-ronde/", "/modeles/fiche-intervention/", "/qcm-habilitation-electrique/integrer/"}
+           "/modeles/check-list-ronde/", "/qcm-habilitation-electrique/integrer/"}
 
 def page(path, title, desc, body, ld, og_type="website", lang="fr", alt=None):
     url = SITE + path
@@ -742,9 +742,16 @@ for m in MODELES:
 <p class="printonly">Machine : ............................................ Semaine / date : ....................... Nom : ...........................</p>
 <div class="tw"><table class="modele"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>
 <p class="muted">Modèle gratuit MaintenanceIQ · maintenanceiq.fr · Sécurité : aucune intervention sans consignation.</p>"""
+    if m.get("guide"):
+        body += '<div class="noprint">' + "".join(f"<h2>{t}</h2>{h}" for t, h in m["guide"])
+        if m.get("faq"):
+            body += "<h2>Questions fréquentes</h2>" + "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in m["faq"])
+        body += "</div>"
     url = SITE + f"/modeles/{m['slug']}/"
     ld = [ORG, {"@type": "DigitalDocument", "name": m["title"], "url": url, "inLanguage": "fr", "isAccessibleForFree": True, "publisher": {"@id": SITE + "/#org"}},
           crumbs([("Accueil", "/"), ("Outils gratuits", "/calculateurs/"), (m["title"], f"/modeles/{m['slug']}/")])]
+    if m.get("faq"):
+        ld.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in m["faq"]]})
     page(f"/modeles/{m['slug']}/", f'{m["title"]} — MaintenanceIQ', m["desc"], body, ld)
 
 hub = ('<p class="muted"><a href="/">Accueil</a> › Outils gratuits</p><h1>Outils gratuits pour la maintenance</h1>'

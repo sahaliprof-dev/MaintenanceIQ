@@ -108,5 +108,39 @@ MODELES = [
  "head": ["Rubrique", "À remplir"],
  "rows": [["Date et heure de la demande", ""], ["Machine et repère", ""], ["Demandeur", ""], ["Symptôme constaté", ""], ["Consignation réalisée (oui / non, par qui)", ""],
           ["Cause trouvée", ""], ["Travaux réalisés", ""], ["Pièces utilisées (référence, quantité)", ""], ["Temps d’intervention (h)", ""], ["Temps d’arrêt de production (h)", ""],
-          ["Remise en service vérifiée par", ""], ["Action pour éviter que ça recommence", ""]]},
+          ["Remise en service vérifiée par", ""], ["Action pour éviter que ça recommence", ""]],
+ "guide": [
+  ["À quoi sert une fiche d’intervention ?",
+   "<p>La fiche d’intervention (on dit aussi bon de travail, rapport d’intervention ou fiche de dépannage) garde la trace de ce qui a été fait sur une machine, par qui, quand et pourquoi. Elle sert à trois choses :</p>"
+   "<ul><li><strong>Ne pas repartir de zéro</strong> à la panne suivante : le technicien suivant sait ce qui a déjà été vérifié et changé.</li>"
+   "<li><strong>Chiffrer la maintenance</strong> : temps passé, pièces, heures d’arrêt de production, machine par machine.</li>"
+   "<li><strong>Calculer les indicateurs</strong> : avec les dates de panne et les durées de réparation, vous obtenez le <a href=\"/methodes/mtbf-mttr-disponibilite/\">MTBF, le MTTR et la disponibilité</a> de chaque machine.</li></ul>"],
+  ["Ce qu’elle doit contenir au minimum",
+   "<ul><li><strong>L’identification</strong> : date et heure de la demande, machine et son repère, demandeur, intervenant.</li>"
+   "<li><strong>Le symptôme tel qu’il a été constaté</strong>, avec les mots de l’opérateur : « bruit de claquement au démarrage », pas seulement « moteur HS ».</li>"
+   "<li><strong>La sécurité</strong> : consignation réalisée ou non, et par qui (voir <a href=\"/methodes/consignation-securite-des-interventions/\">la consignation des interventions</a>).</li>"
+   "<li><strong>La cause trouvée</strong>, distincte des travaux : remplacer un roulement est un travail, le manque de graissage est la cause.</li>"
+   "<li><strong>Les travaux, les pièces</strong> (référence et quantité) et <strong>les temps</strong> : temps d’intervention et temps d’arrêt de production, qui ne sont pas les mêmes.</li>"
+   "<li><strong>La remise en service</strong> : qui a vérifié que la machine fonctionne, et l’action prévue pour éviter que la panne revienne.</li></ul>"],
+  ["Exemple de fiche remplie",
+   "<p>Exemple fictif, pour montrer le niveau de détail utile :</p>"
+   "<div class=\"tw\"><table><tbody>"
+   "<tr><td>Machine</td><td>Pompe de relevage P2 (local technique)</td></tr>"
+   "<tr><td>Symptôme</td><td>La pompe tourne mais le débit a baissé de moitié depuis deux jours, bruit de gravier</td></tr>"
+   "<tr><td>Consignation</td><td>Oui, sectionneur cadenassé par l’intervenant</td></tr>"
+   "<tr><td>Cause trouvée</td><td>Crépine d’aspiration à moitié bouchée, début de cavitation</td></tr>"
+   "<tr><td>Travaux</td><td>Nettoyage de la crépine, contrôle de la garniture (pas de fuite), essai</td></tr>"
+   "<tr><td>Pièces</td><td>Aucune</td></tr>"
+   "<tr><td>Temps</td><td>Intervention 1 h 15 ; arrêt de production 1 h 30</td></tr>"
+   "<tr><td>Pour éviter que ça recommence</td><td>Ajouter le nettoyage de la crépine à la ronde mensuelle</td></tr>"
+   "</tbody></table></div>"],
+  ["Les erreurs qui rendent la fiche inutile",
+   "<ul><li><strong>« RAS » ou « réparé »</strong> comme seul commentaire : impossible d’en tirer quoi que ce soit six mois plus tard.</li>"
+   "<li><strong>Mélanger cause et action</strong> : si la cause n’est pas notée, la même panne reviendra. Pour remonter à la vraie cause, voir <a href=\"/methodes/analyse-des-causes-racines/\">l’analyse des causes racines</a>.</li>"
+   "<li><strong>Remplir la fiche le lendemain</strong> : les heures et les références sont alors approximatives. Remplissez-la juste après l’intervention.</li>"
+   "<li><strong>Ranger les fiches par date</strong> plutôt que par machine : on ne voit plus quelle machine tombe souvent en panne.</li></ul>"
+   "<p>Une fois les fiches classées par machine, relisez-les chaque mois : les pannes qui reviennent indiquent où mettre votre <a href=\"/methodes/plan-de-maintenance-preventive/\">maintenance préventive</a>.</p>"]],
+ "faq": [["Fiche d’intervention, bon de travail, rapport d’intervention : quelle différence ?", "Dans la pratique ce sont souvent les mêmes documents. Le bon de travail (ou ordre de travail) est parfois émis avant l’intervention pour la demander, la fiche ou le rapport d’intervention est rempli après pour dire ce qui a été fait. Ce modèle couvre les deux."],
+         ["Faut-il une fiche même pour une petite intervention ?", "Oui, quelques lignes suffisent. Ce sont justement les petites interventions répétées sur la même machine qui révèlent un défaut de fond."],
+         ["Papier ou logiciel ?", "Le papier suffit pour commencer, à condition de classer les fiches par machine. Un tableur ou une GMAO devient utile quand le nombre de machines et d’interventions augmente."]]},
 ]
