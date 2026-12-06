@@ -1,11 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://www.maintenanceiq.fr/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://www.maintenanceiq.fr/mayotte/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://www.maintenanceiq.fr/la-reunion/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://www.maintenanceiq.fr/guadeloupe/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://www.maintenanceiq.fr/martinique/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://www.maintenanceiq.fr/guyane/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/fiches/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/fiches/cavitation-pompe/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/fiches/pompe-garniture-mecanique-fuit/</loc><lastmod>2026-12-03</lastmod></url>
@@ -80,7 +75,6 @@
 <url><loc>https://www.maintenanceiq.fr/carnet-idees/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/habilitation-electrique/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/qcm-habilitation-electrique/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://www.maintenanceiq.fr/qcm-habilitation-electrique/integrer/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/habilitation-electrique/b0/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/habilitation-electrique/h0/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/habilitation-electrique/h0v/</loc><lastmod>2026-12-03</lastmod></url>
@@ -117,8 +111,6 @@
 <url><loc>https://www.maintenanceiq.fr/calculateurs/criticite-amdec/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/calculateurs/fleche-courroie/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/calculateurs/convertisseur-pression/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://www.maintenanceiq.fr/modeles/check-list-ronde/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://www.maintenanceiq.fr/modeles/fiche-intervention/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/en/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/en/guides/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/en/methods/</loc><lastmod>2026-12-03</lastmod></url>

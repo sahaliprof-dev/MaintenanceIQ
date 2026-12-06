@@ -73,6 +73,10 @@ def crumbs(items):
     return {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(items)]}
 
+# Pages gardées en ligne mais exclues de Google (contenu trop proche ou trop court, voir AdSense 06/12/2026)
+NOINDEX = {"/mayotte/", "/la-reunion/", "/guadeloupe/", "/martinique/", "/guyane/",
+           "/modeles/check-list-ronde/", "/modeles/fiche-intervention/", "/qcm-habilitation-electrique/integrer/"}
+
 def page(path, title, desc, body, ld, og_type="website", lang="fr", alt=None):
     url = SITE + path
     if len(title) > 60 and title.endswith(" — MaintenanceIQ"):
@@ -120,7 +124,7 @@ def page(path, title, desc, body, ld, og_type="website", lang="fr", alt=None):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
-{hl}<meta property="og:type" content="{og_type}"><meta property="og:locale" content="{loc}"><meta property="og:site_name" content="MaintenanceIQ">
+{'<meta name="robots" content="noindex, follow">'+chr(10) if path in NOINDEX else ""}{hl}<meta property="og:type" content="{og_type}"><meta property="og:locale" content="{loc}"><meta property="og:site_name" content="MaintenanceIQ">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}{og_img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -378,12 +382,9 @@ for f in FICHES:
 <h2>Questions fréquentes</h2>
 {faq_html}
 {refs_block(f)}
-<div class="card"><strong>Un doute sur cette machine ?</strong><br>Faites le <a href="/#diagnostic">diagnostic gratuit</a> en 2 minutes sur téléphone, ou demandez le <a href="/#demande-pilote">pilote gratuit de 30 jours</a> : nous suivons 5 machines avec vous, à distance.<br>
-<a class="btn" href="https://wa.me/33698711848" target="_blank" rel="noopener">Demander l’avis de MaintenanceIQ sur WhatsApp</a></div>
-{GUIDE_CARD}
+<p class="muted noprint">Besoin d’un avis sur cette machine ? <a href="https://wa.me/33698711848" target="_blank" rel="noopener">Écrivez-nous sur WhatsApp</a> · <a href="{GUIDE}">Le guide complet « Diagnostiquer avant la panne » (29 €)</a> · <a href="{EXTRAIT}">Chapitres 1 et 2 gratuits</a></p>
 <h2>Fiches liées</h2>
-<ul>{rel}</ul>
-<p class="muted">Territoires : <a href="/mayotte/">Mayotte</a> · <a href="/la-reunion/">La Réunion</a> · <a href="/guadeloupe/">Guadeloupe</a> · <a href="/martinique/">Martinique</a> · <a href="/guyane/">Guyane</a></p>'''
+<ul>{rel}</ul>'''
     url = SITE + f"/fiches/{f['slug']}/"
     ld = [ORG,
           {"@type": "TechArticle", "headline": f["h1"], "description": f["desc"], "datePublished": f["date"], "dateModified": TODAY,
@@ -1141,6 +1142,7 @@ urls = [("/", TODAY)] + [(f"/{t}/", TODAY) for t in ["mayotte","la-reunion","gua
        [("/en/", TODAY), ("/en/guides/", TODAY), ("/en/methods/", TODAY), ("/en/about/", TODAY), ("/en/downtime-cost-calculator/", TODAY)] + \
        [(f"/en/guides/{g['slug']}/", TODAY) for g in GUIDES_EN] + [(f"/en/methods/{m['slug']}/", TODAY) for m in METHODS_EN] + \
        [("/cgv/", "2026-11-20"), ("/mentions-legales/", "2026-11-20"), ("/confidentialite/", "2026-11-14")]
+urls = [(u, d) for u, d in urls if u not in NOINDEX]
 open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls) + "</urlset>\n")
 L = ["# MaintenanceIQ", "",
