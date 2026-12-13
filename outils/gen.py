@@ -331,6 +331,25 @@ GUIDE_CARD = (f'<div class="card guide"><img src="/ebook/couverture-diagnostique
     '<div><strong>Le guide complet : « Diagnostiquer avant la panne »</strong><br>Le diagnostic machine par machine en tableaux symptôme → cause → vérification → action, '
     'la routine à installer en 30 jours et 6 fiches à imprimer. 37 pages, 29 €, téléchargement immédiat.<br>'
     f'<a class="btn" href="{GUIDE}">Voir le contenu du guide</a> <a href="{EXTRAIT}">ou lire les chapitres 1 et 2 gratuitement</a></div></div>')
+# Encart guide contextuel sur chaque fiche (conversion) : familles du chapitre 3 du guide (sommaire vérifié dans l’extrait)
+GUIDE_FAM = {"Moteur électrique": "les moteurs électriques", "Roulements": "les roulements", "Pompe": "les pompes",
+    "Courroies et transmissions": "les courroies et accouplements", "Réducteur": "les réducteurs", "Compresseur d’air": "les compresseurs d’air",
+    "Ventilateur": "les ventilateurs", "Groupe électrogène": "les groupes électrogènes", "Groupe froid": "le froid et la climatisation",
+    "Climatisation": "le froid et la climatisation", "Armoire électrique": "les armoires électriques"}
+def guide_card_fiche(f):
+    fam = GUIDE_FAM.get(f["machine"])
+    if fam:
+        txt = (f'Le guide vous apprend à la voir venir. Chapitre 3 : {fam}, plus 9 autres familles de machines, '
+               'en tableaux symptôme → cause → vérification → action. Chapitre 4 : votre routine de contrôle en 30 jours.')
+    elif f["machine"] == "Analyse vibratoire":
+        txt = ('Le vibromètre fait partie des cinq outils à petit prix du chapitre 2 du guide, offert en lecture libre. '
+               'La suite montre comment mesurer, comparer et décider avec un code couleur, machine par machine.')
+    else:
+        txt = ('Le guide vous apprend à voir venir les pannes : mesurer peu mais toujours de la même façon, '
+               'comparer plutôt que deviner, décider avec un code couleur, puis tenir une routine de contrôle en 30 jours.')
+    return ('<div class="card guide noprint"><img src="/ebook/couverture-diagnostiquer-avant-la-panne.jpg" alt="Couverture du guide Diagnostiquer avant la panne" width="827" height="1170" loading="lazy">'
+            f'<div><strong>Éviter que cette panne revienne</strong><br>{txt} 37 pages, 6 fiches à imprimer, 29 €.<br>'
+            f'<a class="btn" href="{GUIDE}">Voir le guide</a><br><a href="{EXTRAIT}">Lire gratuitement les chapitres 1 et 2</a></div></div>\n')
 REF_ELEC = "NF C 18-510 : prévention du risque électrique et <a href=\"/habilitation-electrique/\">habilitation électrique</a>"
 REF_VIB = "ISO 20816 : mesure et évaluation des vibrations des machines (remplace l’ISO 10816)"
 REFS = {
@@ -379,10 +398,10 @@ for f in FICHES:
 {schema_block(f["slug"])}{cas_block(f["slug"])}<h2>Que faire</h2>
 <ol>{"".join(f"<li>{x}</li>" for x in f["faire"])}</ol>
 <div class="card"><strong>Sécurité d’abord.</strong> {f["secu"]} Les consignes de votre site et du constructeur passent toujours avant cette fiche.</div>
-<h2>Questions fréquentes</h2>
+{guide_card_fiche(f)}<h2>Questions fréquentes</h2>
 {faq_html}
 {refs_block(f)}
-<p class="muted noprint">Besoin d’un avis sur cette machine ? <a href="https://wa.me/33698711848" target="_blank" rel="noopener">Écrivez-nous sur WhatsApp</a> · <a href="{GUIDE}">Le guide complet « Diagnostiquer avant la panne » (29 €)</a> · <a href="{EXTRAIT}">Chapitres 1 et 2 gratuits</a></p>
+<p class="muted noprint">Besoin d’un avis sur cette machine ? <a href="https://wa.me/33698711848" target="_blank" rel="noopener">Écrivez-nous sur WhatsApp</a>.</p>
 <h2>Fiches liées</h2>
 <ul>{rel}</ul>'''
     url = SITE + f"/fiches/{f['slug']}/"
