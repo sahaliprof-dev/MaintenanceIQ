@@ -122,6 +122,8 @@ Contact : sahali.prof@gmail.com · WhatsApp +33 6 98 71 18 48
 - [Automate en défaut intermittent : méthode](https://www.maintenanceiq.fr/fiches/automate-defaut-intermittent/): Une machine s’arrête au hasard sur un défaut automate qui disparaît au réarmement ? Alimentation, connectique, capteurs, CEM : la méthode pour le trouver.
 - [Capteur inductif qui ne détecte plus : causes](https://www.maintenanceiq.fr/fiches/capteur-inductif-ne-detecte-plus/): Machine bloquée en attente d’un capteur ? Distance, cible, copeaux, câble, alimentation : les contrôles simples d’un détecteur de proximité inductif.
 - [Brûleur fioul en sécurité : causes et réflexes](https://www.maintenanceiq.fr/fiches/bruleur-fioul-en-securite/): Voyant rouge sur la chaudière fioul ? Cuve, vanne, réarmement unique, filtre, entretien : ce que l’on peut vérifier et quand appeler un chauffagiste.
+- [Moteur électrique inondé : remise en service](https://www.maintenanceiq.fr/fiches/moteur-electrique-apres-inondation/): Moteur noyé par une crue ou une fuite ? Ne le remettez pas sous tension : consignation, nettoyage, séchage, test d’isolement, roulements, pas à pas.
+- [BAES en défaut : causes et que faire](https://www.maintenanceiq.fr/fiches/eclairage-de-securite-en-defaut/): Voyant orange ou clignotant, bloc qui ne s’allume plus au test, autonomie trop courte : comprendre un bloc d’éclairage de sécurité en défaut et réagir.
 
 ## Méthodes (FR)
 - [Types de maintenance : corrective, préventive…](https://www.maintenanceiq.fr/methodes/types-de-maintenance/): Corrective, préventive systématique, conditionnelle, prévisionnelle : définitions, avantages, limites et comment les combiner sur un petit site.
@@ -136,6 +138,7 @@ Contact : sahali.prof@gmail.com · WhatsApp +33 6 98 71 18 48
 - [Consignation des machines : les étapes clés](https://www.maintenanceiq.fr/methodes/consignation-securite-des-interventions/): Séparer, condamner, identifier, vérifier, dissiper les énergies : les étapes de la consignation avant d’intervenir sur une machine, et qui peut le faire.
 - [Lubrification des machines : méthode simple](https://www.maintenanceiq.fr/methodes/lubrification-des-machines/): Graissage des roulements, huile des réducteurs, propreté, fréquences : organiser la lubrification d’un site pour éviter les pannes les plus courantes.
 - [Maintenance de premier niveau : mode d’emploi](https://www.maintenanceiq.fr/methodes/maintenance-de-premier-niveau/): Nettoyer, contrôler, purger, signaler : les tâches de maintenance de premier niveau confiées aux opérateurs, leurs limites et comment les organiser.
+- [Gamme de maintenance : comment la rédiger](https://www.maintenanceiq.fr/methodes/gamme-de-maintenance/): En-tête, opérations numérotées, critères d’acceptation, sécurité, retour terrain : la méthode pour écrire une gamme de maintenance qu’on suit vraiment.
 
 ## Guides (EN)
 - [Pump making a gravel noise: cavitation](https://www.maintenanceiq.fr/en/guides/pump-cavitation/): Gravel noise, vibration, falling flow: how to recognise cavitation in a centrifugal pump, what to check and what to do before it breaks.
@@ -151,6 +154,8 @@ Contact : sahali.prof@gmail.com · WhatsApp +33 6 98 71 18 48
 - [Motor hums but won’t start: causes](https://www.maintenanceiq.fr/en/guides/motor-hums-but-will-not-start/): The motor hums without turning? Missing phase, capacitor, locked rotor, seized bearing: how to find the cause without burning the winding.
 - [Electric motor keeps tripping: causes](https://www.maintenanceiq.fr/en/guides/motor-keeps-tripping/): A motor that trips its protection: insulation weakened by moisture, mechanical overload, a lost phase or a badly set overload relay. The checks in order.
 - [Compressed air leaks: detection and cost](https://www.maintenanceiq.fr/en/guides/compressed-air-leaks/): Leaks often waste a large share of the air a compressor produces. Simple ways to find them, estimate their cost and fix the worst ones first.
+- [Cold room not cold enough: causes and checks](https://www.maintenanceiq.fr/en/guides/cold-room-temperature-rising/): Rising temperature, compressor running non-stop, ice build-up, high-pressure trips: causes and checks for a refrigeration unit in a hot climate.
+- [Conveyor belt mistracking: causes and adjustment](https://www.maintenanceiq.fr/en/guides/conveyor-belt-tracking-off-centre/): Belt rubbing on one side and fraying? Misaligned idlers, dirty pulley, off-centre loading, crooked splice: how to find and correct belt mistracking.
 - [Types of maintenance explained](https://www.maintenanceiq.fr/en/methods/types-of-maintenance/): Corrective, time-based preventive, condition-based and predictive maintenance: definitions, pros, limits and how to combine them on a small site.
 - [The P-F curve and P-F interval explained](https://www.maintenanceiq.fr/en/methods/p-f-curve/): Point P (detectable defect), point F (failure) and the P-F interval: how this curve sets the frequency of your inspections.
 - [Machine criticality: the A, B, C grid](https://www.maintenanceiq.fr/en/methods/machine-criticality/): A simple four-criteria grid to rank your machines A, B or C and decide how often to inspect them. Worked example included.
@@ -159,6 +164,7 @@ Contact : sahali.prof@gmail.com · WhatsApp +33 6 98 71 18 48
 - [Preventive maintenance plan: 6 steps](https://www.maintenanceiq.fr/en/methods/preventive-maintenance-plan/): Asset list, criticality, manufacturer recommendations, task lists, intervals, follow-up: build a simple preventive maintenance plan your team will keep.
 - [Lockout/tagout (LOTO): the key steps](https://www.maintenanceiq.fr/en/methods/lockout-tagout/): Isolate, lock, tag, dissipate stored energy, verify: the lockout/tagout steps before working on a machine, and who is allowed to do it.
 - [Machine lubrication: a simple method](https://www.maintenanceiq.fr/en/methods/machine-lubrication/): Greasing bearings, gearbox oil, cleanliness, intervals: how to organise lubrication on a site to prevent the most common breakdowns.
+- [First-level maintenance: a practical guide](https://www.maintenanceiq.fr/en/methods/first-level-maintenance/): Cleaning, checking, draining, reporting: the first-level maintenance tasks entrusted to operators, their limits and how to organise them.
 
 ## Territoires d'outre-mer (FR)
 - [Mayotte](https://www.maintenanceiq.fr/mayotte/)
