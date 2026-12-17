@@ -388,7 +388,7 @@ for f in FICHES:
     faq_html = "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in f["faq"])
     body = f'''<p class="muted"><a href="/">Accueil</a> › <a href="/fiches/">Fiches terrain</a> › {f["machine"]}</p>
 <h1>{f["h1"]}</h1>
-<p class="muted"><span class="niv {NIV_CLASS[f["niveau"]]}">Niveau : {f["niveau"]}</span> {f["domaine"]} · {f["machine"]} · publiée le {fr_date(f["date"])}, mise à jour le {fr_date(TODAY)} · par <a href="/a-propos/">SAHALI</a>, MaintenanceIQ</p>
+<p class="muted"><span class="niv {NIV_CLASS[f["niveau"]]}">Niveau : {f["niveau"]}</span> {f["domaine"]} · {f["machine"]} · publiée le {fr_date(f["date"])}, mise à jour le {fr_date(max(f["date"], TODAY))} · par <a href="/a-propos/">SAHALI</a>, MaintenanceIQ</p>
 <p>{f["intro"]}</p>
 <h2>Les signes qui doivent alerter</h2>
 <ul>{"".join(f"<li>{x}</li>" for x in f["signes"])}</ul>
@@ -406,7 +406,7 @@ for f in FICHES:
 <ul>{rel}</ul>'''
     url = SITE + f"/fiches/{f['slug']}/"
     ld = [ORG,
-          {"@type": "TechArticle", "headline": f["h1"], "description": f["desc"], "datePublished": f["date"], "dateModified": TODAY,
+          {"@type": "TechArticle", "headline": f["h1"], "description": f["desc"], "datePublished": f["date"], "dateModified": max(f["date"], TODAY),
            "inLanguage": "fr", "about": f["machine"], "author": {"@type": "Person", "name": "SAHALI", "url": SITE + "/a-propos/"},
            "publisher": {"@id": SITE + "/#org"}, "mainEntityOfPage": url, "image": SITE + "/og-image.png"},
           {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in f["faq"]]},
@@ -1161,7 +1161,7 @@ _guide()
 
 # ---------- sitemap et llms.txt ----------
 urls = [("/", TODAY)] + [(f"/{t}/", TODAY) for t in ["mayotte","la-reunion","guadeloupe","martinique","guyane"]] + \
-       [("/fiches/", TODAY)] + [(f"/fiches/{f['slug']}/", TODAY) for f in FICHES] + \
+       [("/fiches/", TODAY)] + [(f"/fiches/{f['slug']}/", max(f['date'], TODAY)) for f in FICHES] + \
        [("/methodes/", TODAY)] + [(f"/methodes/{m['slug']}/", TODAY) for m in METHODES] + \
        [("/trouver-ma-panne/", TODAY), (GUIDE, TODAY), ("/calculateur-cout-panne/", TODAY), ("/glossaire/", TODAY), ("/a-propos/", TODAY), ("/calculateurs/", TODAY), ("/carnet-idees/", TODAY), ("/habilitation-electrique/", TODAY), ("/qcm-habilitation-electrique/", TODAY), ("/qcm-habilitation-electrique/integrer/", TODAY)] + [(f"/habilitation-electrique/{x['slug']}/", TODAY) for x in SYMBOLES] + \
        [(f"/calculateurs/{c['slug']}/", TODAY) for c in CALCS] + [(f"/modeles/{m['slug']}/", TODAY) for m in MODELES] + \
