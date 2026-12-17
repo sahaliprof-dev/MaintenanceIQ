@@ -77,7 +77,7 @@ def crumbs(items):
 NOINDEX = {"/mayotte/", "/la-reunion/", "/guadeloupe/", "/martinique/", "/guyane/",
            "/modeles/check-list-ronde/", "/qcm-habilitation-electrique/integrer/"}
 
-def page(path, title, desc, body, ld, og_type="website", lang="fr", alt=None):
+def page(path, title, desc, body, ld, og_type="website", lang="fr", alt=None, head_extra=""):
     url = SITE + path
     if len(title) > 60 and title.endswith(" — MaintenanceIQ"):
         title = title[: -len(" — MaintenanceIQ")]
@@ -131,7 +131,7 @@ def page(path, title, desc, body, ld, og_type="website", lang="fr", alt=None):
 <link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/pages.css">
 <script type="application/ld+json">{ldjson}</script>
 <link rel="alternate" type="application/rss+xml" title="MaintenanceIQ" href="{'/en/feed.xml' if lang=='en' else '/feed.xml'}">
-{ADSENSE}</head><body>
+{ADSENSE}{head_extra}</head><body>
 <header class="top"><div class="wrap"><a href="{'/en/' if lang=='en' else '/'}">MaintenanceIQ</a><span>{head_link}{switch}</span></div></header>{'' if lang=='en' else NAV_FR.replace(f'href="{path}"', f'href="{path}" aria-current="page"')}
 <main><div class="wrap">
 {body}
@@ -1111,6 +1111,25 @@ go()})();</script>'''
 _assistant()
 
 # ---------- Page de vente du guide ----------
+GUIDE_CSS = """<style>
+.apercu{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin:12px -2px 0;-webkit-overflow-scrolling:touch}
+.apercu figure{flex:0 0 min(72%,240px);margin:0;scroll-snap-align:start}
+.apercu a{display:block;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#fff;box-shadow:0 2px 8px rgba(20,32,29,.18)}
+.apercu a:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.apercu img{display:block;width:100%;height:auto}
+.apercu figcaption{margin-top:8px;font-size:15px;line-height:1.4;color:var(--muted)}
+.valeur{background:var(--bg-2);border:1px solid var(--line);border-radius:6px;padding:18px;margin:18px 0}
+.valeur p{margin:0 0 8px}.valeur p:last-child{margin:0}
+.barre{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--enamel);color:var(--on-enamel);padding:10px 18px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -2px 10px rgba(0,0,0,.2);transform:translateY(110%);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.barre.on{transform:none}
+.barre span{font:700 16px/1.25 var(--body)}
+.barre a{flex:none;background:#F0F3E9;color:#14201D;text-decoration:none;font-weight:700;padding:11px 16px;border-radius:6px}
+.barre a:focus-visible{outline:3px solid #79D49B;outline-offset:2px}
+@media (min-width:900px){.barre{display:none}}
+@media (prefers-reduced-motion:reduce){.barre{transition:none}}
+@media print{.barre{display:none}}
+</style>
+"""
 def _guide():
     faq = [
      ("Sous quelle forme est le guide ?", "Un PDF de 37 pages, protégé par un mot de passe affiché après le paiement. Il se lit sur téléphone, tablette ou ordinateur, et les fiches s’impriment en A4."),
@@ -1124,9 +1143,16 @@ def _guide():
 <p><strong>Le guide terrain de la maintenance conditionnelle, sans capteurs ni logiciel coûteux.</strong> Repérez les défauts des semaines avant l’arrêt, avec vos sens et cinq outils à petit prix.</p>
 <div class="gtop"><img src="/ebook/couverture-diagnostiquer-avant-la-panne.jpg" alt="Couverture du guide Diagnostiquer avant la panne" width="827" height="1170">
 <div><p class="gprice">29 €</p><p>PDF de 37 pages · 4 chapitres · 6 fiches à imprimer · téléchargement immédiat</p>
-<p><a class="btn" href="{BUY}" target="_blank" rel="noopener">Acheter le guide</a></p>
+<p id="achat-haut"><a class="btn" href="{BUY}" target="_blank" rel="noopener">Acheter le guide</a></p>
 <p><a href="{EXTRAIT}">Lire gratuitement les chapitres 1 et 2 (16 pages)</a></p>
 <p class="muted">Paiement sécurisé par Stripe. En payant, vous acceptez les <a href="/cgv/">conditions de vente</a>.</p></div></div>
+<h2>Feuilletez le guide</h2>
+<p>Trois pages réelles du PDF payant, sans retouche. Touchez une page pour l’agrandir.</p>
+<div class="apercu">
+<figure><a href="/ebook/apercu/page-17.jpg" target="_blank" rel="noopener"><img src="/ebook/apercu/page-17.jpg" width="909" height="1287" loading="lazy" alt="Page 17 du guide : tableau de diagnostic des moteurs électriques, symptôme, causes probables, vérification et action"></a><figcaption>Chapitre 3 : le diagnostic des moteurs électriques, symptôme par symptôme.</figcaption></figure>
+<figure><a href="/ebook/apercu/page-26.jpg" target="_blank" rel="noopener"><img src="/ebook/apercu/page-26.jpg" width="909" height="1287" loading="lazy" alt="Page 26 du guide : plan de mise en place semaine par semaine et feu tricolore de décision vert, jaune, orange, rouge"></a><figcaption>Chapitre 4 : le plan en 4 semaines et le feu tricolore de décision.</figcaption></figure>
+<figure><a href="/ebook/apercu/page-31.jpg" target="_blank" rel="noopener"><img src="/ebook/apercu/page-31.jpg" width="909" height="1287" loading="lazy" alt="Page 31 du guide : fiche F1, tableau récapitulatif des seuils de vibration, température, courant, tension et isolement"></a><figcaption>Fiche F1 : les seuils vert, jaune, orange, rouge à afficher dans l’atelier.</figcaption></figure>
+</div>
 <h2>Pour qui</h2>
 <p>Pour tous ceux qui n’ont ni capteurs connectés ni service méthodes, mais pour qui une seule panne peut arrêter l’activité pendant des jours : l’atelier de 5 à 50 machines, la petite usine, le site isolé, l’hôtel, la station de pompage, la boulangerie industrielle, l’entreprise de BTP.</p>
 <h2>La méthode en trois idées</h2>
@@ -1140,6 +1166,8 @@ def _guide():
 <li><strong>Le diagnostic machine par machine</strong>, en tableaux symptôme → cause → vérification → action : moteurs, roulements, pompes, courroies et accouplements, réducteurs, compresseurs d’air, ventilateurs, groupes électrogènes, froid et climatisation, armoires électriques.</li>
 <li><strong>Votre routine en 30 jours</strong> : semaine par semaine, le feu tricolore de décision, le calcul du coût d’une panne pour convaincre votre direction, les 10 erreurs à éviter.</li></ol>
 <p><strong>Les 6 fiches à imprimer :</strong> tableau des seuils, fiche machine, tournée hebdomadaire, essai mensuel du groupe électrogène, registre des mesures, glossaire.</p>
+<div class="valeur"><p><strong>29 €, c’est le prix de quelques minutes d’arrêt.</strong> Production perdue, main-d’œuvre immobilisée, pièce commandée en urgence : une panne coûte vite des centaines d’euros, et bien plus sur un site isolé où la pièce met des jours à arriver.</p>
+<p>Chiffrez la vôtre en une minute avec le <a href="/calculateur-cout-panne/">calculateur gratuit du coût d’une panne</a>. Un seul défaut repéré à temps paie le guide.</p></div>
 <div class="card"><strong>Deux fiches offertes.</strong> Inscrivez-vous à la lettre gratuite (une panne expliquée par semaine) et recevez le tableau des seuils et la fiche machine du guide.<br><a class="btn" href="{NEWSLETTER}" target="_blank" rel="noopener">Recevoir les 2 fiches</a></div>
 <h2>Ce que le guide n’est pas</h2>
 <p>Il ne remplace ni la notice du constructeur, ni les consignes de sécurité de votre site, ni une habilitation électrique. Il ne prédit pas la date d’une panne : il vous aide à voir les signes à temps et à décider quoi faire.</p>
@@ -1147,7 +1175,9 @@ def _guide():
 <p>Écrit par <a href="/a-propos/">SAHALI</a>, agent de maintenance industrielle habilité BR, après plusieurs années en production industrielle. Les <a href="/fiches/">{len(FICHES)} fiches terrain</a> du site, gratuites, suivent la même méthode.</p>
 <h2>Questions fréquentes</h2>
 {"".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in faq)}
-<p><a class="btn" href="{BUY}" target="_blank" rel="noopener">Acheter le guide, 29 €</a></p>'''
+<p id="achat-fin"><a class="btn" href="{BUY}" target="_blank" rel="noopener">Acheter le guide, 29 €</a></p>
+<div class="barre" id="barre" aria-hidden="true"><span>Guide PDF · 29 €</span><a href="{BUY}" target="_blank" rel="noopener" tabindex="-1">Acheter le guide</a></div>
+<script>(function(){{var b=document.getElementById("barre"),h=document.getElementById("achat-haut"),f=document.getElementById("achat-fin");if(!b||!h||!f)return;var a=b.querySelector("a"),t=0;function u(){{t=0;var vh=window.innerHeight,on=h.getBoundingClientRect().bottom<0&&f.getBoundingClientRect().top>vh;b.classList.toggle("on",on);b.setAttribute("aria-hidden",on?"false":"true");a.tabIndex=on?0:-1}}function q(){{if(!t)t=requestAnimationFrame(u)}}addEventListener("scroll",q,{{passive:true}});addEventListener("resize",q);u()}})();</script>'''
     ld = [ORG, {"@type": "Book", "@id": SITE + GUIDE + "#livre", "name": "Diagnostiquer avant la panne", "bookFormat": "https://schema.org/EBook", "inLanguage": "fr", "numberOfPages": 37,
                 "author": {"@type": "Person", "name": "SAHALI", "url": SITE + "/a-propos/"}, "publisher": {"@id": SITE + "/#org"},
                 "image": SITE + "/ebook/couverture-diagnostiquer-avant-la-panne.jpg", "url": SITE + GUIDE,
@@ -1156,14 +1186,14 @@ def _guide():
           {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
           crumbs([("Accueil", "/"), ("Le guide", GUIDE)])]
     page(GUIDE, "Guide « Diagnostiquer avant la panne » (PDF, 29 €) — MaintenanceIQ",
-         "Le guide terrain de la maintenance conditionnelle sans capteurs : diagnostic machine par machine, routine en 30 jours, 6 fiches à imprimer. Chapitres 1 et 2 gratuits.", body, ld)
+         "Le guide terrain de la maintenance conditionnelle sans capteurs : diagnostic machine par machine, routine en 30 jours, 6 fiches à imprimer. Chapitres 1 et 2 gratuits.", body, ld, head_extra=GUIDE_CSS)
 _guide()
 
 # ---------- sitemap et llms.txt ----------
 urls = [("/", TODAY)] + [(f"/{t}/", TODAY) for t in ["mayotte","la-reunion","guadeloupe","martinique","guyane"]] + \
        [("/fiches/", TODAY)] + [(f"/fiches/{f['slug']}/", max(f['date'], TODAY)) for f in FICHES] + \
        [("/methodes/", TODAY)] + [(f"/methodes/{m['slug']}/", TODAY) for m in METHODES] + \
-       [("/trouver-ma-panne/", TODAY), (GUIDE, TODAY), ("/calculateur-cout-panne/", TODAY), ("/glossaire/", TODAY), ("/a-propos/", TODAY), ("/calculateurs/", TODAY), ("/carnet-idees/", TODAY), ("/habilitation-electrique/", TODAY), ("/qcm-habilitation-electrique/", TODAY), ("/qcm-habilitation-electrique/integrer/", TODAY)] + [(f"/habilitation-electrique/{x['slug']}/", TODAY) for x in SYMBOLES] + \
+       [("/trouver-ma-panne/", TODAY), (GUIDE, "2026-12-17"), ("/calculateur-cout-panne/", TODAY), ("/glossaire/", TODAY), ("/a-propos/", TODAY), ("/calculateurs/", TODAY), ("/carnet-idees/", TODAY), ("/habilitation-electrique/", TODAY), ("/qcm-habilitation-electrique/", TODAY), ("/qcm-habilitation-electrique/integrer/", TODAY)] + [(f"/habilitation-electrique/{x['slug']}/", TODAY) for x in SYMBOLES] + \
        [(f"/calculateurs/{c['slug']}/", TODAY) for c in CALCS] + [(f"/modeles/{m['slug']}/", TODAY) for m in MODELES] + \
        [("/en/", TODAY), ("/en/guides/", TODAY), ("/en/methods/", TODAY), ("/en/about/", TODAY), ("/en/downtime-cost-calculator/", TODAY)] + \
        [(f"/en/guides/{g['slug']}/", TODAY) for g in GUIDES_EN] + [(f"/en/methods/{m['slug']}/", TODAY) for m in METHODS_EN] + \
