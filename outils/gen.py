@@ -363,7 +363,7 @@ REFS = {
  "Onduleur": [REF_ELEC], "Automate programmable": [REF_ELEC], "Compresseur d’air": [], "Pneumatique": [], "Ventilation": [], "Chauffage": [],
 }
 def refs_block(f):
-    L = REFS.get(f["machine"], []) + ["INRS (inrs.fr) : consignation et déconsignation des équipements de travail avant toute intervention",
+    L = REFS.get(f.get("machine"), []) + ["INRS (inrs.fr) : consignation et déconsignation des équipements de travail avant toute intervention",
                               "La notice et le plan de maintenance du constructeur de votre équipement, qui passent avant cette fiche"]
     return '<h2>Références</h2><ul class="refs">' + "".join(f"<li>{x}</li>" for x in L) + "</ul>\n"
 
@@ -511,7 +511,7 @@ for m in METHODES:
 {secs}
 <h2>Questions fréquentes</h2>
 {faq_html}
-{refs_block(f)}
+{refs_block(m)}
 <div class="card"><strong>Passer à la pratique</strong><br>Faites le <a href="/#diagnostic">diagnostic gratuit</a>, <a href="/calculateur-cout-panne/">calculez le coût d’une panne</a>, ou demandez le <a href="/#demande-pilote">pilote gratuit de 30 jours</a> : nous mettons la méthode en place avec vous, à distance.</div>
 <h2>Fiches terrain liées</h2><ul>{fl}</ul>
 <h2>Autres méthodes</h2><ul>{others}</ul>'''

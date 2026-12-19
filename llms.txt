@@ -125,6 +125,7 @@ Contact : sahali.prof@gmail.com · WhatsApp +33 6 98 71 18 48
 - [Moteur électrique inondé : remise en service](https://www.maintenanceiq.fr/fiches/moteur-electrique-apres-inondation/): Moteur noyé par une crue ou une fuite ? Ne le remettez pas sous tension : consignation, nettoyage, séchage, test d’isolement, roulements, pas à pas.
 - [BAES en défaut : causes et que faire](https://www.maintenanceiq.fr/fiches/eclairage-de-securite-en-defaut/): Voyant orange ou clignotant, bloc qui ne s’allume plus au test, autonomie trop courte : comprendre un bloc d’éclairage de sécurité en défaut et réagir.
 - [Électrovanne qui ne s’ouvre pas : causes](https://www.maintenanceiq.fr/fiches/electrovanne-ne-s-ouvre-pas/): Électrovanne bloquée, qui ne commute plus ou fuit fermée ? Tension, bobine, pression minimale, impuretés, membrane : les contrôles dans l’ordre.
+- [Groupe froid en défaut basse pression : causes](https://www.maintenanceiq.fr/fiches/groupe-froid-coupe-basse-pression/): Le pressostat BP coupe le compresseur ? Évaporateur pris en glace, ventilateur arrêté, manque de fluide, filtre bouché : quoi vérifier avant le frigoriste.
 
 ## Méthodes (FR)
 - [Types de maintenance : corrective, préventive…](https://www.maintenanceiq.fr/methodes/types-de-maintenance/): Corrective, préventive systématique, conditionnelle, prévisionnelle : définitions, avantages, limites et comment les combiner sur un petit site.

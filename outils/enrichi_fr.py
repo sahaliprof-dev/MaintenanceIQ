@@ -138,3 +138,11 @@ REPERES.update({
 CAS_TYPE.update({
 "electrovanne-ne-s-ouvre-pas": ("La vanne qui ne s’ouvrait qu’en journée", "Sur un poste de lavage alimenté par une cuve en hauteur, l’électrovanne de remplissage refuse de s’ouvrir certains matins, alors que la bobine reçoit bien sa tension. La vanne est pilotée : la nuit, la cuve d’alimentation se vide en partie et la pression devient trop faible pour soulever la membrane. Le niveau de la cuve est relevé et la vanne remplacée par un modèle assisté, qui s’ouvre dès 0 bar.", "Une bobine alimentée qui n’ouvre pas n’est pas forcément grillée : regardez d’abord la pression."),
 })
+
+# ---- Ajouts du 19/12/2026 ----
+REPERES.update({
+"groupe-froid-coupe-basse-pression": [("Voyant liquide, installation en régime stable","Liquide clair, sans bulles en continu ; indicateur d’humidité vert = sec, jaune = humidité dans le circuit"),("Contrôle d’étanchéité périodique obligatoire","Dès 5 tonnes équivalent CO₂ de fluide fluoré dans l’installation (réglementation européenne sur les gaz fluorés) : voir l’étiquette de l’équipement"),("Démarrages du compresseur","Limités par le constructeur, souvent de l’ordre de 6 à 12 par heure : voir la notice ; au-delà, on parle de courts cycles")],
+})
+CAS_TYPE.update({
+"groupe-froid-coupe-basse-pression": ("Le défaut BP qui ressemblait à une fuite", "Dans la chambre froide d’une boucherie, le groupe s’arrête plusieurs fois par jour sur défaut basse pression. On pense d’abord à une fuite de fluide. En ouvrant la porte, l’évaporateur est presque entièrement pris en glace : un des deux ventilateurs ne tourne plus, son moteur est grippé. Le moteur est remplacé, la batterie dégivrée, et le groupe ne coupe plus. Le frigoriste, appelé par précaution, ne trouve aucune fuite.", "Avant de soupçonner le circuit, regardez si l’évaporateur souffle."),
+})
