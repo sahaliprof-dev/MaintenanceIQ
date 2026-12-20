@@ -118,3 +118,28 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important}}
 @media print{.top,nav.sub,footer,.card,.noprint,ins,iframe{display:none!important}.printonly{display:block}body{background:#fff;font-size:12px}main{padding:0}.tw{border:0}}
+
+/* Outils (Trouver ma panne, calculateurs) : même panneau émail que le diagnostic de l'accueil */
+form.card,.card.tmp{--ink:#F0F3E9;--muted:#BCCDC4;--line:#47695F;--link:#F0F3E9;background:var(--enamel);color:var(--on-enamel);border:0;border-radius:14px;padding:22px 20px;box-shadow:0 2px 4px rgba(0,0,0,.12),0 22px 44px -22px rgba(20,32,29,.7)}
+form.card label,.card.tmp label{color:#BCCDC4;font-weight:600;font-size:15px}
+form.card label strong,.card.tmp label strong{color:#F0F3E9}
+form.card input,form.card select,.card.tmp input[type=search]{background:#183129;color:#F0F3E9;border:1px solid #47695F;border-radius:8px;margin-top:6px;caret-color:#F2CC55;font-variant-numeric:tabular-nums}
+@media (prefers-color-scheme:dark){form.card input,form.card select,.card.tmp input[type=search]{background:#152A24;border-color:#41645A}}
+form.card input::placeholder,.card.tmp input::placeholder{color:#BCCDC4;opacity:.85}
+form.card input:focus,form.card select:focus,.card.tmp input[type=search]:focus{outline:none;border-color:#BCCDC4;box-shadow:0 0 0 3px rgba(242,204,85,.35)}
+form.card p,.card.tmp p{color:inherit}
+form.card strong#tot{display:block;font:900 52px/1 var(--display);color:#F2CC55;margin-top:6px;letter-spacing:.005em}
+form.card .muted,.card.tmp .muted{color:#BCCDC4}
+.card.tmp .tst{font:800 26px/1.05 var(--display);color:#F0F3E9}
+.card.tmp .tchip{background:#183129;color:#F0F3E9;border-color:#47695F;border-radius:10px}
+.card.tmp .tchip:hover{border-color:#BCCDC4}
+.card.tmp .tchip[aria-pressed="true"]{background:#F0F3E9;color:#21403A;border-color:#F0F3E9}
+.card.tmp .tres{--ink:#14201D;--muted:#4A5A55;--line:#B4BDB5;--link:#21403A;background:#EDF0EA;color:#14201D;border:0;border-radius:12px;box-shadow:0 2px 4px rgba(0,0,0,.12),0 18px 36px -18px rgba(0,0,0,.55);animation:res-in .4s var(--ease)}
+.card.tmp .tres .btn{background:#21403A;color:#F0F3E9;border-color:#21403A}
+.card.tmp .tstop{--ink:#14201D;background:#FBE9E7;color:#14201D;border-color:#B23A2B}
+.card.tmp .tlist a,.card.tmp #tqr a{color:#F0F3E9}
+.card.tmp .tres a{color:#21403A}
+#out.card{background:var(--bg-2);border:0;border-radius:14px;margin-top:-6px;box-shadow:0 2px 4px rgba(0,0,0,.08),0 16px 32px -18px rgba(20,32,29,.45);font-size:17px}
+#out.card strong,#out.card b{font-variant-numeric:tabular-nums}
+@keyframes res-in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.card.tmp .tres{animation:none}}
