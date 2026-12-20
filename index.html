@@ -142,6 +142,7 @@ details.mes[open] summary::after{transform:translateY(2px) rotate(225deg)}
 .vstrip{display:none}
 @media(max-width:860px){.vstrip{--lv:var(--watch);position:fixed;left:16px;right:78px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:49;display:grid;grid-template-columns:auto minmax(0,1fr) 30px;align-items:center;gap:12px;background:var(--lv);color:var(--zone-ink);text-decoration:none;border-radius:999px;padding:9px 10px 9px 18px;box-shadow:0 2px 4px rgba(0,0,0,.15),0 10px 24px -8px rgba(0,0,0,.5);transition:background-color .45s var(--ease),opacity .3s var(--ease),transform .3s var(--ease)}
 .vstrip[hidden]{display:grid!important;opacity:0;transform:translateY(12px);pointer-events:none;visibility:hidden}
+@media(min-width:521px){.vstrip{right:168px}}
 .vstrip b{font:900 24px/1 var(--display)}
 .vstrip .gauge{margin:0}
 .vstrip svg{width:30px;height:30px;padding:6px;border-radius:50%;background:rgba(20,32,29,.14)}}
