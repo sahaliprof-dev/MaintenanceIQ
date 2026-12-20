@@ -22,150 +22,269 @@
 <link rel="preload" href="/assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
 <style>
-/* Layout: a phone-first field card in machine enamel green. Pick the machine, tap what you see, read the verdict plate, send it. */
+/* Accueil : carte de terrain en émail vert. On choisit la machine, on coche ce qu'on voit, on lit la plaque de résultat, on l'envoie. */
 :root{
   --bg:#DFE3DC; --bg-2:#EDF0EA; --ink:#14201D; --muted:#4A5A55; --line:#B4BDB5;
   --plate:#CBD1CA; --rivet:#8C9690;
-  --enamel:#21403A; --enamel-2:#2C4F47; --enamel-line:#47695F; --on-enamel:#F0F3E9; --on-enamel-2:#BCCDC4;
+  --enamel:#21403A; --enamel-2:#2C4F47; --enamel-3:#183129; --enamel-line:#47695F; --on-enamel:#F0F3E9; --on-enamel-2:#BCCDC4;
   --good:#79D49B; --watch:#F2CC55; --alert:#F39A4C; --crit:#FF8370; --zone-ink:#14201D;
   --btn:#21403A; --btn-ink:#F0F3E9;
   --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
   --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:6px; --r-lg:10px;
+  --lift:0 1px 2px rgba(20,32,29,.08),0 8px 24px -12px rgba(20,32,29,.28);
+  --ease:cubic-bezier(.16,1,.3,1);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#121A18; --bg-2:#19231F; --ink:#E8EDE5; --muted:#A5B4AC; --line:#34443E;
   --plate:#26332E; --rivet:#55655E;
-  --enamel:#1D3831; --enamel-2:#274A41; --enamel-line:#41645A;
-  --btn:#E8EDE5; --btn-ink:#14201D; color-scheme:dark}}
+  --enamel:#1D3831; --enamel-2:#274A41; --enamel-3:#152A24; --enamel-line:#41645A;
+  --btn:#E8EDE5; --btn-ink:#14201D; --lift:0 1px 2px rgba(0,0,0,.3),0 10px 28px -12px rgba(0,0,0,.6); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#121A18; --bg-2:#19231F; --ink:#E8EDE5; --muted:#A5B4AC; --line:#34443E;
   --plate:#26332E; --rivet:#55655E;
-  --enamel:#1D3831; --enamel-2:#274A41; --enamel-line:#41645A;
-  --btn:#E8EDE5; --btn-ink:#14201D; color-scheme:dark}
+  --enamel:#1D3831; --enamel-2:#274A41; --enamel-3:#152A24; --enamel-line:#41645A;
+  --btn:#E8EDE5; --btn-ink:#14201D; --lift:0 1px 2px rgba(0,0,0,.3),0 10px 28px -12px rgba(0,0,0,.6); color-scheme:dark}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:112px}
-body{background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body)}
+html{scroll-behavior:smooth;scroll-padding-top:112px;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body);caret-color:var(--enamel);font-variant-numeric:tabular-nums}
+::selection{background:var(--watch);color:var(--zone-ink)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-.wrap{max-width:1040px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-:focus-visible{outline:3px solid var(--watch);outline-offset:2px}
-h1,h2,h3{font-family:var(--display);line-height:1;margin:0;text-wrap:balance}
-h2{font-size:clamp(36px,6vw,60px);font-weight:800}
-h3{font-size:27px;font-weight:700}
+.wrap{max-width:1120px;margin-inline:auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:3px solid var(--watch);outline-offset:2px;border-radius:4px}
+a{text-underline-offset:3px;text-decoration-thickness:1px}
+h1,h2,h3{font-family:var(--display);line-height:1;margin:0;text-wrap:balance;letter-spacing:.002em}
+h2{font-size:clamp(36px,6vw,58px);font-weight:800}
+h3{font-size:26px;font-weight:700}
 p{margin:0}
-.lead{max-width:60ch;color:var(--muted);font-size:18px}
-header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:8px 20px;min-height:56px}
-.brand{font-family:var(--display);font-weight:900;font-size:26px;text-decoration:none;color:inherit;margin-right:auto}
-nav.sub{border-top:1px solid var(--line)}nav.sub .wrap{display:flex;gap:4px 18px;overflow-x:auto;white-space:nowrap;padding-block:9px;scrollbar-width:none}nav.sub .wrap::-webkit-scrollbar{display:none}nav.sub a{color:var(--ink);font:600 15px var(--body);text-decoration:none}nav.sub a:first-child{text-decoration:underline;text-underline-offset:4px}
-.bar a.lk{font-weight:600;font-size:15px;color:var(--muted);text-decoration:none}
-.hero{padding-block:24px 22px}
-.hero h1{font-size:clamp(42px,9vw,92px);font-weight:900;line-height:.92;max-width:15ch}
-.hero .lead{margin-top:14px}
+.lead{max-width:62ch;color:var(--muted);font-size:18px;text-wrap:pretty}
+html{scrollbar-color:var(--rivet) var(--bg)}
 
-.inst{background:var(--enamel);color:var(--on-enamel)}
-.inst .wrap{padding-block:24px 30px;display:grid;gap:22px}
-.deck{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 40px;align-items:start}
-@media(max-width:820px){.deck{grid-template-columns:minmax(0,1fr)}}
-.step{display:grid;gap:10px;min-width:0}
-.step+.step{margin-top:20px}
-.step>h2{font-size:27px;font-weight:700}
+/* En-tête */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:8px 18px;min-height:58px}
+.brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--display);font-weight:900;font-size:26px;text-decoration:none;color:inherit;margin-right:auto}
+.brand svg{width:26px;height:26px;flex:none}
+.bar a.lk{font-weight:600;font-size:15px;color:var(--muted);text-decoration:none;padding:8px 2px}
+.bar a.lk:hover{color:var(--ink)}
+.bar a.cta{white-space:nowrap;gap:0}
+@media(max-width:420px){.xs-hide{display:none}.brand{font-size:23px}}
+.bar a.pil{display:none}
+@media(min-width:640px){.bar a.pil{display:inline}}
+nav.sub{border-top:1px solid var(--line)}
+nav.sub .wrap{display:flex;gap:4px 6px;overflow-x:auto;white-space:nowrap;padding-block:7px;scrollbar-width:none}
+nav.sub .wrap::-webkit-scrollbar{display:none}
+nav.sub a{color:var(--muted);font:600 15px var(--body);text-decoration:none;padding:6px 10px;border-radius:999px;transition:background .2s,color .2s}
+nav.sub a:hover{color:var(--ink);background:var(--bg-2)}
+nav.sub a:first-child{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+@media(max-width:900px){nav.sub .wrap{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}}
+
+/* Panneau émail : titre + instrument */
+.panel{background:var(--enamel);color:var(--on-enamel);position:relative;overflow:clip}
+.panel::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 70% at 85% -10%,rgba(240,243,233,.08),transparent 60%);}
+.hero{padding-bottom:34px;margin-bottom:30px;border-bottom:1px solid var(--enamel-line)}
+.hero h1{font-size:clamp(44px,6.6vw,84px);font-weight:900;line-height:.9;max-width:14ch;letter-spacing:-.005em}
+.hero h1 em{font-style:normal;color:var(--watch);white-space:nowrap}
+.hero .lead{margin-top:16px;color:var(--on-enamel-2)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;list-style:none;font-weight:600;font-size:15px}
+.facts li{display:inline-flex;align-items:center;gap:7px}
+.facts svg{width:17px;height:17px;color:var(--good);flex:none}
+.hero .btns{margin-top:22px}
+.hero .btn{background:var(--on-enamel);color:var(--enamel);border-color:var(--on-enamel)}
+.hero .btn.ghost{background:none;color:var(--on-enamel);border-color:var(--enamel-line)}
+.hero .btn.ghost:hover{border-color:var(--on-enamel-2);background:var(--enamel-2)}
+
+.inst{position:relative;z-index:1}
+.inst>.wrap{padding-block:clamp(26px,5vw,52px) clamp(34px,5vw,60px)}
+.deck{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px 44px;align-items:start}
+@media(max-width:860px){.deck{grid-template-columns:minmax(0,1fr)}}
+.step{display:grid;gap:11px;min-width:0}
+.step+.step{margin-top:26px}
+.step>h2{font-size:28px;font-weight:700;display:flex;align-items:baseline;gap:10px}
+.step>h2 .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--on-enamel);color:var(--enamel);font-size:19px;font-weight:900;flex:none;transform:translateY(-2px)}
 .step>p{color:var(--on-enamel-2);font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{background:none;color:var(--on-enamel);border:1px solid var(--enamel-line);border-radius:3px;padding:10px 12px;font:500 16px var(--body);cursor:pointer;min-height:44px}
+.chip{background:var(--enamel-3);color:var(--on-enamel);border:1px solid var(--enamel-line);border-radius:999px;padding:10px 15px;font:500 16px var(--body);cursor:pointer;min-height:44px;transition:background .2s,border-color .2s,color .2s,transform .2s var(--ease)}
+.chip:hover{border-color:var(--on-enamel-2)}
+.chip:active{transform:scale(.97)}
 .chip[aria-pressed="true"]{background:var(--on-enamel);color:var(--enamel);border-color:var(--on-enamel);font-weight:700}
 .syms{display:grid;gap:6px}
-.sym{display:flex;gap:12px;align-items:center;padding:9px 10px;border:1px solid var(--enamel-line);border-radius:3px;cursor:pointer;min-height:46px;font-size:16px}
-.sym input{width:22px;height:22px;flex:none;accent-color:var(--watch)}
+@media(min-width:560px) and (max-width:860px){.syms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sym{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--enamel-line);border-radius:var(--r);background:var(--enamel-3);cursor:pointer;min-height:48px;font-size:16px;line-height:1.3;transition:background .2s,border-color .2s}
+.sym:hover{border-color:var(--on-enamel-2)}
+.sym input{appearance:none;-webkit-appearance:none;width:22px;height:22px;flex:none;margin:0;border:2px solid var(--on-enamel-2);border-radius:5px;display:grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s}
+.sym input::after{content:"";width:6px;height:11px;border:solid var(--zone-ink);border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg) scale(0);transition:transform .2s var(--ease)}
+.sym input:checked{background:var(--watch);border-color:var(--watch)}
+.sym input:checked::after{transform:translateY(-1px) rotate(45deg) scale(1)}
 .sym:has(input:checked){background:var(--enamel-2);border-color:var(--on-enamel-2)}
-details.mes{border:1px solid var(--enamel-line);border-radius:3px;padding:10px 12px}
-details.mes summary{font-weight:600;cursor:pointer}
+details.mes{border:1px solid var(--enamel-line);border-radius:var(--r);padding:11px 12px;background:var(--enamel-3)}
+details.mes summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+details.mes summary::-webkit-details-marker{display:none}
+details.mes summary::after{content:"";width:9px;height:9px;flex:none;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .3s var(--ease)}
+details.mes[open] summary::after{transform:translateY(2px) rotate(225deg)}
 .mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
-.f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--on-enamel-2);min-width:0}
-.f input,.f textarea{background:var(--enamel-2);color:var(--on-enamel);border:1px solid var(--enamel-line);border-radius:3px;padding:9px;font:500 16px var(--body);width:100%;min-width:0}
+.f{display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--on-enamel-2);min-width:0}
+.f input,.f textarea{background:var(--enamel-2);color:var(--on-enamel);border:1px solid var(--enamel-line);border-radius:var(--r);padding:10px;font:500 16px var(--body);width:100%;min-width:0;caret-color:var(--watch)}
+.f input::placeholder{color:var(--on-enamel-2);opacity:1}
+.f input:focus{border-color:var(--on-enamel-2);outline:none;box-shadow:0 0 0 3px rgba(242,204,85,.35)}
 
-.verdict{--lv:var(--watch);background:var(--bg-2);color:var(--ink);border-radius:4px;overflow:hidden;position:sticky;top:112px}
-@media(max-width:820px){.verdict{position:static}}
-.vhead{background:var(--lv);color:var(--zone-ink);padding:14px 16px}
-.vhead b{display:block;font:900 clamp(44px,8vw,64px)/.95 var(--display)}
-.vhead span{font-weight:700;font-size:18px}
-.vbody{padding:16px;display:grid;gap:14px}
-.vbody h3{font-size:22px;margin-bottom:4px}
+/* Plaque de résultat */
+.verdict{--lv:var(--watch);margin-top:6px;background:var(--bg-2);color:var(--ink);border-radius:var(--r-lg);overflow:hidden;position:sticky;top:118px;box-shadow:0 2px 4px rgba(0,0,0,.12),0 22px 44px -18px rgba(0,0,0,.55)}
+@media(max-width:860px){.verdict{position:static}}
+.vhead{background:var(--lv);color:var(--zone-ink);padding:16px 18px 18px;transition:background-color .45s var(--ease);position:relative;
+  background-image:radial-gradient(circle 4px at 12px 12px,rgba(20,32,29,.28) 98%,transparent),radial-gradient(circle 4px at calc(100% - 12px) 12px,rgba(20,32,29,.28) 98%,transparent)}
+.vhead b{display:block;font:900 clamp(46px,8vw,66px)/.92 var(--display)}
+.vhead>span{display:block;font-weight:700;font-size:18px;margin-top:4px}
+.gauge{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:14px}
+.gauge i{display:block;height:9px;border-radius:2px;background:rgba(20,32,29,.16);transition:background-color .4s var(--ease),transform .4s var(--ease);transform-origin:left;transform:scaleY(.66)}
+.gauge-k{display:flex;justify-content:space-between;font:600 12px var(--body);margin-top:5px;opacity:.8}
+[data-lv="0"] .gauge i:nth-child(-n+1),[data-lv="1"] .gauge i:nth-child(-n+2),[data-lv="2"] .gauge i:nth-child(-n+3),[data-lv="3"] .gauge i{background:var(--zone-ink);transform:scaleY(1)}
+.vstrip{display:none}
+@media(max-width:860px){.vstrip{--lv:var(--watch);position:fixed;left:16px;right:78px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:49;display:grid;grid-template-columns:auto minmax(0,1fr) 30px;align-items:center;gap:12px;background:var(--lv);color:var(--zone-ink);text-decoration:none;border-radius:999px;padding:9px 10px 9px 18px;box-shadow:0 2px 4px rgba(0,0,0,.15),0 10px 24px -8px rgba(0,0,0,.5);transition:background-color .45s var(--ease),opacity .3s var(--ease),transform .3s var(--ease)}
+.vstrip[hidden]{display:grid!important;opacity:0;transform:translateY(12px);pointer-events:none;visibility:hidden}
+.vstrip b{font:900 24px/1 var(--display)}
+.vstrip .gauge{margin:0}
+.vstrip svg{width:30px;height:30px;padding:6px;border-radius:50%;background:rgba(20,32,29,.14)}}
+.vbody{padding:18px;display:grid;gap:15px}
+.vbody h3{font-size:22px;margin-bottom:5px}
 .vbody ul{margin:0;padding-left:20px}
-.vbody li{margin-bottom:3px}
+.vbody li{margin-bottom:4px}
+.vbody li::marker{color:var(--muted)}
 .ex{font-size:14px;color:var(--muted)}
-.btns{display:flex;flex-wrap:wrap;gap:8px}
-.btn{display:inline-block;background:var(--btn);color:var(--btn-ink);border:1px solid var(--btn);border-radius:3px;padding:12px 16px;font:600 16px var(--body);text-decoration:none;cursor:pointer;text-align:center}
-.btn.ghost{background:none;color:inherit;border-color:currentColor}
+.vbody .more{color:inherit;font-weight:600}
 
-section.s{padding-block:clamp(44px,7vw,80px)}
+/* Boutons */
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--btn);color:var(--btn-ink);border:1px solid var(--btn);border-radius:var(--r);padding:12px 17px;min-height:46px;font:600 16px var(--body);text-decoration:none;cursor:pointer;text-align:center;transition:transform .2s var(--ease),box-shadow .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--lift)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.ghost{background:none;color:inherit;border-color:currentColor}
+.btn.ghost:hover{box-shadow:none;background:color-mix(in srgb,currentColor 7%,transparent)}
+.btn.sm{padding:8px 13px;min-height:38px;font-size:15px}
+.btn .ar{width:18px;height:18px;flex:none;transition:transform .25s var(--ease)}
+.btn:hover .ar{transform:translateX(3px)}
+
+/* Sections */
+section.s{padding-block:clamp(48px,7vw,88px)}
 .alt{background:var(--bg-2)}
-.head{display:grid;gap:12px;margin-bottom:28px}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}
+.head{display:grid;gap:12px;margin-bottom:30px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 52px}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
-.two ul{margin:10px 0 0;padding-left:20px}
-.tw{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:440px}
-th,td{text-align:left;padding:9px 12px 9px 0;border-top:1px solid var(--line);vertical-align:top}
+.two ul{margin:12px 0 0;padding-left:20px}
+.two li{margin-bottom:5px}
+.fit ul{list-style:none;padding:0}
+.fit li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);margin:0}
+.fit li svg{width:19px;height:19px;flex:none;margin-top:3px}
+.fit .yes svg{color:#2F7F52}
+.fit .no svg{color:var(--muted)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--bg)}
+table{border-collapse:collapse;width:100%;min-width:480px}
+th,td{text-align:left;padding:12px 16px;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0;background:var(--bg-2)}
 th{font-weight:600;color:var(--muted);font-size:15px}
-.dot{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:7px;background:var(--c)}
-.log{display:grid;gap:8px}
-.log div{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px}
+td:first-child{font-weight:600;white-space:nowrap}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(20,32,29,.25)}
+.log{display:grid;gap:0}
+.log div{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:space-between;border-top:1px solid var(--line);padding:11px 0}
 .log span{color:var(--muted);font-size:15px}
+.log .ex{border:1px dashed var(--line);border-radius:var(--r-lg);padding:18px;text-align:center}
+
+/* Offres : plaques rivetées */
 .plates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 @media(max-width:1100px){.plates{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.plates{grid-template-columns:minmax(0,1fr)}}
-.plate{position:relative;background-color:var(--plate);padding:28px 24px 24px;display:flex;flex-direction:column;gap:10px;border-radius:4px;
-  background-image:radial-gradient(circle 5px at 12px 12px,var(--rivet) 98%,transparent),radial-gradient(circle 5px at calc(100% - 12px) 12px,var(--rivet) 98%,transparent),radial-gradient(circle 5px at 12px calc(100% - 12px),var(--rivet) 98%,transparent),radial-gradient(circle 5px at calc(100% - 12px) calc(100% - 12px),var(--rivet) 98%,transparent)}
+.plate{position:relative;background-color:var(--plate);padding:30px 24px 24px;display:flex;flex-direction:column;gap:10px;border-radius:var(--r-lg);transition:transform .3s var(--ease),box-shadow .3s;
+  background-image:radial-gradient(circle 5px at 13px 13px,var(--rivet) 98%,transparent),radial-gradient(circle 5px at calc(100% - 13px) 13px,var(--rivet) 98%,transparent),radial-gradient(circle 5px at 13px calc(100% - 13px),var(--rivet) 98%,transparent),radial-gradient(circle 5px at calc(100% - 13px) calc(100% - 13px),var(--rivet) 98%,transparent),linear-gradient(180deg,rgba(255,255,255,.10),transparent 40%)}
+.plate:hover{transform:translateY(-3px);box-shadow:var(--lift)}
 .plate.hi{background-color:var(--enamel);color:var(--on-enamel);--rivet:var(--enamel-line)}
+.plate.hi .btn.ghost{color:var(--on-enamel)}
 .plate h3{font-size:34px}
-.price{font:900 50px/1 var(--display)}
+.price{font:900 52px/1 var(--display)}
 .price small{font-size:19px;font-weight:700}
 .plate p{flex:1}
-details.q{border-top:1px solid var(--line);padding-block:12px}
-details.q summary{font-weight:600;cursor:pointer}
-details.q p{margin-top:8px;color:var(--muted);max-width:66ch}
-.mail{font:800 clamp(25px,6vw,38px)/1.1 var(--display);overflow-wrap:anywhere;user-select:all;margin-top:10px}
-#msg{width:100%;min-height:150px;background:var(--bg-2);color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:12px;font:400 16px/1.5 var(--body)}
-footer{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);font-size:15px}
-.pf{margin-top:28px;border:1px solid var(--line);border-radius:4px;padding:18px;background:var(--bg-2)}
+.plate .btn{margin-top:6px;width:100%;text-wrap:balance}
+.buy{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:18px 28px;margin-top:30px;align-items:center;border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;background:var(--bg)}
+
+.buy .cover{width:100%;height:auto;border-radius:4px;box-shadow:0 2px 4px rgba(0,0,0,.12),0 14px 28px -14px rgba(0,0,0,.5);transform:rotate(-2deg)}
+.buy .btns{max-width:340px}
+@media(max-width:860px){.buy{grid-template-columns:minmax(0,1fr)}.buy .cover{width:104px}.buy .btns{max-width:none}}
+details.q{border-top:1px solid var(--line)}
+details.q:last-of-type{border-bottom:1px solid var(--line)}
+details.q summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding-block:16px;font-size:18px}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::after{content:"";width:12px;height:12px;flex:none;margin-top:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .3s var(--ease)}
+details.q[open] summary::after{transform:translate(0,4px) rotate(225deg)}
+details.q p{margin:-4px 0 16px;color:var(--muted);max-width:66ch}
+
+/* Fiches : listes à repères de niveau */
+.links{list-style:none;padding:0!important;margin:12px 0 0!important}
+.links li{margin:0;border-top:1px solid var(--line)}
+.links li a{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 2px;text-decoration:none;color:inherit!important;transition:background .2s,padding .25s var(--ease)}
+.links li a:hover{background:var(--bg-2);padding-left:8px}
+.links li a span{min-width:0}
+.lvl{flex:none;font:700 12px/1 var(--body);letter-spacing:.02em;color:var(--zone-ink);border-radius:999px;padding:5px 9px;white-space:nowrap}
+.l1{background:var(--good)}.l2{background:var(--watch)}.l3{background:var(--alert)}
+.allk{display:inline-flex;margin-top:12px;font-weight:600;color:inherit}
+.cols h3{margin-top:30px}
+.cols>div>h3:first-child{margin-top:0}
+.news{margin-top:34px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 28px;align-items:center;background:var(--enamel);color:var(--on-enamel);border-radius:var(--r-lg);padding:24px}
+.news .btn{background:var(--watch);border-color:var(--watch);color:var(--zone-ink)}
+@media(max-width:700px){.news{grid-template-columns:minmax(0,1fr)}}
+.band{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:center}
+@media(max-width:700px){.band{grid-template-columns:minmax(0,1fr)}}
+.band .head{margin:0}
+
+.mail{font:800 clamp(25px,6vw,40px)/1.1 var(--display);overflow-wrap:anywhere;user-select:all;margin-top:12px}
+#msg{width:100%;min-height:160px;background:var(--bg-2);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:13px;font:400 16px/1.5 var(--body)}
+#msg:focus{outline:none;border-color:var(--enamel-line);box-shadow:0 0 0 3px rgba(242,204,85,.4)}
+.pf{margin-top:30px;border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;background:var(--bg)}
 .pf h3{margin:0 0 4px}
-.pf .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.pf .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
 @media(max-width:720px){.pf .grid{grid-template-columns:minmax(0,1fr)}}
-.pf label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:15px;min-width:0}
-.pf input,.pf select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:11px;font:500 16px var(--body);width:100%;min-width:0}
+.pf label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px;min-width:0}
+.pf select{appearance:none;-webkit-appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%234A5A55' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:16px}
+.pf input,.pf select{background-color:var(--bg-2);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:11px;font:500 16px var(--body);width:100%;min-width:0}
+.pf input:focus,.pf select:focus{outline:none;border-color:var(--enamel-line);box-shadow:0 0 0 3px rgba(242,204,85,.4)}
 .pf .note{font-size:14px;color:var(--muted);margin-top:10px}
-.waf{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;gap:8px;background:#1F7A4D;color:#fff;text-decoration:none;font:700 15px var(--body);padding:12px 16px 12px 13px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.waf{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;gap:8px;background:#1F7A4D;color:#fff;text-decoration:none;font:700 15px var(--body);padding:12px 16px 12px 13px;border-radius:999px;box-shadow:0 2px 4px rgba(0,0,0,.15),0 10px 24px -8px rgba(0,0,0,.45);transition:transform .25s var(--ease)}
+.waf:hover{transform:translateY(-2px)}
 .waf svg{width:22px;height:22px;flex:none}
 @media(max-width:520px){.waf span{display:none}.waf{padding:13px}}
-footer{padding-bottom:84px}
-footer .legal{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px}footer .legal a{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-block:24px 88px;color:var(--muted);font-size:15px}
+footer .legal{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px}
+footer .legal a{color:var(--muted)}
+footer .legal a:hover{color:var(--ink)}
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.maintenanceiq.fr/#org", "name": "MaintenanceIQ", "url": "https://www.maintenanceiq.fr/", "logo": "https://www.maintenanceiq.fr/apple-touch-icon.png", "email": "sahali.prof@gmail.com", "telephone": "+33698711848", "founder": {"@type": "Person", "name": "SAHALI"}, "areaServed": "Worldwide", "description": "Diagnostic de panne, fiches de dépannage et méthodes de maintenance pour l’industrie et le bâtiment ; suivi de maintenance à distance.", "knowsLanguage": ["fr", "en"]}, {"@type": "WebSite", "@id": "https://www.maintenanceiq.fr/#site", "url": "https://www.maintenanceiq.fr/", "name": "MaintenanceIQ", "inLanguage": "fr", "publisher": {"@id": "https://www.maintenanceiq.fr/#org"}}, {"@type": "Service", "name": "Suivi de maintenance à distance, sans capteurs", "serviceType": "Maintenance conditionnelle", "provider": {"@id": "https://www.maintenanceiq.fr/#org"}, "areaServed": "Worldwide", "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Offres MaintenanceIQ", "itemListElement": [{"@type": "Offer", "name": "Pilote gratuit 30 jours", "price": "0", "priceCurrency": "EUR", "description": "5 machines, suivi à distance pendant 30 jours"}, {"@type": "Offer", "name": "Essentiel", "price": "45", "priceCurrency": "EUR", "description": "Jusqu’à 10 machines, sans engagement", "url": "https://buy.stripe.com/7sY00kcgFfJLcLdenhgfu00", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "45", "priceCurrency": "EUR", "unitCode": "MON"}}, {"@type": "Offer", "name": "Pro", "price": "70", "priceCurrency": "EUR", "description": "Jusqu’à 30 machines, sans engagement", "url": "https://buy.stripe.com/7sYbJ2eoN1SVdPhgvpgfu01", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "70", "priceCurrency": "EUR", "unitCode": "MON"}}, {"@type": "Offer", "name": "Entreprise", "price": "120", "priceCurrency": "EUR", "description": "Jusqu’à 60 machines, sans engagement", "url": "https://buy.stripe.com/5kQ9AU5Sh9ln4eHfrlgfu03", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "120", "priceCurrency": "EUR", "unitCode": "MON"}}]}}, {"@type": "Product", "name": "Diagnostiquer avant la panne", "description": "Guide terrain de la maintenance conditionnelle sans capteurs : 4 chapitres et 6 fiches à imprimer, 37 pages, PDF.", "image": "https://www.maintenanceiq.fr/ebook/couverture-diagnostiquer-avant-la-panne.jpg", "brand": {"@type": "Brand", "name": "MaintenanceIQ"}, "offers": {"@type": "Offer", "price": "29", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://buy.stripe.com/cNieVea8x0ORcLd92Xgfu02", "shippingDetails": {"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": "0", "currency": "EUR"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "FR"}, "deliveryTime": {"@type": "ShippingDeliveryTime", "handlingTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"}, "transitTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"}}}, "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "FR", "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted", "merchantReturnLink": "https://www.maintenanceiq.fr/cgv/"}}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Faut-il acheter du matériel ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Le diagnostic part de ce que vous voyez et entendez. Un vibromètre affine le résultat si vous en avez un."}}, {"@type": "Question", "name": "Où vont mes réponses ?", "acceptedAnswer": {"@type": "Answer", "text": "Le calcul se fait sur votre téléphone. Rien n’est envoyé, sauf si vous partagez vous-même le rapport."}}, {"@type": "Question", "name": "Faut-il du réseau ?", "acceptedAnswer": {"@type": "Answer", "text": "Il en faut pour ouvrir la page et pour envoyer le rapport."}}, {"@type": "Question", "name": "Comment se passe le pilote gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Pendant 30 jours, nous suivons avec vous 5 machines à distance, par téléphone ou WhatsApp. Vous envoyez vos observations et vos relevés, nous tenons l’historique et vous disons quoi surveiller. Aucun paiement n’est demandé."}}, {"@type": "Question", "name": "Que se passe-t-il après l’abonnement ?", "acceptedAnswer": {"@type": "Answer", "text": "Envoyez la liste de vos machines à sahali.prof@gmail.com : le suivi démarre sous 2 jours ouvrés. Vous envoyez vos rapports par WhatsApp ou e-mail, nous tenons l’historique de chaque machine et vous recevez un récapitulatif chaque mois."}}, {"@type": "Question", "name": "Peut-on résilier l’abonnement ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Les abonnements sont sans engagement et se résilient par e-mail."}}, {"@type": "Question", "name": "Faut-il un logiciel de maintenance (GMAO) ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. MaintenanceIQ est pensé pour les sites qui n’ont ni capteurs ni GMAO : tout se fait depuis un téléphone."}}, {"@type": "Question", "name": "Quels pays sont couverts ?", "acceptedAnswer": {"@type": "Answer", "text": "Tous : le suivi se fait à distance, par WhatsApp ou e-mail. Le site est en français et en anglais. Il est né pour les sites d’outre-mer (Mayotte, La Réunion, Guadeloupe, Martinique, Guyane), où les pannes coûtent particulièrement cher."}}, {"@type": "Question", "name": "Et si la machine est dangereuse ?", "acceptedAnswer": {"@type": "Answer", "text": "Suivez les consignes de sécurité du site. Ne touchez pas une machine en marche et ne restez pas près d’une fumée ou d’une fuite de carburant ou de gaz."}}]}]}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6829528595387726" crossorigin="anonymous"></script>
 </head><body>
 <header class="top"><div class="wrap bar">
-  <a class="brand" href="#diagnostic">MaintenanceIQ</a>
-  <a class="lk" href="#demande-pilote">Pilote gratuit</a>
-  <a class="lk" href="/en/" hreflang="en" style="margin-left:14px">EN</a>
+  <a class="brand" href="#diagnostic"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="5" fill="var(--enamel)"/><circle cx="5.5" cy="5.5" r="1.4" fill="var(--enamel-line)"/><circle cx="20.5" cy="5.5" r="1.4" fill="var(--enamel-line)"/><circle cx="5.5" cy="20.5" r="1.4" fill="var(--enamel-line)"/><circle cx="20.5" cy="20.5" r="1.4" fill="var(--enamel-line)"/><rect x="7" y="15" width="2.6" height="4" rx=".6" fill="var(--good)"/><rect x="10.8" y="12" width="2.6" height="7" rx=".6" fill="var(--watch)"/><rect x="14.6" y="9" width="2.6" height="10" rx=".6" fill="var(--alert)"/></svg>MaintenanceIQ</a>
+  <a class="lk pil" href="#demande-pilote">Pilote gratuit</a>
+  <a class="lk" href="/en/" hreflang="en">EN</a>
+  <a class="btn sm cta" href="#ctl">Diagnostic<span class="xs-hide">&nbsp;gratuit</span></a>
 </div><nav class="sub" aria-label="Menu"><div class="wrap"><a href="/trouver-ma-panne/">Trouver ma panne</a><a href="/fiches/">Fiches</a><a href="/habilitation-electrique/">Habilitation</a><a href="/qcm-habilitation-electrique/">QCM</a><a href="/calculateurs/">Outils</a><a href="/methodes/">Méthodes</a><a href="/guide-diagnostiquer-avant-la-panne/">Le guide</a></div></nav></header>
 
 <main>
-<div class="hero"><div class="wrap">
-  <h1>Votre machine a un souci&nbsp;? Sachez quoi faire en 2 minutes.</h1>
-  <p class="lead">Un diagnostic simple sur téléphone, sans capteur ni logiciel, puis des fiches pour résoudre les pannes, du plus simple au plus complexe, et des méthodes pour organiser la maintenance. Pour les sites industriels et les bâtiments, en France, en outre-mer et partout dans le monde.</p>
-  <div class="btns" style="margin-top:18px"><a class="btn" href="/trouver-ma-panne/">Trouver ma panne en 3 questions</a><a class="btn ghost" href="#diagnostic">Évaluer l’urgence ci-dessous</a></div>
-</div></div>
-
+<div class="panel">
 <section class="inst" id="diagnostic" aria-label="Diagnostic"><div class="wrap"><div class="deck">
+ <div class="lcol">
+<div class="hero">
+  <h1>Votre machine a un souci&nbsp;? Sachez quoi faire <em>en 2&nbsp;minutes.</em></h1>
+  <p class="lead">Un diagnostic simple sur téléphone, sans capteur ni logiciel, puis des fiches pour résoudre les pannes, du plus simple au plus complexe, et des méthodes pour organiser la maintenance. Pour les sites industriels et les bâtiments, en France, en outre-mer et partout dans le monde.</p>
+  <ul class="facts"><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Gratuit</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Sans capteur ni logiciel</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Sur votre téléphone</li></ul>
+  <div class="btns"><a class="btn" href="#ctl">Évaluer l’urgence maintenant <svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn ghost" href="/trouver-ma-panne/">Trouver ma panne en 3 questions</a></div>
+</div>
+
   <form id="ctl" onsubmit="return false">
     <div class="step">
-      <h2>1. Quelle machine ?</h2>
+      <h2><span class="n" aria-hidden="true">1</span>Quelle machine ?</h2>
       <div class="chips" id="machines"><button type="button" class="chip" data-k="genset" aria-pressed="true">Groupe électrogène</button><button type="button" class="chip" data-k="pump" aria-pressed="false">Pompe</button><button type="button" class="chip" data-k="motor" aria-pressed="false">Moteur électrique</button><button type="button" class="chip" data-k="comp" aria-pressed="false">Compresseur d’air</button><button type="button" class="chip" data-k="cold" aria-pressed="false">Groupe froid</button><button type="button" class="chip" data-k="fan" aria-pressed="false">Ventilateur</button><button type="button" class="chip" data-k="conv" aria-pressed="false">Convoyeur</button><button type="button" class="chip" data-k="crush" aria-pressed="false">Broyeur ou mélangeur</button><button type="button" class="chip" data-k="gear" aria-pressed="false">Réducteur</button></div>
     </div>
     <div class="step">
-      <h2>2. Que constatez-vous ?</h2>
+      <h2><span class="n" aria-hidden="true">2</span>Que constatez-vous ?</h2>
       <p>Regardez et écoutez sans toucher une machine en marche.</p>
       <div class="syms" id="syms"></div>
       <label class="sym" for="salt"><input type="checkbox" id="salt"><span>Site proche de la mer ou air salin</span></label>
@@ -179,15 +298,16 @@ footer .legal{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px}footer .le
       <label class="f" for="name">Nom de la machine ou lieu (facultatif)<input id="name" type="text" autocomplete="off" placeholder="Ex. : pompe du forage"></label>
     </div>
   </form>
+ </div>
 
-  <div class="verdict" id="verdict" aria-live="polite">
-    <div class="vhead"><b id="vLevel"></b><span id="vDelay"></span></div>
+  <div class="verdict" id="verdict" aria-live="polite" data-lv="1">
+    <div class="vhead"><b id="vLevel"></b><span id="vDelay"></span><div class="gauge" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="gauge-k" aria-hidden="true"><span>Bon état</span><span>Critique</span></div></div>
     <div class="vbody">
       <p class="ex" id="vEx">Exemple fictif. Changez les réponses pour votre machine.</p>
       <div><h3>À vérifier en premier</h3><ul id="vCauses"></ul></div>
       <div><h3>Que faire</h3><ul id="vActs"></ul></div>
       <div id="vParts"><h3>Pièces à prévoir</h3><p id="vPartsTxt"></p></div>
-      <p><a id="vFiche" href="/trouver-ma-panne/" style="color:inherit;font-weight:600">Voir les pannes de cette machine et quoi vérifier</a></p>
+      <p><a id="vFiche" class="more" href="/trouver-ma-panne/">Voir les pannes de cette machine et quoi vérifier</a></p>
       <div class="btns">
         <a class="btn" id="waMe" href="https://wa.me/33698711848" target="_blank" rel="noopener">Demander l’avis de MaintenanceIQ</a>
         <a class="btn ghost" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Partager sur WhatsApp</a>
@@ -199,31 +319,32 @@ footer .legal{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px}footer .le
     </div>
   </div>
 </div></div></section>
+</div>
 
 <section class="s" id="carnet"><div class="wrap">
   <div class="head"><h2>Carnet de la machine</h2><p class="lead">Les diagnostics gardés restent sur ce téléphone. Ils disparaissent si vous effacez les données du navigateur.</p></div>
   <div class="log" id="log"></div>
 </div></section>
 
-<section class="s alt"><div class="wrap two">
-  <div><h2>Fait pour vous si</h2><ul>
-    <li>Vous avez quelques machines et peu de techniciens.</li>
-    <li>Vous n’avez ni capteurs ni logiciel de maintenance.</li>
-    <li>Une panne vous coûte cher parce que la pièce met du temps à arriver.</li>
-    <li>Vos équipes communiquent déjà par téléphone et WhatsApp.</li>
+<section class="s alt"><div class="wrap two fit">
+  <div class="yes"><h2>Fait pour vous si</h2><ul>
+    <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Vous avez quelques machines et peu de techniciens.</span></li>
+    <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Vous n’avez ni capteurs ni logiciel de maintenance.</span></li>
+    <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Une panne vous coûte cher parce que la pièce met du temps à arriver.</span></li>
+    <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Vos équipes communiquent déjà par téléphone et WhatsApp.</span></li>
   </ul></div>
-  <div><h2>Ce que l’outil ne fait pas</h2><ul>
-    <li>Il ne voit pas la machine : il part de ce que vous lui dites.</li>
-    <li>Il ne prédit pas de date de panne.</li>
-    <li>Il ne remplace ni un technicien ni un contrôle obligatoire.</li>
-    <li>Il ne se connecte pas à vos machines.</li>
+  <div class="no"><h2>Ce que l’outil ne fait pas</h2><ul>
+    <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Il ne voit pas la machine : il part de ce que vous lui dites.</span></li>
+    <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Il ne prédit pas de date de panne.</span></li>
+    <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Il ne remplace ni un technicien ni un contrôle obligatoire.</span></li>
+    <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Il ne se connecte pas à vos machines.</span></li>
   </ul></div>
 </div></section>
 
 <section class="s" id="methode"><div class="wrap">
   <div class="head"><h2>Comment le niveau est choisi</h2><p class="lead">Des règles simples et publiques. Le niveau retenu est le plus grave des signes cochés.</p></div>
   <div class="tw"><table><thead><tr><th scope="col">Niveau</th><th scope="col">Signes</th><th scope="col">Délai conseillé</th></tr></thead><tbody id="rules"><tr><td><span class="dot" style="--c:var(--crit)"></span>Critique</td><td>Fumée, odeur de brûlé ou étincelles ; Fuite de carburant ou de gaz</td><td>Arrêt si possible et intervention immédiate</td></tr><tr><td><span class="dot" style="--c:var(--alert)"></span>Alerte</td><td>S’arrête seule ou ne démarre plus ; Le disjoncteur ou la protection saute ; Choc métallique répété</td><td>Intervention sous 72 h</td></tr><tr><td><span class="dot" style="--c:var(--watch)"></span>Surveillance</td><td>Vibre plus que d’habitude ; Bruit nouveau ; Chauffe plus que d’habitude (voyant ou thermomètre) ; Fuite d’huile ou d’eau ; Moins de débit, de pression, de froid ou de puissance ; Voyant ou alarme allumé ; Corrosion visible ; Entretien en retard</td><td>Contrôle sous 15 jours</td></tr></tbody></table></div>
-  <p class="lead" style="margin-top:16px;font-size:16px">Plusieurs petits signes comptent aussi : une vibration avec un bruit ou une chauffe passe en Alerte, comme trois signes de surveillance réunis. Une vibration saisie est lue selon les zones de la norme ISO 10816, d’après la puissance.</p>
+  <p class="lead" style="margin-top:18px;font-size:16px">Plusieurs petits signes comptent aussi : une vibration avec un bruit ou une chauffe passe en Alerte, comme trois signes de surveillance réunis. Une vibration saisie est lue selon les zones de la norme ISO 10816, d’après la puissance.</p>
 </div></section>
 
 <section class="s alt" id="pilote"><div class="wrap">
@@ -234,7 +355,8 @@ footer .legal{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px}footer .le
     <article class="plate"><h3>Pro</h3><div class="price">70 €<small>/mois</small></div><p>Jusqu’à 30 machines. Le même suivi, avec un récapitulatif mensuel classé par urgence.</p><a class="btn" href="https://buy.stripe.com/7sYbJ2eoN1SVdPhgvpgfu01" target="_blank" rel="noopener">S’abonner à 70 € par mois</a></article>
     <article class="plate"><h3>Entreprise</h3><div class="price">120 €<small>/mois</small></div><p>Jusqu’à 60 machines, sur plusieurs ateliers ou sites. Le même suivi que Pro, avec un récapitulatif mensuel classé par urgence.</p><a class="btn" href="https://buy.stripe.com/5kQ9AU5Sh9ln4eHfrlgfu03" target="_blank" rel="noopener">S’abonner à 120 € par mois</a></article>
   </div>
-  <div class="two" style="margin-top:28px;align-items:center">
+  <div class="buy">
+    <img class="cover" src="/ebook/couverture-diagnostiquer-avant-la-panne.jpg" width="827" height="1170" alt="Couverture du guide « Diagnostiquer avant la panne »" loading="lazy" decoding="async">
     <div><h3>Diagnostiquer avant la panne</h3><p style="margin-top:6px;color:var(--muted)">Le guide terrain de la maintenance conditionnelle, sans capteurs : 4 chapitres et 6 fiches à imprimer (37 pages) pour repérer les défauts avant l’arrêt de production. Moteurs, pompes, compresseurs, groupes électrogènes, froid, armoires électriques. 29 €, téléchargement immédiat après paiement.</p><p style="font-size:14px;color:var(--muted);margin-top:6px">Paiement sécurisé par Stripe. En payant, vous acceptez les <a href="/cgv/" style="color:inherit">conditions de vente</a>.</p></div>
     <div class="btns"><a class="btn" href="https://buy.stripe.com/cNieVea8x0ORcLd92Xgfu02" target="_blank" rel="noopener">Acheter l’e-book</a><a class="btn ghost" href="/guide-diagnostiquer-avant-la-panne/">Voir le sommaire</a><a class="btn ghost" href="/ebook/extrait-diagnostiquer-avant-la-panne.pdf">Lire les chapitres 1 et 2 gratuitement</a></div>
   </div>
@@ -253,33 +375,31 @@ footer .legal{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px}footer .le
 
 <section class="s" id="fiche-terrain"><div class="wrap">
   <div class="head"><h2>Résoudre une panne, organiser la maintenance</h2><p class="lead">plus de 50 fiches de dépannage, du plus simple au plus complexe, chacune avec un arbre de diagnostic, des repères chiffrés et un cas concret, et 13 méthodes de maintenance expliquées avec des exemples. En français et <a href="/en/" hreflang="en" style="color:inherit">en anglais</a>.</p></div>
-  <div class="two">
-    <div><h3>Machines industrielles</h3><ul><li><a href="/fiches/cavitation-pompe/" style="color:inherit">La pompe qui « mange du gravier » : reconnaître la cavitation</a> <small style="background:#F2CC55;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Intermédiaire</small></li><li><a href="/fiches/pompe-garniture-mecanique-fuit/" style="color:inherit">Pompe qui fuit à la garniture mécanique : causes et bons réflexes</a> <small style="background:#F2CC55;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Intermédiaire</small></li><li><a href="/fiches/roulement-qui-siffle-ou-gronde/" style="color:inherit">Roulement qui siffle ou qui gronde : que faire avant la casse</a> <small style="background:#79D49B;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Simple</small></li><li><a href="/fiches/moteur-electrique-qui-chauffe/" style="color:inherit">Moteur électrique qui chauffe : 5 causes à vérifier</a> <small style="background:#F2CC55;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Intermédiaire</small></li><li><a href="/fiches/moteur-qui-disjoncte/" style="color:inherit">Moteur qui disjoncte : humidité, surcharge ou réglage ?</a> <small style="background:#F2CC55;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Intermédiaire</small></li><li><a href="/fiches/groupe-electrogene-ne-demarre-pas/" style="color:inherit">Groupe électrogène qui ne démarre pas : la batterie d’abord</a> <small style="background:#79D49B;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Simple</small></li><li><a href="/fiches/compresseur-tourne-sans-arret/" style="color:inherit">Compresseur qui tourne même quand l’atelier est à l’arrêt : chasser les fuites d’air</a> <small style="background:#79D49B;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Simple</small></li><li><a href="/fiches/eau-dans-l-air-comprime/" style="color:inherit">Eau dans l’air comprimé : purges, sécheur et réseau</a> <small style="background:#F2CC55;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Intermédiaire</small></li><li><a href="/fiches/chambre-froide-temperature-remonte/" style="color:inherit">Chambre froide dont la température remonte : le condenseur d’abord</a> <small style="background:#F2CC55;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Intermédiaire</small></li><li><a href="/fiches/courroie-qui-siffle-ou-patine/" style="color:inherit">Courroie qui siffle ou qui patine : tension et alignement</a> <small style="background:#79D49B;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Simple</small></li><li><a href="/fiches/huile-reducteur-laiteuse/" style="color:inherit">Huile de réducteur laiteuse ou noire : ce qu’elle vous dit</a> <small style="background:#79D49B;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Simple</small></li><li><a href="/fiches/armoire-electrique-connexion-qui-chauffe/" style="color:inherit">Armoire électrique : repérer une connexion qui chauffe</a> <small style="background:#F39A4C;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Avancé</small></li><li><a href="/fiches/ventilateur-qui-vibre/" style="color:inherit">Ventilateur ou extracteur qui vibre : nettoyer avant de démonter</a> <small style="background:#79D49B;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Simple</small></li><li><a href="/fiches/lire-un-spectre-vibratoire/" style="color:inherit">Lire un spectre vibratoire : balourd, désalignement, roulement</a> <small style="background:#F39A4C;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Avancé</small></li><li><a href="/fiches/courants-de-palier-variateur/" style="color:inherit">Roulements qui lâchent sur un moteur à variateur : les courants de palier</a> <small style="background:#F39A4C;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Avancé</small></li><li><a href="/fiches/hydraulique-huile-qui-chauffe/" style="color:inherit">Centrale hydraulique dont l’huile chauffe : chercher où part l’énergie</a> <small style="background:#F39A4C;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Avancé</small></li><li><a href="/fiches/automate-defaut-intermittent/" style="color:inherit">Automate en défaut intermittent : méthode pour trouver la cause</a> <small style="background:#F39A4C;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Avancé</small></li><li><a href="/fiches/capteur-inductif-ne-detecte-plus/" style="color:inherit">Capteur inductif qui ne détecte plus ou détecte mal</a> <small style="background:#79D49B;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Simple</small></li><li><a href="/fiches/electrovanne-ne-s-ouvre-pas/" style="color:inherit">Électrovanne qui ne s’ouvre pas ou ne se ferme plus</a> <small style="background:#F2CC55;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Intermédiaire</small></li><li><a href="/fiches/moteur-electrique-apres-inondation/" style="color:inherit">Moteur électrique après une inondation : remettre en service sans le griller</a> <small style="background:#F39A4C;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Avancé</small></li></ul>
-    <h3 style="margin-top:22px">Bâtiment et installations</h3><ul><li><a href="/fiches/climatisation-ne-refroidit-plus/" style="color:inherit">Climatisation qui ne refroidit plus : les vérifications avant d’appeler</a> <small style="background:#79D49B;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Simple</small></li><li><a href="/fiches/climatisation-qui-coule/" style="color:inherit">Climatisation qui coule : d’où vient l’eau et comment l’arrêter</a> <small style="background:#79D49B;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Simple</small></li><li><a href="/fiches/differentiel-qui-saute/" style="color:inherit">Disjoncteur différentiel qui saute : trouver le circuit en défaut</a> <small style="background:#F2CC55;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Intermédiaire</small></li><li><a href="/fiches/surpresseur-demarre-sans-arret/" style="color:inherit">Surpresseur qui démarre et s’arrête sans cesse : le réservoir d’abord</a> <small style="background:#F2CC55;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Intermédiaire</small></li><li><a href="/fiches/chauffe-eau-electrique-plus-d-eau-chaude/" style="color:inherit">Chauffe-eau électrique sans eau chaude : les vérifications dans l’ordre</a> <small style="background:#79D49B;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Simple</small></li><li><a href="/fiches/onduleur-qui-bipe/" style="color:inherit">Onduleur qui bipe : comprendre l’alarme et quoi faire</a> <small style="background:#79D49B;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Simple</small></li><li><a href="/fiches/bruleur-fioul-en-securite/" style="color:inherit">Brûleur fioul en sécurité : que vérifier avant d’appeler</a> <small style="background:#F2CC55;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Intermédiaire</small></li><li><a href="/fiches/eclairage-de-securite-en-defaut/" style="color:inherit">Éclairage de sécurité (BAES) en défaut : voyant, batterie, que faire</a> <small style="background:#79D49B;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Simple</small></li></ul>
-    <p><a href="/fiches/" style="color:inherit;font-weight:600">Toutes les fiches terrain</a></p></div>
-    <div><h3>Méthodes de maintenance</h3><ul><li><a href="/methodes/types-de-maintenance/" style="color:inherit">Les types de maintenance : corrective, préventive, conditionnelle, prévisionnelle</a> <small style="background:#79D49B;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Simple</small></li><li><a href="/methodes/courbe-p-f/" style="color:inherit">La courbe P-F : la fenêtre pour agir avant la panne</a> <small style="background:#79D49B;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Simple</small></li><li><a href="/methodes/criticite-des-machines/" style="color:inherit">Classer ses machines par criticité en 10 minutes</a> <small style="background:#79D49B;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Simple</small></li><li><a href="/methodes/mtbf-mttr-disponibilite/" style="color:inherit">MTBF, MTTR et disponibilité : calculer et améliorer</a> <small style="background:#F2CC55;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Intermédiaire</small></li><li><a href="/methodes/amdec/" style="color:inherit">L’AMDEC pas à pas : analyser les défaillances avant qu’elles arrivent</a> <small style="background:#F39A4C;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Avancé</small></li><li><a href="/methodes/analyse-des-causes-racines/" style="color:inherit">Analyse des causes racines : 5 pourquoi et diagramme d’Ishikawa</a> <small style="background:#F2CC55;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Intermédiaire</small></li><li><a href="/methodes/plan-de-maintenance-preventive/" style="color:inherit">Construire un plan de maintenance préventive en 6 étapes</a> <small style="background:#F2CC55;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Intermédiaire</small></li><li><a href="/methodes/tpm-et-trs/" style="color:inherit">TPM et TRS : impliquer la production dans la maintenance</a> <small style="background:#F39A4C;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Avancé</small></li><li><a href="/methodes/gestion-des-pieces-de-rechange/" style="color:inherit">Pièces de rechange : quoi stocker quand les délais sont longs</a> <small style="background:#F2CC55;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Intermédiaire</small></li><li><a href="/methodes/consignation-securite-des-interventions/" style="color:inherit">Consignation : sécuriser une intervention de maintenance</a> <small style="background:#79D49B;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Simple</small></li><li><a href="/methodes/lubrification-des-machines/" style="color:inherit">Lubrification des machines : le bon lubrifiant, la bonne quantité, au bon moment</a> <small style="background:#F2CC55;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Intermédiaire</small></li><li><a href="/methodes/maintenance-de-premier-niveau/" style="color:inherit">Maintenance de premier niveau : ce que l’opérateur peut faire chaque jour</a> <small style="background:#79D49B;color:#14201D;border-radius:3px;padding:1px 5px;font-weight:700">Simple</small></li></ul>
-    <p><a href="/methodes/" style="color:inherit;font-weight:600">Toutes les méthodes</a></p>
-    <h3 style="margin-top:22px">Outils gratuits</h3><ul>
-      <li><a href="/calculateur-cout-panne/" style="color:inherit">Calculateur du coût d’une panne</a></li>
-      <li><a href="/glossaire/" style="color:inherit">Glossaire de la maintenance</a></li>
-      <li><a href="/ebook/extrait-diagnostiquer-avant-la-panne.pdf" style="color:inherit">Chapitres 1 et 2 du guide, gratuits (PDF)</a></li>
+  <div class="two cols">
+    <div><h3>Machines industrielles</h3><ul class="links"><li><a href="/fiches/cavitation-pompe/"><span>La pompe qui « mange du gravier » : reconnaître la cavitation</span><small class="lvl l2">Intermédiaire</small></a></li><li><a href="/fiches/pompe-garniture-mecanique-fuit/"><span>Pompe qui fuit à la garniture mécanique : causes et bons réflexes</span><small class="lvl l2">Intermédiaire</small></a></li><li><a href="/fiches/roulement-qui-siffle-ou-gronde/"><span>Roulement qui siffle ou qui gronde : que faire avant la casse</span><small class="lvl l1">Simple</small></a></li><li><a href="/fiches/moteur-electrique-qui-chauffe/"><span>Moteur électrique qui chauffe : 5 causes à vérifier</span><small class="lvl l2">Intermédiaire</small></a></li><li><a href="/fiches/moteur-qui-disjoncte/"><span>Moteur qui disjoncte : humidité, surcharge ou réglage ?</span><small class="lvl l2">Intermédiaire</small></a></li><li><a href="/fiches/groupe-electrogene-ne-demarre-pas/"><span>Groupe électrogène qui ne démarre pas : la batterie d’abord</span><small class="lvl l1">Simple</small></a></li><li><a href="/fiches/compresseur-tourne-sans-arret/"><span>Compresseur qui tourne même quand l’atelier est à l’arrêt : chasser les fuites d’air</span><small class="lvl l1">Simple</small></a></li><li><a href="/fiches/eau-dans-l-air-comprime/"><span>Eau dans l’air comprimé : purges, sécheur et réseau</span><small class="lvl l2">Intermédiaire</small></a></li><li><a href="/fiches/chambre-froide-temperature-remonte/"><span>Chambre froide dont la température remonte : le condenseur d’abord</span><small class="lvl l2">Intermédiaire</small></a></li><li><a href="/fiches/courroie-qui-siffle-ou-patine/"><span>Courroie qui siffle ou qui patine : tension et alignement</span><small class="lvl l1">Simple</small></a></li><li><a href="/fiches/huile-reducteur-laiteuse/"><span>Huile de réducteur laiteuse ou noire : ce qu’elle vous dit</span><small class="lvl l1">Simple</small></a></li><li><a href="/fiches/armoire-electrique-connexion-qui-chauffe/"><span>Armoire électrique : repérer une connexion qui chauffe</span><small class="lvl l3">Avancé</small></a></li><li><a href="/fiches/ventilateur-qui-vibre/"><span>Ventilateur ou extracteur qui vibre : nettoyer avant de démonter</span><small class="lvl l1">Simple</small></a></li><li><a href="/fiches/lire-un-spectre-vibratoire/"><span>Lire un spectre vibratoire : balourd, désalignement, roulement</span><small class="lvl l3">Avancé</small></a></li><li><a href="/fiches/courants-de-palier-variateur/"><span>Roulements qui lâchent sur un moteur à variateur : les courants de palier</span><small class="lvl l3">Avancé</small></a></li><li><a href="/fiches/hydraulique-huile-qui-chauffe/"><span>Centrale hydraulique dont l’huile chauffe : chercher où part l’énergie</span><small class="lvl l3">Avancé</small></a></li><li><a href="/fiches/automate-defaut-intermittent/"><span>Automate en défaut intermittent : méthode pour trouver la cause</span><small class="lvl l3">Avancé</small></a></li><li><a href="/fiches/capteur-inductif-ne-detecte-plus/"><span>Capteur inductif qui ne détecte plus ou détecte mal</span><small class="lvl l1">Simple</small></a></li><li><a href="/fiches/electrovanne-ne-s-ouvre-pas/"><span>Électrovanne qui ne s’ouvre pas ou ne se ferme plus</span><small class="lvl l2">Intermédiaire</small></a></li><li><a href="/fiches/moteur-electrique-apres-inondation/"><span>Moteur électrique après une inondation : remettre en service sans le griller</span><small class="lvl l3">Avancé</small></a></li></ul>
+    <h3>Bâtiment et installations</h3><ul class="links"><li><a href="/fiches/climatisation-ne-refroidit-plus/"><span>Climatisation qui ne refroidit plus : les vérifications avant d’appeler</span><small class="lvl l1">Simple</small></a></li><li><a href="/fiches/climatisation-qui-coule/"><span>Climatisation qui coule : d’où vient l’eau et comment l’arrêter</span><small class="lvl l1">Simple</small></a></li><li><a href="/fiches/differentiel-qui-saute/"><span>Disjoncteur différentiel qui saute : trouver le circuit en défaut</span><small class="lvl l2">Intermédiaire</small></a></li><li><a href="/fiches/surpresseur-demarre-sans-arret/"><span>Surpresseur qui démarre et s’arrête sans cesse : le réservoir d’abord</span><small class="lvl l2">Intermédiaire</small></a></li><li><a href="/fiches/chauffe-eau-electrique-plus-d-eau-chaude/"><span>Chauffe-eau électrique sans eau chaude : les vérifications dans l’ordre</span><small class="lvl l1">Simple</small></a></li><li><a href="/fiches/onduleur-qui-bipe/"><span>Onduleur qui bipe : comprendre l’alarme et quoi faire</span><small class="lvl l1">Simple</small></a></li><li><a href="/fiches/bruleur-fioul-en-securite/"><span>Brûleur fioul en sécurité : que vérifier avant d’appeler</span><small class="lvl l2">Intermédiaire</small></a></li><li><a href="/fiches/eclairage-de-securite-en-defaut/"><span>Éclairage de sécurité (BAES) en défaut : voyant, batterie, que faire</span><small class="lvl l1">Simple</small></a></li></ul>
+    <p><a class="allk" href="/fiches/">Toutes les fiches terrain</a></p></div>
+    <div><h3>Méthodes de maintenance</h3><ul class="links"><li><a href="/methodes/types-de-maintenance/"><span>Les types de maintenance : corrective, préventive, conditionnelle, prévisionnelle</span><small class="lvl l1">Simple</small></a></li><li><a href="/methodes/courbe-p-f/"><span>La courbe P-F : la fenêtre pour agir avant la panne</span><small class="lvl l1">Simple</small></a></li><li><a href="/methodes/criticite-des-machines/"><span>Classer ses machines par criticité en 10 minutes</span><small class="lvl l1">Simple</small></a></li><li><a href="/methodes/mtbf-mttr-disponibilite/"><span>MTBF, MTTR et disponibilité : calculer et améliorer</span><small class="lvl l2">Intermédiaire</small></a></li><li><a href="/methodes/amdec/"><span>L’AMDEC pas à pas : analyser les défaillances avant qu’elles arrivent</span><small class="lvl l3">Avancé</small></a></li><li><a href="/methodes/analyse-des-causes-racines/"><span>Analyse des causes racines : 5 pourquoi et diagramme d’Ishikawa</span><small class="lvl l2">Intermédiaire</small></a></li><li><a href="/methodes/plan-de-maintenance-preventive/"><span>Construire un plan de maintenance préventive en 6 étapes</span><small class="lvl l2">Intermédiaire</small></a></li><li><a href="/methodes/tpm-et-trs/"><span>TPM et TRS : impliquer la production dans la maintenance</span><small class="lvl l3">Avancé</small></a></li><li><a href="/methodes/gestion-des-pieces-de-rechange/"><span>Pièces de rechange : quoi stocker quand les délais sont longs</span><small class="lvl l2">Intermédiaire</small></a></li><li><a href="/methodes/consignation-securite-des-interventions/"><span>Consignation : sécuriser une intervention de maintenance</span><small class="lvl l1">Simple</small></a></li><li><a href="/methodes/lubrification-des-machines/"><span>Lubrification des machines : le bon lubrifiant, la bonne quantité, au bon moment</span><small class="lvl l2">Intermédiaire</small></a></li><li><a href="/methodes/maintenance-de-premier-niveau/"><span>Maintenance de premier niveau : ce que l’opérateur peut faire chaque jour</span><small class="lvl l1">Simple</small></a></li></ul>
+    <p><a class="allk" href="/methodes/">Toutes les méthodes</a></p>
+    <h3>Outils gratuits</h3><ul class="links">
+      <li><a href="/calculateur-cout-panne/"><span>Calculateur du coût d’une panne</span></a></li>
+      <li><a href="/glossaire/"><span>Glossaire de la maintenance</span></a></li>
+      <li><a href="/ebook/extrait-diagnostiquer-avant-la-panne.pdf"><span>Chapitres 1 et 2 du guide, gratuits (PDF)</span></a></li>
     </ul>
-    <h3 style="margin-top:22px">Outre-mer</h3>
+    <h3>Outre-mer</h3>
     <p><a href="/mayotte/" style="color:inherit">Mayotte</a> · <a href="/la-reunion/" style="color:inherit">La Réunion</a> · <a href="/guadeloupe/" style="color:inherit">Guadeloupe</a> · <a href="/martinique/" style="color:inherit">Martinique</a> · <a href="/guyane/" style="color:inherit">Guyane</a></p></div>
   </div>
-  <div style="margin-top:28px"><p><strong>Recevez 1 fiche de dépannage par semaine</strong>, gratuitement par e-mail : une panne réelle expliquée simplement. <strong>Cadeau à l’inscription : 2 fiches terrain du guide</strong> (tableau des seuils et fiche machine). Désinscription en 1 clic.</p><a class="btn" href="https://f91f7b52.sibforms.com/serve/MUIFAE3mTHOHHnIqAx6XriVNf0kF2q94i1T1sqUD_fUxcWgm9xXpYHQdRz3DVkORU_Trk67I03HwSelgxsTai8I6QkUo0lNF5dvb2g8qNoxJ0LvPhV72kSb2pihQ2ooRTTA8CjpW8GoL322ZxPbguX6AelR780rlV9cmqvEyWNshj5CgfdPo_Gem0q8SmJ332ewyCTsXBWsARAnFAQ==" target="_blank" rel="noopener">Je m’inscris gratuitement</a></div>
+  <div class="news"><p><strong>Recevez 1 fiche de dépannage par semaine</strong>, gratuitement par e-mail : une panne réelle expliquée simplement. <strong>Cadeau à l’inscription : 2 fiches terrain du guide</strong> (tableau des seuils et fiche machine). Désinscription en 1 clic.</p><a class="btn" href="https://f91f7b52.sibforms.com/serve/MUIFAE3mTHOHHnIqAx6XriVNf0kF2q94i1T1sqUD_fUxcWgm9xXpYHQdRz3DVkORU_Trk67I03HwSelgxsTai8I6QkUo0lNF5dvb2g8qNoxJ0LvPhV72kSb2pihQ2ooRTTA8CjpW8GoL322ZxPbguX6AelR780rlV9cmqvEyWNshj5CgfdPo_Gem0q8SmJ332ewyCTsXBWsARAnFAQ==" target="_blank" rel="noopener">Je m’inscris gratuitement</a></div>
 </div></section>
 
-<section class="s" id="habilitation"><div class="wrap">
-  <div class="head"><h2>Habilitation électrique : révisez et testez-vous gratuitement</h2></div>
-  <p>Tous les symboles expliqués (B0, BS, BE Manœuvre, BR, BC, B1V, B2V, H0V, BP, véhicules électriques), une page par symbole, et un examen blanc de près de 200 questions corrigées, avec score et correction à imprimer.</p>
-  <p><a class="btn" href="/qcm-habilitation-electrique/">Passer le QCM gratuit</a> &nbsp; <a href="/habilitation-electrique/">Voir tous les symboles</a></p>
+<section class="s alt" id="habilitation"><div class="wrap">
+  <div class="band"><div class="head"><h2>Habilitation électrique : révisez et testez-vous gratuitement</h2><p class="lead">Tous les symboles expliqués (B0, BS, BE Manœuvre, BR, BC, B1V, B2V, H0V, BP, véhicules électriques), une page par symbole, et un examen blanc de près de 200 questions corrigées, avec score et correction à imprimer.</p></div>
+  <div class="btns"><a class="btn" href="/qcm-habilitation-electrique/">Passer le QCM gratuit <svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn ghost" href="/habilitation-electrique/">Voir tous les symboles</a></div></div>
 </div></section>
 
 <section class="s" id="idees"><div class="wrap">
-  <div class="head"><h2>Le carnet d’idées : améliorez le site avec nous</h2></div>
-  <p>Une erreur, une fiche qui manque, un outil qui vous aiderait ? Cet espace est réservé aux visiteurs : chaque note est lue, et les idées retenues font évoluer MaintenanceIQ.</p>
-  <p><a class="btn" href="/carnet-idees/#ecrire">Écrire dans le carnet d’idées</a></p>
+  <div class="band"><div class="head"><h2>Le carnet d’idées : améliorez le site avec nous</h2><p class="lead">Une erreur, une fiche qui manque, un outil qui vous aiderait ? Cet espace est réservé aux visiteurs : chaque note est lue, et les idées retenues font évoluer MaintenanceIQ.</p></div>
+  <div class="btns"><a class="btn ghost" href="/carnet-idees/#ecrire">Écrire dans le carnet d’idées</a></div></div>
 </div></section>
 
 <section class="s alt" id="questions"><div class="wrap">
@@ -314,6 +434,7 @@ footer .legal{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px}footer .le
 </div></section>
 </main>
 
+<a class="vstrip" id="vStrip" href="#verdict" data-lv="1" hidden aria-label="Voir le résultat du diagnostic"><b id="vStripLv"></b><span class="gauge" aria-hidden="true"><i></i><i></i><i></i><i></i></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v11M5.5 11l4.5 4.5 4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <a class="waf" href="https://wa.me/33698711848?text=Bonjour%20MaintenanceIQ%2C%20j%E2%80%99aimerais%20en%20savoir%20plus%20sur%20le%20suivi%20de%20mes%20machines." target="_blank" rel="noopener" aria-label="Écrire à MaintenanceIQ sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg><span>WhatsApp</span></a>
 <footer><div class="wrap">© 2026 MaintenanceIQ. Éditeur : SAHALI, Bourg-en-Bresse.<nav class="legal"><a href="/a-propos/">À propos</a><a href="/fiches/">Fiches terrain</a><a href="/calculateurs/">Outils gratuits</a><a href="/habilitation-electrique/">Habilitation électrique</a><a href="/qcm-habilitation-electrique/">QCM habilitation</a><a href="/methodes/">Méthodes</a><a href="/glossaire/">Glossaire</a><a href="/en/" hreflang="en">English</a><a href="/mentions-legales/">Mentions légales</a><a href="/cgv/">Conditions de vente</a><a href="/confidentialite/">Confidentialité</a><a href="/carnet-idees/">Carnet d’idées</a></nav></div></footer>
 
@@ -376,7 +497,7 @@ function report(r){var m=mach(),nm=$("name").value.trim(),L=LV[r.lv];
  if(r.lv)o.push("","Pièces à prévoir : "+m.p);o.push("","Repères généraux : ce rapport ne remplace pas l’avis d’un technicien.");return o.join("\n")}
 function render(){
  var r=diagnose(st),L=LV[r.lv],m=mach();
- $("verdict").style.setProperty("--lv","var(--"+L[1]+")");
+ $("verdict").style.setProperty("--lv","var(--"+L[1]+")");$("verdict").dataset.lv=r.lv;$("vStrip").dataset.lv=r.lv;$("vStrip").style.setProperty("--lv","var(--"+L[1]+")");$("vStripLv").textContent=L[0];
  $("vLevel").textContent=L[0];$("vDelay").textContent=L[2];
  $("vCauses").innerHTML=li(r.c);$("vActs").innerHTML=li(r.a);
  $("vParts").hidden=!r.lv;$("vPartsTxt").textContent=m.p+". Vérifiez le stock et le délai dès maintenant.";
@@ -412,6 +533,9 @@ function upPf(){var t="Bonjour MaintenanceIQ,\n\nJe souhaite demander le pilote 
 $("pf-wa").href="https://wa.me/33698711848?text="+encodeURIComponent(t);$("pf-mail").href="mailto:sahali.prof@gmail.com?subject="+encodeURIComponent("Demande de pilote gratuit MaintenanceIQ")+"&body="+encodeURIComponent(t)}
 ["pf-ent","pf-ter","pf-nb"].forEach(function(i){$(i).addEventListener("input",upPf);$(i).addEventListener("change",upPf)});upPf();
 render();renderLog();
+if("IntersectionObserver" in window){var inF=false,inV=false;function upS(){$("vStrip").hidden=!(inF&&!inV)}
+new IntersectionObserver(function(e){inF=e[0].isIntersecting;upS()},{rootMargin:"-30% 0px -20% 0px"}).observe($("ctl"));
+new IntersectionObserver(function(e){inV=e[0].isIntersecting;upS()}).observe($("verdict"))}
 })();
 </script>
 
