@@ -173,7 +173,7 @@ dict(slug="analyse-des-causes-racines", niveau="Intermédiaire",
  fiches=["roulement-qui-siffle-ou-gronde","courants-de-palier-variateur"]),
 dict(slug="plan-de-maintenance-preventive", niveau="Intermédiaire",
  h1="Construire un plan de maintenance préventive en 6 étapes",
- title="Plan de maintenance préventive : 6 étapes",
+ title="Plan de maintenance préventive : exemple en 6 étapes",
  desc="Inventaire, criticité, recommandations constructeur, gammes, fréquences, suivi : construire un plan de maintenance préventive simple et tenable.",
  intro="Un plan de maintenance préventive dit quoi faire, sur quelle machine, à quelle fréquence et par qui. Il n’a pas besoin d’un logiciel pour exister : il doit surtout être simple, écrit et suivi.",
  sections=[

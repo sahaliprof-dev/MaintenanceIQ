@@ -24,7 +24,7 @@ dict(fr="roulement-qui-siffle-ou-gronde", slug="noisy-bearing", machine="Bearing
  related=["electric-motor-overheating","reading-a-vibration-spectrum","pump-cavitation"]),
 dict(fr="moteur-electrique-qui-chauffe", slug="electric-motor-overheating", machine="Electric motor", domaine="Industrial machinery", niveau="Intermediate",
  h1="Electric motor running hot: 5 causes to check",
- title="Electric motor overheating: causes and fixes",
+ title="Electric motor overheating: causes and how to fix it",
  desc="Frame hotter than usual, smell of hot varnish: the causes of an overheating electric motor (fins, overload, voltage, phases) and what to do.",
  intro="The three-phase induction motor is robust, but it mostly dies of three things: its bearings, heat and humidity. A motor running hotter than usual ages fast, because heat degrades the winding insulation. The good news: the cause is often simple.",
  signes=["Frame clearly hotter than usual at the same load.","Smell of hot varnish or plastic.","Thermal overload relay tripping.","Louder humming."],
@@ -82,7 +82,7 @@ dict(fr="lire-un-spectre-vibratoire", slug="reading-a-vibration-spectrum", machi
 METHODS_EN = [
 dict(fr="types-de-maintenance", slug="types-of-maintenance", niveau="Simple",
  h1="Types of maintenance: corrective, preventive, condition-based, predictive",
- title="Types of maintenance explained",
+ title="Types of maintenance: corrective, preventive, predictive",
  desc="Corrective, time-based preventive, condition-based and predictive maintenance: definitions, pros, limits and how to combine them on a small site.",
  intro="There is no single right maintenance strategy, but a mix suited to each machine. Choosing the right type for each asset avoids both surprise breakdowns and replacing parts that are still healthy.",
  sections=[("Corrective maintenance","<p>You act after the failure. Acceptable for an unimportant machine, a duplicated one or one that is quick to repair. For a critical machine it is the most expensive: unplanned downtime, emergency parts, overtime.</p>"),
@@ -174,7 +174,7 @@ METHODS_EN.append(dict(fr="plan-de-maintenance-preventive", slug="preventive-mai
 GUIDES_EN += [
 dict(fr="pompe-ne-s-amorce-pas", slug="pump-will-not-prime", machine="Pump", domaine="Industrial machinery", niveau="Simple",
  h1="Pump will not prime or keeps losing its prime",
- title="Pump will not prime: causes and fixes",
+ title="Pump not priming or losing prime: troubleshooting",
  desc="The motor runs but the pump delivers nothing? Air leak on the suction side, foot valve, empty casing: the checks, in order, to get it primed again.",
  intro="A centrifugal pump cannot pump air: it must be full of liquid to deliver anything. If it runs without delivering, or loses its prime after a few minutes, air is almost always getting in on the suction side, or a valve is letting the water drain back. Running a pump dry destroys the mechanical seal within minutes.",
  signes=["The motor runs but there is no flow at the discharge.","The pump delivers, then stops pushing after a few minutes.","The pump casing gets unusually hot.","Sound of churning air, bubbles in a clear line or at the discharge."],
