@@ -285,3 +285,40 @@ METHODS_EN.append(dict(fr="maintenance-de-premier-niveau", slug="first-level-mai
   ("Common mistakes","<ul><li>A list so long that nobody really fills it in.</li><li>Reported anomalies left unanswered: operators quickly stop reporting.</li><li>No reference value: “check the pressure” without saying what pressure is normal.</li><li>Giving tasks that require an electrical authorisation or a lockout without training.</li></ul>")],
  faq=[("Who carries out first-level maintenance?","Usually the operator or user of the equipment, trained and equipped for these specific tasks. The maintenance team remains responsible for defining the tasks, training people and dealing with the anomalies reported."),("How is it different from preventive maintenance?","First-level maintenance is part of preventive maintenance: it covers the simplest and most frequent tasks. More technical work (dismantling, electrical measurements, adjustments) belongs to higher levels, carried out by technicians or contractors.")],
  fiches=["compressed-air-leaks","compressor-runs-constantly"]))
+
+# ---- Added 21/12/2026 ----
+GUIDES_EN.append(dict(fr="courroie-qui-siffle-ou-patine", slug="belt-squealing-or-slipping", machine="Belts and drives", domaine="Industrial machinery", niveau="Simple", date="2026-12-21",
+ h1="Drive belt squealing or slipping: tension and alignment",
+ title="Belt squealing or slipping: causes and fixes",
+ desc="Squeal at start-up, black dust, one worn edge: how to diagnose a slipping drive belt and check belt tension and pulley alignment.",
+ intro="A belt that squeals or slips wastes power, runs hot and wears out quickly. Most of the time, the cause is incorrect tension or misaligned pulleys. Poor alignment does not break anything straight away, but it slowly wears out bearings, belts and couplings.",
+ signes=["Squealing at start-up.","Black dust under the drive.","Smooth, shiny (glazed) belt.","Wear on one side of the belt only.","Flow or speed dropping on the driven machine."],
+ causes=[("Belt too loose","Belt deflection under the test force given by the manufacturer"),("Glazed or worn belt","Visual inspection of the belt, machine locked out"),("Misaligned pulleys","Straightedge or pulley laser"),("Soft foot under the motor","Shims under the motor feet")],
+ faire=["Retension the belt according to the manual. Common rule of thumb: under the specified test force, it should deflect by about 1.6 cm per metre of span.","Retension a new belt after the first few hours of running-in.","Always replace belts as a complete matched set.","Realign the pulleys: the angular error must stay very small, less than about 1 mm over 100 mm.","Correct any soft foot first: a foot that does not sit flat throws off the whole alignment."],
+ secu="Check tension and alignment with the machine locked out, and refit the guard before restarting.",
+ faq=[("Why replace the whole set of belts?","A new belt is shorter than a worn one: mixed together, they do not share the load and the new belt does all the work."),("Is a belt that is too tight a problem?","Yes. It overloads the bearings of the motor and the driven machine, which then run hot and wear out sooner.")],
+ related=["noisy-bearing","compressor-runs-constantly","electric-motor-overheating"]))
+
+GUIDES_EN.append(dict(fr="disjoncteur-qui-saute", slug="circuit-breaker-keeps-tripping", machine="Building electrics", domaine="Buildings and installations", niveau="Simple", date="2026-12-21",
+ h1="Circuit breaker keeps tripping: overload or short circuit?",
+ title="Circuit breaker keeps tripping: causes",
+ desc="A breaker trips at the panel? How to tell an overload from a short circuit, find the faulty appliance, and know when to call an electrician.",
+ intro="A circuit breaker protects a circuit against two things: overload, when too many appliances draw current at the same time, and short circuit, when a fault brings two conductors into contact. They do not behave the same way, and knowing which one you have points the search in the right direction. If it is the residual current device (RCD, or GFCI in North America) that trips, see the <a href=\"/en/guides/rcd-keeps-tripping/\">dedicated guide</a>.",
+ signes=["The breaker trips when one particular appliance is plugged in.","It trips after several appliances have been running for a few minutes.","It trips instantly when reset.","Burning smell or black marks on a socket."],
+ causes=[("Overload: too many appliances on the same circuit","Trips after a while, with several large appliances running"),("Short circuit in an appliance","Trips immediately when that appliance is plugged in"),("Short circuit in the wiring (socket, junction box, cable)","Trips immediately even with every appliance unplugged"),("Undersized or worn-out breaker","Is the rating suited to the cable size? To be checked by an electrician")],
+ faire=["Unplug every appliance on the circuit and reset the breaker once.","Plug the appliances back in one at a time to find the one that trips it.","If it is an overload, spread the large appliances over several circuits.","If it trips with everything unplugged, stop resetting it and call an electrician.","Never replace a breaker with a higher rating just to stop it tripping."],
+ secu="A blackened socket or junction box means overheating: switch the circuit off and call an electrician. Never increase a breaker’s rating without checking the cable size.",
+ faq=[("Why not fit a bigger breaker?","The rating protects the cable: a bigger breaker lets the cable overheat, with a risk of fire."),("What is the difference between a circuit breaker and an RCD?","A circuit breaker protects against overloads and short circuits; an RCD protects people against current leaking to earth.")],
+ related=["rcd-keeps-tripping","motor-keeps-tripping","air-conditioner-not-cooling"]))
+
+METHODS_EN.append(dict(fr="gestion-des-pieces-de-rechange", slug="spare-parts-management", niveau="Intermediate", date="2026-12-21",
+ h1="Spare parts: what to stock when lead times are long",
+ title="Spare parts management: a simple method",
+ desc="Which spare parts to keep in stock, and how to work out the reorder point and safety stock, especially on a site far from its suppliers.",
+ intro="On a remote site or an island, one missing part can turn a three-hour repair into a three-week shutdown. A well-chosen stock often costs far less than a single long breakdown.",
+ sections=[
+  ("What to stock","<ul><li>Parts for class A machines (see <a href=\"/en/methods/machine-criticality/\">machine criticality</a>) whose lead time is longer than the downtime you can accept.</li><li>Common wear parts: bearings, seals, belts, filters, gaskets, contactors.</li><li>Parts that cannot be found locally.</li></ul>"),
+  ("Reorder point and safety stock","<p><strong>Reorder point</strong> = average consumption during the lead time + safety stock. Illustrative example: a site uses 2 bearings a month, delivered in 2 months, so 4 bearings are used during the lead time; with a safety stock of 2, you reorder when 6 are left.</p>"),
+  ("Good practice","<ul><li>Write down the exact part numbers for each machine (machine record sheet).</li><li>Store parts in a dry place, in their unopened original packaging, with bearings lying flat.</li><li>Take stock regularly, so that you do not discover an empty shelf on the day of the breakdown.</li></ul>")],
+ faq=[("How can I avoid an expensive stock?","Stock only what protects a critical machine or wears out regularly, and share the stock between identical machines."),("Should I keep a spare motor?","For a critical, imported motor with no backup, often yes: compare its price with the cost of a few days of downtime, using the <a href=\"/en/downtime-cost-calculator/\">calculator</a>.")],
+ fiches=["noisy-bearing","belt-squealing-or-slipping"]))

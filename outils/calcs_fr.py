@@ -44,7 +44,7 @@ CALCS = [
 {"slug": "quantite-graisse-roulement",
  "title": "Quantité de graisse pour un roulement",
  "h1": "Calculer la quantité de graisse à mettre dans un roulement",
- "desc": "Calculez gratuitement la quantité de graisse de regraissage d’un roulement à partir de ses dimensions, et l’effet de la température sur l’intervalle de regraissage.",
+ "desc": "Calculez la quantité de graisse de regraissage d’un roulement à partir de ses dimensions, et l’effet de la température sur l’intervalle.",
  "intro": "Trop de graisse fait chauffer un roulement autant que pas assez. Cette formule donne la quantité à injecter à chaque regraissage par le graisseur, à partir du diamètre extérieur et de la largeur du roulement (lisibles dans sa référence ou son catalogue).",
  "fields": [("d", "Diamètre extérieur D (mm)", 100, "any"), ("b", "Largeur B (mm)", 25, "any"), ("t", "Température de fonctionnement du palier (°C)", 70, "any")],
  "js": "var g=0.005*v.d*v.b;var k=v.t>70?Math.pow(0.5,(v.t-70)/15):1;return '<p class=\"res\">Quantité par regraissage ≈ <strong>'+f(g,1)+' g</strong></p><p>'+(k<1?'À '+f(v.t,0)+' °C, l’intervalle de regraissage donné pour 70 °C est à multiplier par environ <strong>'+f(k,2)+'</strong>.':'Jusqu’à 70 °C, appliquez l’intervalle donné par le constructeur.')+'</p><p class=\"muted\">Une pompe à graisse manuelle donne souvent environ 1 à 1,5 g par coup : vérifiez la vôtre en pesant 10 coups.</p>';",

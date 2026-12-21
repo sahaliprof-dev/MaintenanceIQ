@@ -87,7 +87,7 @@ def page(path, title, desc, body, ld, og_type="website", lang="fr", alt=None, he
     else:
         hl = ""
     if lang == "en":
-        head_link = '<a class="back" href="/en/#offers">Free 30-day pilot</a>'
+        head_link = '<a class="back" href="/en/#offers">Free pilot</a>'
         foot = FOOT_EN
         loc = "en_GB"
         switch = f'<a class="back" href="{alt}" hreflang="fr" style="margin-left:14px">FR</a>' if alt else '<a class="back" href="/" hreflang="fr" style="margin-left:14px">FR</a>'
@@ -360,12 +360,36 @@ REFS = {
  "Groupe froid": ["Réglementation sur les fluides frigorigènes : leur manipulation est réservée aux opérateurs titulaires d’une attestation de capacité"],
  "Climatisation": ["Réglementation sur les fluides frigorigènes : leur manipulation est réservée aux opérateurs titulaires d’une attestation de capacité"],
  "Chauffe-eau": ["NF EN 1487 : groupes de sécurité hydrauliques", REF_ELEC], "Groupe électrogène": [REF_ELEC], "Batterie": [],
+ "Portes et portails": ["Arrêté du 21 décembre 1993 relatif aux portes et portails automatiques et semi-automatiques sur les lieux de travail (France)", "NF EN 13241 : portes et portails industriels, commerciaux et de garage"],
  "Onduleur": [REF_ELEC], "Automate programmable": [REF_ELEC], "Compresseur d’air": [], "Pneumatique": [], "Ventilation": [], "Chauffage": [],
 }
 def refs_block(f):
     L = REFS.get(f["machine"], []) + ["INRS (inrs.fr) : consignation et déconsignation des équipements de travail avant toute intervention",
                               "La notice et le plan de maintenance du constructeur de votre équipement, qui passent avant cette fiche"]
     return '<h2>Références</h2><ul class="refs">' + "".join(f"<li>{x}</li>" for x in L) + "</ul>\n"
+
+def refs_methode(m):
+    L = m.get("refs", []) + ["INRS (inrs.fr) : consignation et déconsignation des équipements de travail avant toute intervention",
+                             "La notice et le plan de maintenance du constructeur de vos équipements, qui passent avant cette méthode"]
+    return '<h2>Références</h2><ul class="refs">' + "".join(f"<li>{x}</li>" for x in L) + "</ul>\n"
+
+def meta_courte(t, suite="", n=155):
+    """Meta description coupée proprement à une virgule ou un deux-points, sous la limite d'affichage de Google."""
+    lim = n - len(suite)
+    if len(t) > lim:
+        c = max(t.rfind(k, 60, lim) for k in (",", " :", " ;", ". ", " ("))
+        t = (t[:c] if c > 0 else t[:t.rfind(" ", 0, lim)]).rstrip(" ,;:.") + "."
+    return t + suite
+
+META_HAB = {
+ "b0": "B0 : l’habilitation des personnes qui travaillent près d’une installation basse tension sans opération électrique. Rôle, limites et quiz corrigé.",
+ "h0": "H0 : l’habilitation des non-électriciens qui travaillent dans un local haute tension, hors de la zone de voisinage. Quiz corrigé.",
+ "hc": "HC : l’habilitation de la personne qui consigne et déconsigne les ouvrages haute tension. Rôle, formation, limites et quiz corrigé.",
+ "be-verification": "BE Vérification : l’habilitation des personnes qui contrôlent des installations électriques basse tension. Rôle, formation et quiz corrigé.",
+ "br": "BR : l’habilitation du technicien de maintenance et du dépanneur électricien en basse tension. Rôle, formation, limites et quiz corrigé.",
+ "b2v": "B2V : l’habilitation du chef d’équipe électricien en basse tension, y compris au voisinage de pièces sous tension. Rôle et quiz corrigé.",
+ "b1v": "B1V : l’habilitation de l’électricien exécutant en basse tension, y compris au voisinage de pièces sous tension. Rôle et quiz corrigé.",
+}
 
 def schema_block(slug):
     sc = SCHEMAS.get(slug)
@@ -503,7 +527,7 @@ for m in METHODES:
     secs = "".join(f"<h2>{h}</h2>{c}" for h, c in m["sections"])
     faq_html = "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in m["faq"])
     fl = "".join(f'<li><a href="/fiches/{x}/">{FICHES_BY_SLUG[x]["h1"]}</a></li>' for x in m["fiches"])
-    others = "".join(f'<li><a href="/methodes/{o["slug"]}/">{o["h1"]}</a></li>' for o in METHODES if o["slug"] != m["slug"])[:2000]
+    others = "".join(f'<li><a href="/methodes/{o["slug"]}/">{o["h1"]}</a></li>' for o in METHODES if o["slug"] != m["slug"])
     body = f'''<p class="muted"><a href="/">Accueil</a> › <a href="/methodes/">Méthodes</a></p>
 <h1>{m["h1"]}</h1>
 <p class="muted"><span class="niv {NIV_CLASS[m["niveau"]]}">Niveau : {m["niveau"]}</span> Méthode de maintenance · par <a href="/a-propos/">SAHALI</a>, MaintenanceIQ</p>
@@ -511,12 +535,12 @@ for m in METHODES:
 {secs}
 <h2>Questions fréquentes</h2>
 {faq_html}
-{refs_block(f)}
+{refs_methode(m)}
 <div class="card"><strong>Passer à la pratique</strong><br>Faites le <a href="/#diagnostic">diagnostic gratuit</a>, <a href="/calculateur-cout-panne/">calculez le coût d’une panne</a>, ou demandez le <a href="/#demande-pilote">pilote gratuit de 30 jours</a> : nous mettons la méthode en place avec vous, à distance.</div>
 <h2>Fiches terrain liées</h2><ul>{fl}</ul>
 <h2>Autres méthodes</h2><ul>{others}</ul>'''
     url = SITE + f"/methodes/{m['slug']}/"
-    ld = [ORG, {"@type": "Article", "headline": m["h1"], "description": m["desc"], "dateModified": TODAY, "datePublished": "2026-11-22",
+    ld = [ORG, {"@type": "Article", "headline": m["h1"], "description": m["desc"], "dateModified": max(m.get("date", TODAY), TODAY), "datePublished": m.get("date", "2026-11-22"),
                 "inLanguage": "fr", "author": {"@type": "Person", "name": "SAHALI", "url": SITE + "/a-propos/"},
                 "publisher": {"@id": SITE + "/#org"}, "mainEntityOfPage": url, "image": SITE + "/og-image.png"},
           {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in m["faq"]]},
@@ -567,7 +591,7 @@ for g in GUIDES_EN:
 <a class="btn" href="https://wa.me/33698711848" target="_blank" rel="noopener">Ask MaintenanceIQ on WhatsApp</a></div>
 <h2>Related guides</h2><ul>{rel}</ul>'''
     url = SITE + f"/en/guides/{g['slug']}/"
-    ld = [ORG, {"@type": "TechArticle", "headline": g["h1"], "description": g["desc"], "dateModified": TODAY, "datePublished": "2026-11-22",
+    ld = [ORG, {"@type": "TechArticle", "headline": g["h1"], "description": g["desc"], "dateModified": max(g.get("date", TODAY), TODAY), "datePublished": g.get("date", "2026-11-22"),
                 "inLanguage": "en", "about": g["machine"], "author": {"@type": "Person", "name": "SAHALI", "url": SITE + "/en/about/"},
                 "publisher": {"@id": SITE + "/#org"}, "mainEntityOfPage": url, "image": SITE + "/og-image.png"},
           {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in g["faq"]]},
@@ -591,7 +615,7 @@ for m in METHODS_EN:
 <h2>Related troubleshooting guides</h2><ul>{fl}</ul>
 <h2>Other methods</h2><ul>{others}</ul>'''
     url = SITE + f"/en/methods/{m['slug']}/"
-    ld = [ORG, {"@type": "Article", "headline": m["h1"], "description": m["desc"], "dateModified": TODAY, "datePublished": "2026-11-22",
+    ld = [ORG, {"@type": "Article", "headline": m["h1"], "description": m["desc"], "dateModified": max(m.get("date", TODAY), TODAY), "datePublished": m.get("date", "2026-11-22"),
                 "inLanguage": "en", "author": {"@type": "Person", "name": "SAHALI", "url": SITE + "/en/about/"},
                 "publisher": {"@id": SITE + "/#org"}, "mainEntityOfPage": url, "image": SITE + "/og-image.png"},
           {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in m["faq"]]},
@@ -890,7 +914,7 @@ def _hab():
               {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in x["faq"]]},
               crumbs([("Accueil", "/"), ("Habilitations électriques", "/habilitation-electrique/"), (short, u)])]
         _t = "Habilitation travaux sous tension (T, N) : rôle, quiz" if x["slug"] == "travaux-sous-tension" else f"Habilitation {SHORT(x)} : rôle, formation et quiz"
-        page(u, f"{_t} — MaintenanceIQ", x["resume"] + " Avec un questionnaire corrigé.", sb, sld, og_type="article")
+        page(u, f"{_t} — MaintenanceIQ", META_HAB.get(x["slug"]) or meta_courte(x["resume"], " Quiz corrigé."), sb, sld, og_type="article")
     page("/habilitation-electrique/", "Habilitation électrique : tous les symboles par thème + quiz — MaintenanceIQ",
          "Tous les symboles d’habilitation électrique NF C 18-510 et NF C 18-550 rangés par thème, avec un questionnaire de 12 questions et les réponses.", body, ld, og_type="article")
 _hab()
@@ -1037,7 +1061,7 @@ FAM = [
  ("groupe", "Groupe électrogène ou batterie", ["Groupe électrogène", "Batterie"]),
  ("froid", "Froid et climatisation", ["Groupe froid", "Climatisation"]),
  ("elec", "Armoire, automate, électricité", ["Armoire électrique", "Électricité du bâtiment", "Onduleur", "Automate programmable"]),
- ("batiment", "Ventilation, chauffage, eau chaude", ["Ventilateur", "Ventilation", "Chauffage", "Chauffe-eau"]),
+ ("batiment", "Ventilation, chauffage, eau chaude, portes", ["Ventilateur", "Ventilation", "Chauffage", "Chauffe-eau", "Portes et portails"]),
 ]
 _FAM_OF = {m: k for k, _, ms in FAM for m in ms}
 # une nouvelle machine non classée va automatiquement dans « Autres équipements » (aucune fiche n'est jamais perdue)
@@ -1186,17 +1210,17 @@ def _guide():
           {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
           crumbs([("Accueil", "/"), ("Le guide", GUIDE)])]
     page(GUIDE, "Guide « Diagnostiquer avant la panne » (PDF, 29 €) — MaintenanceIQ",
-         "Le guide terrain de la maintenance conditionnelle sans capteurs : diagnostic machine par machine, routine en 30 jours, 6 fiches à imprimer. Chapitres 1 et 2 gratuits.", body, ld, head_extra=GUIDE_CSS)
+         "Le guide terrain de la maintenance sans capteurs : diagnostic machine par machine, routine en 30 jours, 6 fiches à imprimer. Chapitres 1 et 2 gratuits.", body, ld, head_extra=GUIDE_CSS)
 _guide()
 
 # ---------- sitemap et llms.txt ----------
 urls = [("/", TODAY)] + [(f"/{t}/", TODAY) for t in ["mayotte","la-reunion","guadeloupe","martinique","guyane"]] + \
        [("/fiches/", TODAY)] + [(f"/fiches/{f['slug']}/", max(f['date'], TODAY)) for f in FICHES] + \
-       [("/methodes/", TODAY)] + [(f"/methodes/{m['slug']}/", TODAY) for m in METHODES] + \
+       [("/methodes/", TODAY)] + [(f"/methodes/{m['slug']}/", max(m.get('date', TODAY), TODAY)) for m in METHODES] + \
        [("/trouver-ma-panne/", TODAY), (GUIDE, "2026-12-17"), ("/calculateur-cout-panne/", TODAY), ("/glossaire/", TODAY), ("/a-propos/", TODAY), ("/calculateurs/", TODAY), ("/carnet-idees/", TODAY), ("/habilitation-electrique/", TODAY), ("/qcm-habilitation-electrique/", TODAY), ("/qcm-habilitation-electrique/integrer/", TODAY)] + [(f"/habilitation-electrique/{x['slug']}/", TODAY) for x in SYMBOLES] + \
        [(f"/calculateurs/{c['slug']}/", TODAY) for c in CALCS] + [(f"/modeles/{m['slug']}/", TODAY) for m in MODELES] + \
        [("/en/", TODAY), ("/en/guides/", TODAY), ("/en/methods/", TODAY), ("/en/about/", TODAY), ("/en/downtime-cost-calculator/", TODAY)] + \
-       [(f"/en/guides/{g['slug']}/", TODAY) for g in GUIDES_EN] + [(f"/en/methods/{m['slug']}/", TODAY) for m in METHODS_EN] + \
+       [(f"/en/guides/{g['slug']}/", max(g.get('date', TODAY), TODAY)) for g in GUIDES_EN] + [(f"/en/methods/{m['slug']}/", max(m.get('date', TODAY), TODAY)) for m in METHODS_EN] + \
        [("/cgv/", "2026-11-20"), ("/mentions-legales/", "2026-11-20"), ("/confidentialite/", "2026-11-14")]
 urls = [(u, d) for u, d in urls if u not in NOINDEX]
 open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

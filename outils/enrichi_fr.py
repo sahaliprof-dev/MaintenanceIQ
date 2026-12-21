@@ -138,3 +138,13 @@ REPERES.update({
 CAS_TYPE.update({
 "electrovanne-ne-s-ouvre-pas": ("La vanne qui ne s’ouvrait qu’en journée", "Sur un poste de lavage alimenté par une cuve en hauteur, l’électrovanne de remplissage refuse de s’ouvrir certains matins, alors que la bobine reçoit bien sa tension. La vanne est pilotée : la nuit, la cuve d’alimentation se vide en partie et la pression devient trop faible pour soulever la membrane. Le niveau de la cuve est relevé et la vanne remplacée par un modèle assisté, qui s’ouvre dès 0 bar.", "Une bobine alimentée qui n’ouvre pas n’est pas forcément grillée : regardez d’abord la pression."),
 })
+
+# ---- Ajouts du 21/12/2026 ----
+REPERES.update({
+"compresseur-qui-fait-disjoncter": [("Courant de démarrage direct d’un moteur","Souvent 5 à 8 fois le courant nominal pendant un court instant"),("Déclenchement instantané d’un disjoncteur (EN 60898)","Courbe C : entre 5 et 10 fois le calibre ; courbe D : entre 10 et 20 fois"),("Nombre de démarrages par heure","Limité par le constructeur du compresseur : voir la notice")],
+"porte-sectionnelle-bloquee": [("Visites d’entretien, porte automatique d’un lieu de travail (France)","Au minimum tous les 6 mois, plus souvent si l’usage est intensif (arrêté du 21 décembre 1993)"),("Essais après nettoyage des cellules et dégagement des rails","Un seul ; si le défaut revient, on appelle"),("Durée de vie d’un ressort","Donnée en nombre de cycles par le fabricant : voir la notice ou le contrat d’entretien")],
+})
+CAS_TYPE.update({
+"compresseur-qui-fait-disjoncter": ("Le compresseur qui ne partait que cuve vide", "Dans un petit atelier, le compresseur démarre bien le matin, cuve vide, puis fait disjoncter à chaque redémarrage. On accuse d’abord le tableau électrique. En écoutant l’arrêt, on remarque un souffle d’air qui ne s’arrête pas sous le pressostat : le clapet anti-retour laisse revenir l’air de la cuve dans la tête. Cuve purgée et alimentation consignée, le clapet encrassé est remplacé ; le compresseur redémarre en charge sans faire disjoncter.", "Un compresseur qui part cuve vide et disjoncte en charge oriente d’abord vers la décompression, pas vers le tableau."),
+"porte-sectionnelle-bloquee": ("La porte de quai qui remontait toute seule", "Sur un quai de livraison, la porte descend de quelques centimètres puis remonte. L’équipe pense au moteur. Les ressorts et les câbles, regardés à distance, sont en bon état et la porte est bien droite. Une des deux cellules est couverte de poussière de carton. Essuyée, la porte redescend normalement. Le nettoyage des cellules est ajouté à la tournée de la semaine.", "Une porte qui remonte seule obéit souvent à une sécurité : on cherche ce qu’elle voit, on ne la neutralise pas."),
+})
