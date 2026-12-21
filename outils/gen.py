@@ -913,7 +913,7 @@ def _hab():
                     "author": {"@type": "Person", "name": "Abourare Sahali"}, "publisher": {"@id": SITE + "/#org"}, "datePublished": "2026-11-24", "dateModified": "2026-11-24", "image": SITE + "/og-image.png"},
               {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in x["faq"]]},
               crumbs([("Accueil", "/"), ("Habilitations électriques", "/habilitation-electrique/"), (short, u)])]
-        _t = "Habilitation travaux sous tension (T, N) : rôle, quiz" if x["slug"] == "travaux-sous-tension" else f"Habilitation {SHORT(x)} : rôle, formation et quiz"
+        _t = "Habilitation travaux sous tension (T, N) : rôle, quiz" if x["slug"] == "travaux-sous-tension" else f"Habilitation électrique {SHORT(x)} : rôle, formation, quiz"
         page(u, f"{_t} — MaintenanceIQ", META_HAB.get(x["slug"]) or meta_courte(x["resume"], " Quiz corrigé."), sb, sld, og_type="article")
     page("/habilitation-electrique/", "Habilitation électrique : tous les symboles par thème + quiz — MaintenanceIQ",
          "Tous les symboles d’habilitation électrique NF C 18-510 et NF C 18-550 rangés par thème, avec un questionnaire de 12 questions et les réponses.", body, ld, og_type="article")

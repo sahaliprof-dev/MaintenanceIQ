@@ -28,7 +28,7 @@ S("b0", "B0", "Exécutant et chargé de chantier non électricien, basse tension
  F_NONELEC,
  "Un mécanicien doit changer un roulement de ventilateur dans un local TGBT. Avec B0, il peut entrer dans le local et faire son travail mécanique ; la mise hors tension du moteur est faite par un électricien habilité (BR ou BC), pas par lui.",
  ["h0", "bs", "be-manoeuvre"],
- [("B0 et H0B0, c’est la même chose ?", "H0B0 désigne le cumul B0 (basse tension) et H0 (haute tension), souvent délivré ensemble aux non-électriciens."),
+ [("À quoi correspond le chiffre 0 de B0 ?", "Le 0 signifie « non électricien » : la personne travaille dans un local électrique ou près d’une installation sans faire aucune opération électrique. Le B indique la basse tension (H pour la haute tension) ; 1 désigne l’exécutant électricien et 2 le chargé de travaux."), ("B0 et H0B0, c’est la même chose ?", "H0B0 désigne le cumul B0 (basse tension) et H0 (haute tension), souvent délivré ensemble aux non-électriciens."),
   ("Un titulaire B0 peut-il réarmer un disjoncteur ?", "Non. Le réarmement est une manœuvre : il faut au minimum BE Manœuvre (ou BS)."),
   ("Faut-il B0 pour travailler dans un bureau ?", "Non. B0 concerne les locaux réservés aux électriciens et les abords d’installations ; utiliser des prises et des appareils ne demande aucune habilitation.")],
  [("Que signifie le 0 dans B0 ?", ["Zéro risque", "Personne non électricien", "Tension nulle"], 1, "Le chiffre 0 désigne une personne qui réalise des travaux d’ordre non électrique."),

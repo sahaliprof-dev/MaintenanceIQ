@@ -78,7 +78,7 @@ CALCS = [
          ["Que vérifier en même temps ?", "L’alignement des poulies (à la règle ou au fil), l’usure des gorges et l’état des flancs de la courroie."]]},
 
 {"slug": "convertisseur-pression",
- "title": "Convertisseur de pression bar, psi, kPa, mCE",
+ "title": "Convertir kPa en mCE, bar, psi : convertisseur de pression",
  "h1": "Convertir une pression : bar, psi, kPa, MPa, mètres de colonne d’eau",
  "desc": "Convertisseur gratuit de pression entre bar, psi, kPa, MPa et mètres de colonne d’eau, pour lire un manomètre ou une notice étrangère.",
  "intro": "Les manomètres et les notices mélangent souvent les unités : bar en Europe, psi sur le matériel américain, mètres de colonne d’eau pour les pompes. Entrez une valeur pour l’avoir dans toutes les unités.",
@@ -101,7 +101,7 @@ MODELES = [
           ["Fuites (huile, eau, air)", "Aucune trace nouvelle au sol"], ["Niveaux (huile, graisse, liquide)", "Entre mini et maxi"], ["Courroies et accouplement", "Pas de poussière noire, pas de jeu"],
           ["Pression et débit", "Dans la plage habituelle"], ["Armoire électrique", "Fermée, ventilée, sans odeur de chaud"], ["Propreté et protections", "Carters en place, abords dégagés"]]},
 {"slug": "fiche-intervention",
- "title": "Fiche d’intervention de maintenance à imprimer",
+ "title": "Fiche d’intervention maintenance : modèle gratuit à imprimer",
  "h1": "Fiche d’intervention de maintenance (à imprimer)",
  "desc": "Modèle gratuit de fiche d’intervention : symptôme, cause, travaux réalisés, pièces, temps d’arrêt, consignation. Pour garder l’historique de chaque machine.",
  "intro": "Sans historique, chaque panne repart de zéro. Remplissez une fiche à chaque intervention et rangez-la par machine : au bout de quelques mois, vous saurez quelles machines coûtent le plus et pourquoi.",

@@ -77,7 +77,7 @@ dict(
 dict(
  slug="courants-de-palier-variateur", machine="Moteur électrique", domaine="Machines industrielles", niveau="Avancé", date="2026-11-22",
  h1="Roulements qui lâchent sur un moteur à variateur : les courants de palier",
- title="Moteur à variateur : courants de palier",
+ title="Paliers de moteur électrique à variateur : courants de palier",
  desc="Roulements qui cassent à répétition sur un moteur à variateur : électroérosion, cannelures. Signes, causes et solutions (blindage, masse, roulement isolé).",
  intro="Un variateur de vitesse peut faire circuler des courants à travers les roulements du moteur. Des micro-arcs électriques creusent alors les pistes : c’est l’électroérosion, qui finit par dessiner des cannelures régulières (« planche à laver »). Résultat : des roulements neufs qui lâchent en quelques mois, sans faute de graissage.",
  signes=["Roulements remplacés plusieurs fois en peu de temps, sur un moteur alimenté par variateur.","Bruit de roulement « grinçant » ou sifflant, vibration en hausse.","Graisse noircie prématurément.","À l’examen du roulement déposé : pistes mates, givrées, ou striées de cannelures régulières."],
@@ -89,7 +89,7 @@ dict(
 dict(
  slug="hydraulique-huile-qui-chauffe", machine="Hydraulique", domaine="Machines industrielles", niveau="Avancé", date="2026-11-22",
  h1="Centrale hydraulique dont l’huile chauffe : chercher où part l’énergie",
- title="Huile hydraulique qui chauffe : causes et solutions",
+ title="Surchauffe de l’huile hydraulique : causes et solutions",
  desc="Une centrale hydraulique trop chaude perd son huile et ses joints. Échangeur, niveau, limiteur qui débite, pompe usée, filtre : diagnostic méthodique.",
  intro="Dans un circuit hydraulique, toute l’énergie qui ne sert pas à faire bouger la charge se transforme en chaleur. Une huile qui chauffe signale donc soit un refroidissement insuffisant, soit une fuite interne qui « lamine » l’huile sous pression. La chaleur accélère ensuite l’usure : huile oxydée, joints durcis, fuites.",
  signes=["Température du réservoir en hausse, alarme de température.","Mouvements plus lents, surtout à chaud.","Huile foncée, odeur de brûlé.","Bruit de sifflement au limiteur de pression ou à un distributeur."],
