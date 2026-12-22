@@ -46,8 +46,26 @@ ROOT = sys.argv[1]
 SITE = "https://www.maintenanceiq.fr"
 WA = "https://wa.me/33698711848"
 NEWSLETTER = "https://f91f7b52.sibforms.com/serve/MUIFAE3mTHOHHnIqAx6XriVNf0kF2q94i1T1sqUD_fUxcWgm9xXpYHQdRz3DVkORU_Trk67I03HwSelgxsTai8I6QkUo0lNF5dvb2g8qNoxJ0LvPhV72kSb2pihQ2ooRTTA8CjpW8GoL322ZxPbguX6AelR780rlV9cmqvEyWNshj5CgfdPo_Gem0q8SmJ332ewyCTsXBWsARAnFAQ=="  # formulaire Brevo (liste « Votre première liste »)
-NL_CARD = ('<div class="card nl"><strong>Recevez 1 fiche de dépannage par semaine</strong><br>Une panne réelle expliquée simplement, gratuitement, dans votre boîte mail. <strong>Cadeau à l’inscription : 2 fiches terrain du guide</strong> (tableau des seuils vert/jaune/orange/rouge et fiche machine). Désinscription en 1 clic.<br>'
-           f'<a class="btn" href="{NEWSLETTER}" target="_blank" rel="noopener">Je m’inscris gratuitement</a></div>')
+# Inscription intégrée (13/12 → 22/12/2026) : le formulaire envoie l'adresse au formulaire Brevo sans quitter la page.
+# Sans JavaScript, il s'envoie normalement (nouvel onglet Brevo). Champs exigés par Brevo : EMAIL, email_address_check (piège à robots, vide), locale.
+NL_JS = ('<script>(function(){if(window.__nl)return;window.__nl=1;document.addEventListener("submit",function(e){var f=e.target;'
+         'if(!f.classList||!f.classList.contains("nl-form")||!window.fetch||!window.URLSearchParams)return;var m=f.querySelector(".nl-msg"),i=f.querySelector("input[name=EMAIL]"),b=f.querySelector("button");'
+         'if(!i.value||!i.checkValidity()){e.preventDefault();m.textContent="Adresse e-mail incomplète : vérifiez-la (exemple : nom@entreprise.fr).";m.className="nl-msg ko";i.focus();return}'
+         'e.preventDefault();b.disabled=true;b.textContent="Envoi…";'
+         'fetch(f.action,{method:"POST",mode:"no-cors",body:new URLSearchParams(new FormData(f))}).then(function(){'
+         'f.classList.add("sent");m.textContent="C’est presque fini : ouvrez l’e-mail de confirmation (pensez aux spams) et cliquez sur le lien. Les 2 fiches arrivent juste après.";m.className="nl-msg ok";m.focus({preventScroll:true})'
+         '}).catch(function(){b.disabled=false;b.textContent=b.dataset.l;f.removeAttribute("target");f.submit()})})})()</script>')
+def nl_form(label="Recevoir les 2 fiches"):
+    return (f'<form class="nl-form" method="post" action="{NEWSLETTER}" target="_blank" novalidate>'
+            '<label class="nl-l"><span>Votre adresse e-mail</span>'
+            '<input type="email" name="EMAIL" required autocomplete="email" inputmode="email" spellcheck="false" placeholder="nom@entreprise.fr"></label>'
+            '<input class="nl-hp" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">'
+            '<input type="hidden" name="locale" value="fr">'
+            f'<button class="btn" type="submit" data-l="{label}">{label}</button>'
+            '<p class="nl-msg" role="status" tabindex="-1">Gratuit. Un e-mail de confirmation, puis une fiche par semaine. Désinscription en 1 clic.</p>'
+            '</form>' + NL_JS)
+NL_CARD = ('<div class="card nl"><strong>Recevez 1 fiche de dépannage par semaine</strong><br>Une panne réelle expliquée simplement, gratuitement, dans votre boîte mail. <strong>Cadeau à l’inscription : 2 fiches terrain du guide</strong> (tableau des seuils vert/jaune/orange/rouge et fiche machine).'
+           + nl_form() + '</div>')
 TODAY = "2026-12-03"
 GUIDE = "/guide-diagnostiquer-avant-la-panne/"
 BUY = "https://buy.stripe.com/cNieVea8x0ORcLd92Xgfu02"
@@ -1192,7 +1210,7 @@ def _guide():
 <p><strong>Les 6 fiches à imprimer :</strong> tableau des seuils, fiche machine, tournée hebdomadaire, essai mensuel du groupe électrogène, registre des mesures, glossaire.</p>
 <div class="valeur"><p><strong>29 €, c’est le prix de quelques minutes d’arrêt.</strong> Production perdue, main-d’œuvre immobilisée, pièce commandée en urgence : une panne coûte vite des centaines d’euros, et bien plus sur un site isolé où la pièce met des jours à arriver.</p>
 <p>Chiffrez la vôtre en une minute avec le <a href="/calculateur-cout-panne/">calculateur gratuit du coût d’une panne</a>. Un seul défaut repéré à temps paie le guide.</p></div>
-<div class="card"><strong>Deux fiches offertes.</strong> Inscrivez-vous à la lettre gratuite (une panne expliquée par semaine) et recevez le tableau des seuils et la fiche machine du guide.<br><a class="btn" href="{NEWSLETTER}" target="_blank" rel="noopener">Recevoir les 2 fiches</a></div>
+<div class="card nl"><strong>Deux fiches offertes.</strong> Inscrivez-vous à la lettre gratuite (une panne expliquée par semaine) et recevez le tableau des seuils et la fiche machine du guide.{nl_form()}</div>
 <h2>Ce que le guide n’est pas</h2>
 <p>Il ne remplace ni la notice du constructeur, ni les consignes de sécurité de votre site, ni une habilitation électrique. Il ne prédit pas la date d’une panne : il vous aide à voir les signes à temps et à décider quoi faire.</p>
 <h2>L’auteur</h2>
