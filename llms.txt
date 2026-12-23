@@ -59,6 +59,7 @@ Contact : sahali.prof@gmail.com · WhatsApp +33 6 98 71 18 48
 ## Outils gratuits (FR)
 - [Calcul de l’intensité d’un moteur triphasé](https://www.maintenanceiq.fr/calculateurs/intensite-moteur-triphase/): Calculez gratuitement le courant absorbé par un moteur triphasé à partir de sa puissance, de la tension, du cos φ et du rendement. Formule et exemple.
 - [Calcul de la chute de tension dans un câble](https://www.maintenanceiq.fr/calculateurs/chute-de-tension-cable/): Calcul gratuit de la chute de tension en monophasé ou triphasé selon la longueur, la section, le courant et le cos φ, avec les limites de la NF C 15-100.
+- [Calcul du déséquilibre de tension d’un moteur](https://www.maintenanceiq.fr/calculateurs/desequilibre-tension/): Entrez les trois tensions entre phases : le calculateur donne le déséquilibre en % et l’échauffement supplémentaire du moteur triphasé.
 - [Calculateur MTBF, MTTR et disponibilité](https://www.maintenanceiq.fr/calculateurs/mtbf-mttr-disponibilite/): Calculez gratuitement le MTBF, le MTTR et le taux de disponibilité d’une machine à partir de la période observée, du nombre de pannes et du temps d’arrêt.
 - [Quantité de graisse pour un roulement](https://www.maintenanceiq.fr/calculateurs/quantite-graisse-roulement/): Calculez la quantité de graisse de regraissage d’un roulement à partir de ses dimensions, et l’effet de la température sur l’intervalle.
 - [Calculateur de criticité AMDEC](https://www.maintenanceiq.fr/calculateurs/criticite-amdec/): Calculez gratuitement la criticité d’une défaillance en AMDEC : gravité × occurrence × détection, avec une aide pour prioriser les actions.
@@ -172,6 +173,14 @@ Contact : sahali.prof@gmail.com · WhatsApp +33 6 98 71 18 48
 - [Machine lubrication: a simple method](https://www.maintenanceiq.fr/en/methods/machine-lubrication/): Greasing bearings, gearbox oil, cleanliness, intervals: how to organise lubrication on a site to prevent the most common breakdowns.
 - [First-level maintenance: a practical guide](https://www.maintenanceiq.fr/en/methods/first-level-maintenance/): Cleaning, checking, draining, reporting: the first-level maintenance tasks entrusted to operators, their limits and how to organise them.
 - [Spare parts management: a simple method](https://www.maintenanceiq.fr/en/methods/spare-parts-management/): Which spare parts to keep in stock, and how to work out the reorder point and safety stock, especially on a site far from its suppliers.
+
+## Calculators (EN)
+- [MTBF and MTTR calculator with availability](https://www.maintenanceiq.fr/en/calculators/mtbf-mttr-availability/): Free MTBF and MTTR calculator: enter hours, failures and downtime to get availability and the chance of a failure-free week. Formulas included.
+- [Three-phase motor full load current calculator](https://www.maintenanceiq.fr/en/calculators/motor-full-load-current/): Free calculator for the full load current of a three-phase motor from its power in kW or hp, voltage, power factor and efficiency. Formula and example.
+- [Voltage unbalance calculator for motors](https://www.maintenanceiq.fr/en/calculators/voltage-unbalance/): Enter three line-to-line voltages to get the voltage unbalance in percent and the extra heating it causes in a three-phase motor. NEMA formula.
+- [Bearing grease quantity calculator](https://www.maintenanceiq.fr/en/calculators/bearing-grease-quantity/): How much grease does a bearing need? Free calculator from outside diameter and width, with the effect of temperature on the greasing interval.
+- [FMEA RPN calculator: severity, occurrence](https://www.maintenanceiq.fr/en/calculators/fmea-rpn/): Free RPN calculator for FMEA: severity × occurrence × detection, with a reminder of when severity alone decides the priority.
+- [Pressure converter: bar, psi, kPa, head](https://www.maintenanceiq.fr/en/calculators/pressure-converter/): Convert pressure between bar, psi, kPa, MPa, metres and feet of water head, to read a gauge or a pump data sheet.
 
 ## Territoires d'outre-mer (FR)
 - [Mayotte](https://www.maintenanceiq.fr/mayotte/)

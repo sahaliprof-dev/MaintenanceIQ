@@ -159,3 +159,6 @@ form.card .muted,.card.tmp .muted{color:#BCCDC4}
 .nl-msg.ko{color:var(--ko);font-weight:600}
 .nl-form.sent .nl-l,.nl-form.sent .btn{display:none}
 @media(max-width:560px){.nl-form{grid-template-columns:minmax(0,1fr)}.nl-form .btn{width:100%}}
+/* Réponse courte en tête des guides (23/12/2026) */
+.card.court{margin:20px 0;padding:18px 20px;border-color:var(--enamel-line)}
+.card.court p{margin:6px 0 0;font-size:18px;line-height:1.55}

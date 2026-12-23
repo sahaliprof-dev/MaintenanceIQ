@@ -28,10 +28,17 @@ with sync_playwright() as p:
         m = re.search(r"(\d+) / (\d+)", res)
         if errs or not m or int(m.group(2)) != n or n == 0 or pg.locator(".corr li").count() != n: bad.append(f"QCM {t} : {n} questions, résultat {m.group(0) if m else None} {errs[:1]}")
     # calculateurs : un résultat s'affiche sans message d'erreur
-    for f in sorted(glob.glob("calculateurs/*/index.html")) + ["calculateur-cout-panne/index.html", "en/downtime-cost-calculator/index.html"]:
+    for f in sorted(glob.glob("calculateurs/*/index.html")) + sorted(glob.glob("en/calculators/*/index.html")) + ["calculateur-cout-panne/index.html", "en/downtime-cost-calculator/index.html"]:
         u = "/" + f[:-len("index.html")]; pg.goto(BASE + u); errs.clear(); pg.wait_for_timeout(150)
         out = pg.evaluate("(document.getElementById('out')||document.getElementById('tot')||{}).innerText||''")
-        if errs or not out.strip() or "Vérifiez" in out or "NaN" in out or "Infinity" in out: bad.append(f"{u} calculateur : « {out[:80]} » {errs[:1]}")
+        if errs or not out.strip() or "Vérifiez" in out or "Check the values" in out or "NaN" in out or "Infinity" in out: bad.append(f"{u} calculateur : « {out[:80]} » {errs[:1]}")
+    # accueil : l'exemple fictif s'efface dès que le visiteur choisit sa machine ou coche un signe
+    pg.goto(BASE + "/"); errs.clear()
+    pg.click('#machines .chip[data-k="pump"]')
+    if pg.locator("#syms input:checked").count() or pg.is_checked("#salt"): bad.append("accueil : signes de l'exemple encore cochés après le choix de la machine")
+    pg.goto(BASE + "/"); pg.check("#s-leak")
+    if pg.locator("#syms input:checked").count() != 1: bad.append("accueil : signes de l'exemple mélangés à ceux du visiteur")
+    if errs: bad.append(f"accueil erreurs JS {errs[:1]}")
     # assistant « Trouver ma panne » : chaque équipement, chaque symptôme, danger oui/non, recherche, lien direct
     pg.goto(BASE + "/trouver-ma-panne/"); errs.clear(); vus = set()
     fams = pg.eval_on_selector_all("#tsteps [data-f]", "o => o.map(x => x.dataset.f)")

@@ -26,3 +26,9 @@ Ajouts du 23/11/2026 (gérés par `gen.py`, ne pas retirer) :
 - Tests navigateur (largeur téléphone) : `python3 outils/check_browser.py http://localhost:8765 .` et `python3 outils/check_interactif.py http://localhost:8765` (serveur local `python3 -m http.server 8765`).
 - GitHub Action « Contrôle qualité du site » : refait les trois contrôles à chaque mise en ligne et chaque lundi.
 - Habilitations : données dans `outils/symboles_fr.py` (une entrée = une page + son quiz). Anciennes adresses regroupées redirigées via REDIRECTS.
+
+## Ajouts du 23/12/2026
+- `enrichi_en.py` : réponse courte de chaque guide anglais (`COURT`, obligatoire pour tout nouveau guide EN), sections approfondies (`GUIDE_PLUS`, `METHOD_PLUS`) et calculateurs anglais (`CALCS_EN`, clé `fr` = slug du calculateur français, pages `/en/calculators/…`).
+- `MAJ` dans `gen.py` : date de mise à jour par page ; n'y ajouter que des pages dont le contenu a réellement changé.
+- `typo()` dans `gen.py` : espaces insécables françaises automatiques dans les pages générées (index.html : à écrire à la main, `&nbsp;` ou espace insécable).
+- Accueil : l'exemple de diagnostic s'efface au premier choix du visiteur (`clearEx`), contrôlé par `check_interactif.py`. Les longues listes sont repliées dans `<details class="suite">` : ajouter les nouvelles fiches dans la liste du volet et mettre à jour le nombre affiché.

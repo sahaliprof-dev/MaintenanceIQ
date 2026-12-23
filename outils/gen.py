@@ -1,4 +1,4 @@
-import json, os, sys, urllib.parse
+import json, os, re, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fiches_data import FICHES, FICHES_BY_SLUG
 import contenu_fr_plus
@@ -41,6 +41,7 @@ def make_og(name, kicker, title):
     im.save(out, optimize=True)
     return "/og/" + name + ".png"
 from contenu_en import GUIDES_EN, METHODS_EN
+from enrichi_en import COURT, GUIDE_PLUS, METHOD_PLUS, CALCS_EN, MAJ_DATE
 FICHES_BY_SLUG.update({f["slug"]: f for f in FICHES})
 ROOT = sys.argv[1]
 SITE = "https://www.maintenanceiq.fr"
@@ -81,11 +82,30 @@ FOOT = ('<footer><div class="wrap">© 2026 MaintenanceIQ — SAHALI, Bourg-en-Br
         '<nav><a href="/mayotte/">Mayotte</a><a href="/la-reunion/">La Réunion</a><a href="/guadeloupe/">Guadeloupe</a>'
         '<a href="/martinique/">Martinique</a><a href="/guyane/">Guyane</a><a href="/en/" hreflang="en">English</a></nav></div></footer>')
 FOOT_EN = ('<footer><div class="wrap">© 2026 MaintenanceIQ — SAHALI, France.\n'
-        '<nav><a href="/en/">Home</a><a href="/en/guides/">Troubleshooting guides</a><a href="/en/methods/">Maintenance methods</a>'
+        '<nav><a href="/en/">Home</a><a href="/en/guides/">Troubleshooting guides</a><a href="/en/methods/">Maintenance methods</a><a href="/en/calculators/">Calculators</a>'
         '<a href="/en/about/">About</a><a href="/mentions-legales/">Legal notice (FR)</a><a href="/cgv/">Terms of sale (FR)</a>'
         '<a href="/confidentialite/">Privacy (FR)</a><a href="mailto:sahali.prof@gmail.com">Contact</a><a href="/" hreflang="fr">Français</a></nav></div></footer>')
 
-ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "MaintenanceIQ", "url": SITE + "/"}
+NAV_EN = ('<nav class="sub" aria-label="Menu"><div class="wrap"><a href="/en/guides/">Troubleshooting</a><a href="/en/methods/">Methods</a>'
+          '<a href="/en/calculators/">Calculators</a><a href="/en/downtime-cost-calculator/">Downtime cost</a><a href="/en/about/">About</a></div></nav>')
+# Pages réellement enrichies : date de mise à jour affichée, données structurées et sitemap.
+MAJ = {f"/en/guides/{g['slug']}/": MAJ_DATE for g in GUIDES_EN}
+MAJ.update({f"/en/methods/{k}/": MAJ_DATE for k in METHOD_PLUS})
+MAJ.update({"/methodes/plan-de-maintenance-preventive/": MAJ_DATE, "/methodes/mtbf-mttr-disponibilite/": MAJ_DATE, "/en/": MAJ_DATE, "/calculateurs/": MAJ_DATE, "/calculateurs/desequilibre-tension/": MAJ_DATE, "/": MAJ_DATE})
+def maj(path, d=None): return max(MAJ.get(path, TODAY), d or TODAY, TODAY)
+RESEAUX = ["https://www.youtube.com/@ateliercalibre", "https://www.tiktok.com/@yapas398", "https://www.threads.com/@ghos.t01000"]
+def typo(h):
+    """Espaces insécables du français (« : ; ? ! % € ») dans le texte visible, jamais dans les balises ni les scripts."""
+    out, skip = [], None
+    for part in re.split(r"(<[^>]+>)", h):
+        if part.startswith("<"):
+            m = re.match(r"<(/?)(script|style|textarea)\b", part)
+            if m: skip = None if m.group(1) else m.group(2)
+        elif not skip:
+            part = re.sub(r" ([:;?!»%€])", "\u00a0\\1", part).replace("« ", "«\u00a0")
+        out.append(part)
+    return "".join(out)
+ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "MaintenanceIQ", "url": SITE + "/", "logo": SITE + "/apple-touch-icon.png", "sameAs": RESEAUX}
 
 def crumbs(items):
     return {"@type": "BreadcrumbList", "itemListElement": [
@@ -136,6 +156,7 @@ def page(path, title, desc, body, ld, og_type="website", lang="fr", alt=None, he
         og_img = make_og(path.strip("/").replace("/", "-"), kick, h)
         for node in ld:
             if isinstance(node, dict) and node.get("image") == SITE + "/og-image.png": node["image"] = SITE + og_img
+    if lang == "fr": body, foot = typo(body), typo(foot)
     ldjson = json.dumps({"@context": "https://schema.org", "@graph": ld}, ensure_ascii=False)
     html = f'''<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><script>(function(l){{if(l.hostname!=="localhost"&&(l.protocol==="http:"||l.hostname==="maintenanceiq.fr"))l.replace("https://www.maintenanceiq.fr"+l.pathname+l.search+l.hash)}})(location)</script><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -150,7 +171,7 @@ def page(path, title, desc, body, ld, og_type="website", lang="fr", alt=None, he
 <script type="application/ld+json">{ldjson}</script>
 <link rel="alternate" type="application/rss+xml" title="MaintenanceIQ" href="{'/en/feed.xml' if lang=='en' else '/feed.xml'}">
 {ADSENSE}{head_extra}</head><body>
-<header class="top"><div class="wrap"><a href="{'/en/' if lang=='en' else '/'}">MaintenanceIQ</a><span>{head_link}{switch}</span></div></header>{'' if lang=='en' else NAV_FR.replace(f'href="{path}"', f'href="{path}" aria-current="page"')}
+<header class="top"><div class="wrap"><a href="{'/en/' if lang=='en' else '/'}">MaintenanceIQ</a><span>{head_link}{switch}</span></div></header>{(NAV_EN if lang=='en' else NAV_FR).replace(f'href="{path}"', f'href="{path}" aria-current="page"')}
 <main><div class="wrap">
 {body}
 </div></main>
@@ -271,7 +292,7 @@ page("/fiches/cavitation-pompe/", "Pompe qui fait un bruit de gravier : la cavit
      fiche_body,
      [ORG, {"@type": "Article", "headline": "La pompe qui « mange du gravier » : reconnaître la cavitation",
             "datePublished": "2026-11-16", "dateModified": TODAY, "inLanguage": "fr",
-            "author": {"@type": "Person", "name": "SAHALI", "url": SITE + "/a-propos/"},
+            "author": {"@type": "Person", "@id": SITE + "/a-propos/#sahali", "name": "SAHALI", "url": SITE + "/a-propos/"},
             "publisher": {"@id": SITE + "/#org"}, "mainEntityOfPage": SITE + "/fiches/cavitation-pompe/"},
       crumbs([("Accueil", "/"), ("Fiches terrain", "/fiches/"), ("Cavitation d’une pompe", "/fiches/cavitation-pompe/")])],
      og_type="article")
@@ -449,7 +470,7 @@ for f in FICHES:
     url = SITE + f"/fiches/{f['slug']}/"
     ld = [ORG,
           {"@type": "TechArticle", "headline": f["h1"], "description": f["desc"], "datePublished": f["date"], "dateModified": max(f["date"], TODAY),
-           "inLanguage": "fr", "about": f["machine"], "author": {"@type": "Person", "name": "SAHALI", "url": SITE + "/a-propos/"},
+           "inLanguage": "fr", "about": f["machine"], "author": {"@type": "Person", "@id": SITE + "/a-propos/#sahali", "name": "SAHALI", "url": SITE + "/a-propos/"},
            "publisher": {"@id": SITE + "/#org"}, "mainEntityOfPage": url, "image": SITE + "/og-image.png"},
           {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in f["faq"]]},
           crumbs([("Accueil", "/"), ("Fiches terrain", "/fiches/"), (f["machine"], f"/fiches/{f['slug']}/")])]
@@ -548,7 +569,7 @@ for m in METHODES:
     others = "".join(f'<li><a href="/methodes/{o["slug"]}/">{o["h1"]}</a></li>' for o in METHODES if o["slug"] != m["slug"])
     body = f'''<p class="muted"><a href="/">Accueil</a> › <a href="/methodes/">Méthodes</a></p>
 <h1>{m["h1"]}</h1>
-<p class="muted"><span class="niv {NIV_CLASS[m["niveau"]]}">Niveau : {m["niveau"]}</span> Méthode de maintenance · par <a href="/a-propos/">SAHALI</a>, MaintenanceIQ</p>
+<p class="muted"><span class="niv {NIV_CLASS[m["niveau"]]}">Niveau : {m["niveau"]}</span> Méthode de maintenance · mise à jour le {fr_date(maj("/methodes/" + m["slug"] + "/", m.get("date")))} · par <a href="/a-propos/">SAHALI</a>, MaintenanceIQ</p>
 <p>{m["intro"]}</p>
 {secs}
 <h2>Questions fréquentes</h2>
@@ -558,8 +579,8 @@ for m in METHODES:
 <h2>Fiches terrain liées</h2><ul>{fl}</ul>
 <h2>Autres méthodes</h2><ul>{others}</ul>'''
     url = SITE + f"/methodes/{m['slug']}/"
-    ld = [ORG, {"@type": "Article", "headline": m["h1"], "description": m["desc"], "dateModified": max(m.get("date", TODAY), TODAY), "datePublished": m.get("date", "2026-11-22"),
-                "inLanguage": "fr", "author": {"@type": "Person", "name": "SAHALI", "url": SITE + "/a-propos/"},
+    ld = [ORG, {"@type": "Article", "headline": m["h1"], "description": m["desc"], "dateModified": maj("/methodes/" + m["slug"] + "/", m.get("date")), "datePublished": m.get("date", "2026-11-22"),
+                "inLanguage": "fr", "author": {"@type": "Person", "@id": SITE + "/a-propos/#sahali", "name": "SAHALI", "url": SITE + "/a-propos/"},
                 "publisher": {"@id": SITE + "/#org"}, "mainEntityOfPage": url, "image": SITE + "/og-image.png"},
           {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in m["faq"]]},
           crumbs([("Accueil", "/"), ("Méthodes", "/methodes/"), (m["h1"], f"/methodes/{m['slug']}/")])]
@@ -588,13 +609,23 @@ OFFER_EN = '''<h2>How MaintenanceIQ can help</h2>
 <li><strong>Monthly plans, no commitment</strong>: Essential €45/month (10 machines), Pro €70/month (30 machines), Enterprise €120/month (60 machines). Available worldwide.</li>
 <li><strong>Field guide</strong> “Diagnostiquer avant la panne” (37 pages, in French, €29).</li>
 </ul>'''
+MOIS_EN = ["January","February","March","April","May","June","July","August","September","October","November","December"]
+def en_date(d):
+    y, m, j = d.split("-"); return f"{int(j)} {MOIS_EN[int(m)-1]} {y}"
+def sources_en(P):
+    return "<h2>Sources</h2><ul class=\"refs\">" + "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{t}</a></li>' for t, u in P["sources"]) + "</ul>" if P.get("sources") else ""
 for g in GUIDES_EN:
+    P = GUIDE_PLUS.get(g["slug"], {})
+    g["faq"] = list(g["faq"]) + P.get("faq", []); g["related"] = P.get("related", g["related"])
+    plus = "".join(f"<h2>{h}</h2>{c}" for h, c in P.get("sections", []))
+    upd = maj(f"/en/guides/{g['slug']}/", g.get("date"))
     rel = "".join(f'<li><a href="/en/guides/{r}/">{G_BY[r]["h1"]}</a></li>' for r in g["related"] if r in G_BY)
     causes = "".join(f"<tr><td>{c}</td><td>{v}</td></tr>" for c, v in g["causes"])
     faq_html = "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in g["faq"])
     body = f'''<p class="muted"><a href="/en/">Home</a> › <a href="/en/guides/">Troubleshooting guides</a> › {g["machine"]}</p>
 <h1>{g["h1"]}</h1>
-<p class="muted"><span class="niv {NIV_CLASS[g["niveau"]]}">Level: {g["niveau"]}</span> {g["domaine"]} · {g["machine"]} · by <a href="/en/about/">SAHALI</a>, MaintenanceIQ</p>
+<p class="muted"><span class="niv {NIV_CLASS[g["niveau"]]}">Level: {g["niveau"]}</span> {g["domaine"]} · {g["machine"]} · updated {en_date(upd)} · by <a href="/en/about/">SAHALI</a>, MaintenanceIQ</p>
+<div class="card court"><strong>Short answer</strong><p>{COURT[g["slug"]]}</p></div>
 <p>{g["intro"]}</p>
 <h2>Warning signs</h2>
 <ul>{"".join(f"<li>{x}</li>" for x in g["signes"])}</ul>
@@ -603,14 +634,14 @@ for g in GUIDES_EN:
 <h2>What to do</h2>
 <ol>{"".join(f"<li>{x}</li>" for x in g["faire"])}</ol>
 <div class="card"><strong>Safety first.</strong> {g["secu"]} Your site’s rules and the manufacturer’s instructions always come first.</div>
-<h2>Frequently asked questions</h2>
+{plus}<h2>Frequently asked questions</h2>
 {faq_html}
-<div class="card"><strong>Not sure about this machine?</strong><br>Ask for the <a href="/en/#offers">free 30-day pilot</a>: we follow 5 machines with you, remotely, wherever you are.<br>
+{sources_en(P)}<div class="card"><strong>Not sure about this machine?</strong><br>Ask for the <a href="/en/#offers">free 30-day pilot</a>: we follow 5 machines with you, remotely, wherever you are.<br>
 <a class="btn" href="https://wa.me/33698711848" target="_blank" rel="noopener">Ask MaintenanceIQ on WhatsApp</a></div>
 <h2>Related guides</h2><ul>{rel}</ul>'''
     url = SITE + f"/en/guides/{g['slug']}/"
-    ld = [ORG, {"@type": "TechArticle", "headline": g["h1"], "description": g["desc"], "dateModified": max(g.get("date", TODAY), TODAY), "datePublished": g.get("date", "2026-11-22"),
-                "inLanguage": "en", "about": g["machine"], "author": {"@type": "Person", "name": "SAHALI", "url": SITE + "/en/about/"},
+    ld = [ORG, {"@type": "TechArticle", "headline": g["h1"], "description": g["desc"], "dateModified": upd, "datePublished": g.get("date", "2026-11-22"),
+                "inLanguage": "en", "about": g["machine"], "author": {"@type": "Person", "@id": SITE + "/a-propos/#sahali", "name": "SAHALI", "url": SITE + "/en/about/"},
                 "publisher": {"@id": SITE + "/#org"}, "mainEntityOfPage": url, "image": SITE + "/og-image.png"},
           {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in g["faq"]]},
           crumbs([("Home", "/en/"), ("Troubleshooting guides", "/en/guides/"), (g["machine"], f"/en/guides/{g['slug']}/")])]
@@ -618,23 +649,26 @@ for g in GUIDES_EN:
 
 MBY_EN = {m["slug"]: m for m in METHODS_EN}
 for m in METHODS_EN:
-    secs = "".join(f"<h2>{h}</h2>{c}" for h, c in m["sections"])
+    P = METHOD_PLUS.get(m["slug"], {})
+    m["faq"] = list(m["faq"]) + P.get("faq", [])
+    upd = maj(f"/en/methods/{m['slug']}/", m.get("date"))
+    secs = P.get("calc", "") + "".join(f"<h2>{h}</h2>{c}" for h, c in list(m["sections"]) + P.get("sections", []))
     faq_html = "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in m["faq"])
     fl = "".join(f'<li><a href="/en/guides/{x}/">{G_BY[x]["h1"]}</a></li>' for x in m["fiches"] if x in G_BY)
     others = "".join(f'<li><a href="/en/methods/{o["slug"]}/">{o["h1"]}</a></li>' for o in METHODS_EN if o["slug"] != m["slug"])
     body = f'''<p class="muted"><a href="/en/">Home</a> › <a href="/en/methods/">Maintenance methods</a></p>
 <h1>{m["h1"]}</h1>
-<p class="muted"><span class="niv {NIV_CLASS[m["niveau"]]}">Level: {m["niveau"]}</span> Maintenance method · by <a href="/en/about/">SAHALI</a>, MaintenanceIQ</p>
+<p class="muted"><span class="niv {NIV_CLASS[m["niveau"]]}">Level: {m["niveau"]}</span> Maintenance method · updated {en_date(upd)} · by <a href="/en/about/">SAHALI</a>, MaintenanceIQ</p>
 <p>{m["intro"]}</p>
 {secs}
 <h2>Frequently asked questions</h2>
 {faq_html}
-<div class="card"><strong>Put it into practice</strong><br>Use the <a href="/en/downtime-cost-calculator/">downtime cost calculator</a> or ask for the <a href="/en/#offers">free 30-day pilot</a>: we set the method up with you, remotely.</div>
+{sources_en(P)}<div class="card"><strong>Put it into practice</strong><br>Use the <a href="/en/downtime-cost-calculator/">downtime cost calculator</a> or ask for the <a href="/en/#offers">free 30-day pilot</a>: we set the method up with you, remotely.</div>
 <h2>Related troubleshooting guides</h2><ul>{fl}</ul>
 <h2>Other methods</h2><ul>{others}</ul>'''
     url = SITE + f"/en/methods/{m['slug']}/"
-    ld = [ORG, {"@type": "Article", "headline": m["h1"], "description": m["desc"], "dateModified": max(m.get("date", TODAY), TODAY), "datePublished": m.get("date", "2026-11-22"),
-                "inLanguage": "en", "author": {"@type": "Person", "name": "SAHALI", "url": SITE + "/en/about/"},
+    ld = [ORG, {"@type": "Article", "headline": m["h1"], "description": m["desc"], "dateModified": upd, "datePublished": m.get("date", "2026-11-22"),
+                "inLanguage": "en", "author": {"@type": "Person", "@id": SITE + "/a-propos/#sahali", "name": "SAHALI", "url": SITE + "/en/about/"},
                 "publisher": {"@id": SITE + "/#org"}, "mainEntityOfPage": url, "image": SITE + "/og-image.png"},
           {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in m["faq"]]},
           crumbs([("Home", "/en/"), ("Maintenance methods", "/en/methods/"), (m["h1"], f"/en/methods/{m['slug']}/")])]
@@ -717,7 +751,9 @@ home_en = f'''<h1>Fix machine problems before they stop your business</h1>
 <p><a href="/en/guides/">All troubleshooting guides</a></p>
 <h2>Organise your maintenance</h2>
 <ul>{"".join(f'<li><a href="/en/methods/{m["slug"]}/">{m["h1"]}</a></li>' for m in METHODS_EN)}</ul>
-<p><a href="/en/downtime-cost-calculator/">Downtime cost calculator</a> · <a href="/en/methods/">All methods</a></p>
+<p><a href="/en/methods/">All methods</a></p>
+<h2>Free calculators</h2>
+<ul><li><a href="/en/downtime-cost-calculator/">Downtime cost calculator</a></li>{"".join(f'<li><a href="/en/calculators/{c["slug"]}/">{c["h1"]}</a></li>' for c in CALCS_EN)}</ul>
 <h2 id="offers">Offers</h2>
 <p>All plans are monthly, with no commitment, cancel by e-mail. Follow-up is remote, by WhatsApp or e-mail, from any country. Prices in euros; your bank converts automatically.</p>
 <div class="tw"><table><thead><tr><th>Plan</th><th>Machines</th><th>Price</th><th></th></tr></thead><tbody>
@@ -768,30 +804,45 @@ def field_html(fd):
         opts = "".join(f'<option value="{a}">{b}</option>' for a, b in fd[2])
         return f'<label>{fd[1]}<br><select id="{fd[0]}" style="width:100%;margin-top:4px;padding:10px;font:500 17px var(--body);border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)">{opts}</select></label>'
     return f'<label>{fd[1]}<br><input id="{fd[0]}" type="number" inputmode="decimal" step="{fd[3]}" value="{fd[2]}"></label>'
-for c in CALCS:
+CALC_EN_OF = {c["fr"]: c["slug"] for c in CALCS_EN}
+CT = {"fr": dict(base="/calculateurs/", fil='<a href="/">Accueil</a> › <a href="/calculateurs/">Outils gratuits</a>', loc="fr-FR", err="Vérifiez les valeurs saisies.", f="La formule", e="Exemple chiffré", q="Questions fréquentes", o="Autres outils gratuits",
+                 note="Résultat indicatif, calculé sur votre téléphone : rien n’est envoyé. La notice du constructeur et les règles de votre site passent avant.", cout='<a href="/calculateur-cout-panne/">Calculer le coût d’une panne</a>', home=("Accueil", "/"), hub=("Outils gratuits", "/calculateurs/"), os="Tous"),
+      "en": dict(base="/en/calculators/", fil='<a href="/en/">Home</a> › <a href="/en/calculators/">Calculators</a>', loc="en-US", err="Check the values entered.", f="Formula", e="Worked example", q="Frequently asked questions", o="Other free calculators",
+                 note="Indicative result, calculated on your device: nothing is sent. The manufacturer’s manual and your site’s rules always come first.", cout='<a href="/en/downtime-cost-calculator/">Downtime cost calculator</a>', home=("Home", "/en/"), hub=("Calculators", "/en/calculators/"), os="Any")}
+for lg, LST in (("fr", CALCS), ("en", CALCS_EN)):
+  X = CT[lg]
+  for c in LST:
     ids = [fd[0] for fd in c["fields"]]
-    js = ('<script>(function(){var ids=' + json.dumps(ids) + ';var f=function(n,d){return new Intl.NumberFormat("fr-FR",{maximumFractionDigits:d,minimumFractionDigits:0}).format(n)};'
+    js = ('<script>(function(){var ids=' + json.dumps(ids) + ';var f=function(n,d){return new Intl.NumberFormat("' + X["loc"] + '",{maximumFractionDigits:d,minimumFractionDigits:0}).format(n)};'
           'function run(){var v={};ids.forEach(function(i){var x=parseFloat(String(document.getElementById(i).value).replace(",","."));v[i]=isNaN(x)?0:x});'
-          'var out;try{out=(function(v,f){' + c["js"] + '})(v,f)}catch(e){out="Vérifiez les valeurs saisies."}document.getElementById("out").innerHTML=out}'
+          'var out;try{out=(function(v,f){' + c["js"] + '})(v,f)}catch(e){out="' + X["err"] + '"}document.getElementById("out").innerHTML=out}'
           'ids.forEach(function(i){var el=document.getElementById(i);el.addEventListener("input",run);el.addEventListener("change",run)});run()})()</script>')
-    others = "".join(f'<li><a href="/calculateurs/{o["slug"]}/">{o["h1"]}</a></li>' for o in CALCS if o["slug"] != c["slug"])
+    others = "".join(f'<li><a href="{X["base"]}{o["slug"]}/">{o["h1"]}</a></li>' for o in LST if o["slug"] != c["slug"])
     faq_html = "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in c["faq"])
-    body = f"""<p class="muted"><a href="/">Accueil</a> › <a href="/calculateurs/">Outils gratuits</a></p>
+    see = f'<p>{"À lire" if lg == "fr" else "Read next"} : {c["see"]}</p>'.replace(" :", " :" if lg == "fr" else ":") if c.get("see") else ""
+    path = f"{X['base']}{c['slug']}/"
+    body = f"""<p class="muted">{X["fil"]}</p>
 <h1>{c["h1"]}</h1>
 <p>{c["intro"]}</p>
 <form class="card" onsubmit="return false" style="display:grid;gap:12px">{"".join(field_html(fd) for fd in c["fields"])}</form>
 <div class="card" id="out" aria-live="polite"></div>
-<h2>La formule</h2><p class="formule">{c["formule"]}</p>
-<h2>Exemple chiffré</h2><p>{c["exemple"]}</p>
-<h2>Questions fréquentes</h2>{faq_html}
-<p class="muted">Résultat indicatif, calculé sur votre téléphone : rien n’est envoyé. La notice du constructeur et les règles de votre site passent avant.</p>
-<h2>Autres outils gratuits</h2><ul>{others}<li><a href="/calculateur-cout-panne/">Calculer le coût d’une panne</a></li></ul>{js}"""
-    url = SITE + f"/calculateurs/{c['slug']}/"
-    ld = [ORG, {"@type": "WebApplication", "name": c["title"], "url": url, "applicationCategory": "UtilitiesApplication", "operatingSystem": "Tous", "inLanguage": "fr",
+{see}<h2>{X["f"]}</h2><p class="formule">{c["formule"]}</p>
+<h2>{X["e"]}</h2><p>{c["exemple"]}</p>
+<h2>{X["q"]}</h2>{faq_html}
+<p class="muted">{X["note"]}</p>
+<h2>{X["o"]}</h2><ul>{others}<li>{X["cout"]}</li></ul>{js}"""
+    ld = [ORG, {"@type": "WebApplication", "name": c["title"], "url": SITE + path, "applicationCategory": "UtilitiesApplication", "operatingSystem": X["os"], "inLanguage": lg,
                 "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@id": SITE + "/#org"}},
           {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in c["faq"]]},
-          crumbs([("Accueil", "/"), ("Outils gratuits", "/calculateurs/"), (c["title"], f"/calculateurs/{c['slug']}/")])]
-    page(f"/calculateurs/{c['slug']}/", f'{c["title"]} — MaintenanceIQ', c["desc"], body, ld)
+          crumbs([X["home"], X["hub"], (c["title"], path)])]
+    alt = f"/calculateurs/{c['fr']}/" if lg == "en" else (f"/en/calculators/{CALC_EN_OF[c['slug']]}/" if c["slug"] in CALC_EN_OF else None)
+    page(path, f'{c["title"]} — MaintenanceIQ', c["desc"], body, ld, lang=lg, alt=alt)
+page("/en/calculators/", "Free maintenance calculators — MaintenanceIQ",
+     "Free calculators for maintenance teams: MTBF and MTTR, motor current, voltage unbalance, bearing grease, FMEA RPN, pressure and downtime cost.",
+     '<p class="muted"><a href="/en/">Home</a> › Calculators</p><h1>Free maintenance calculators</h1><p>Each one does a single job, shows its formula and gives a worked example. No sign-up: everything is calculated on your device.</p>'
+     '<ul><li><a href="/en/downtime-cost-calculator/"><strong>Downtime cost calculator</strong></a><br><span class="muted">Lost production, labour, emergency parts: what a stop really costs.</span></li>'
+     + "".join(f'<li><a href="/en/calculators/{c["slug"]}/"><strong>{c["h1"]}</strong></a><br><span class="muted">{c["desc"]}</span></li>' for c in CALCS_EN) + "</ul>",
+     [ORG, {"@type": "CollectionPage", "name": "Free maintenance calculators", "url": SITE + "/en/calculators/", "inLanguage": "en"}, crumbs([("Home", "/en/"), ("Calculators", "/en/calculators/")])], lang="en", alt="/calculateurs/")
 
 for m in MODELES:
     head = "".join(f"<th>{h}</th>" for h in m["head"])
@@ -824,7 +875,7 @@ hub = ('<p class="muted"><a href="/">Accueil</a> › Outils gratuits</p><h1>Outi
        '<div class="card">Un outil vous manque ? Écrivez-nous sur <a href="https://wa.me/33698711848">WhatsApp</a> : les demandes les plus fréquentes sont ajoutées en priorité.</div>')
 page("/calculateurs/", "Outils gratuits de maintenance : calculateurs et modèles — MaintenanceIQ",
      "Calculateurs gratuits de maintenance (intensité moteur, chute de tension, MTBF, graissage, AMDEC, courroie, pression) et modèles à imprimer.", hub,
-     [ORG, {"@type": "CollectionPage", "name": "Outils gratuits de maintenance", "url": SITE + "/calculateurs/", "inLanguage": "fr"}, crumbs([("Accueil", "/"), ("Outils gratuits", "/calculateurs/")])])
+     [ORG, {"@type": "CollectionPage", "name": "Outils gratuits de maintenance", "url": SITE + "/calculateurs/", "inLanguage": "fr"}, crumbs([("Accueil", "/"), ("Outils gratuits", "/calculateurs/")])], alt="/en/calculators/")
 
 
 # ---------- Habilitations électriques ----------
@@ -1221,7 +1272,7 @@ def _guide():
 <div class="barre" id="barre" aria-hidden="true"><span>Guide PDF · 29 €</span><a href="{BUY}" target="_blank" rel="noopener" tabindex="-1">Acheter le guide</a></div>
 <script>(function(){{var b=document.getElementById("barre"),h=document.getElementById("achat-haut"),f=document.getElementById("achat-fin");if(!b||!h||!f)return;var a=b.querySelector("a"),t=0;function u(){{t=0;var vh=window.innerHeight,on=h.getBoundingClientRect().bottom<0&&f.getBoundingClientRect().top>vh;b.classList.toggle("on",on);b.setAttribute("aria-hidden",on?"false":"true");a.tabIndex=on?0:-1}}function q(){{if(!t)t=requestAnimationFrame(u)}}addEventListener("scroll",q,{{passive:true}});addEventListener("resize",q);u()}})();</script>'''
     ld = [ORG, {"@type": "Book", "@id": SITE + GUIDE + "#livre", "name": "Diagnostiquer avant la panne", "bookFormat": "https://schema.org/EBook", "inLanguage": "fr", "numberOfPages": 37,
-                "author": {"@type": "Person", "name": "SAHALI", "url": SITE + "/a-propos/"}, "publisher": {"@id": SITE + "/#org"},
+                "author": {"@type": "Person", "@id": SITE + "/a-propos/#sahali", "name": "SAHALI", "url": SITE + "/a-propos/"}, "publisher": {"@id": SITE + "/#org"},
                 "image": SITE + "/ebook/couverture-diagnostiquer-avant-la-panne.jpg", "url": SITE + GUIDE,
                 "description": "Guide terrain de la maintenance conditionnelle sans capteurs : diagnostic machine par machine, routine en 30 jours, 6 fiches à imprimer.",
                 "offers": {"@type": "Offer", "price": "29.00", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": BUY}},
@@ -1240,7 +1291,8 @@ urls = [("/", TODAY)] + [(f"/{t}/", TODAY) for t in ["mayotte","la-reunion","gua
        [("/en/", TODAY), ("/en/guides/", TODAY), ("/en/methods/", TODAY), ("/en/about/", TODAY), ("/en/downtime-cost-calculator/", TODAY)] + \
        [(f"/en/guides/{g['slug']}/", max(g.get('date', TODAY), TODAY)) for g in GUIDES_EN] + [(f"/en/methods/{m['slug']}/", max(m.get('date', TODAY), TODAY)) for m in METHODS_EN] + \
        [("/cgv/", "2026-11-20"), ("/mentions-legales/", "2026-11-20"), ("/confidentialite/", "2026-11-14")]
-urls = [(u, d) for u, d in urls if u not in NOINDEX]
+urls += [("/en/calculators/", MAJ_DATE)] + [(f"/en/calculators/{c['slug']}/", MAJ_DATE) for c in CALCS_EN]
+urls = [(u, max(d, MAJ.get(u, d))) for u, d in urls if u not in NOINDEX]
 open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls) + "</urlset>\n")
 L = ["# MaintenanceIQ", "",
@@ -1257,6 +1309,7 @@ L += ["## Outils gratuits (FR)"] + [f"- [{c['title']}]({SITE}/calculateurs/{c['s
 L += ["## Fiches terrain (FR)"] + [f"- [{f['title']}]({SITE}/fiches/{f['slug']}/): {f['desc']}" for f in FICHES] + [""]
 L += ["## Méthodes (FR)"] + [f"- [{m['title']}]({SITE}/methodes/{m['slug']}/): {m['desc']}" for m in METHODES] + [""]
 L += ["## Guides (EN)"] + [f"- [{g['title']}]({SITE}/en/guides/{g['slug']}/): {g['desc']}" for g in GUIDES_EN] + [f"- [{m['title']}]({SITE}/en/methods/{m['slug']}/): {m['desc']}" for m in METHODS_EN] + [""]
+L += ["## Calculators (EN)"] + [f"- [{c['title']}]({SITE}/en/calculators/{c['slug']}/): {c['desc']}" for c in CALCS_EN] + [""]
 L += ["## Territoires d'outre-mer (FR)"] + [f"- [{n}]({SITE}/{t}/)" for t, n in [("mayotte","Mayotte"),("la-reunion","La Réunion"),("guadeloupe","Guadeloupe"),("martinique","Martinique"),("guyane","Guyane")]]
 open(os.path.join(ROOT, "llms.txt"), "w").write("\n".join(L) + "\n")
 # garde-fou : contrôle qualité automatique après chaque génération

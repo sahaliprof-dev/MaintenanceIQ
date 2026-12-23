@@ -308,3 +308,31 @@ METHODES.append(dict(slug="budget-maintenance", niveau="Intermédiaire", date="2
   ("Erreurs fréquentes","<ul><li>Couper le préventif en premier : l’économie se voit tout de suite, la hausse du correctif arrive plus tard.</li><li>Oublier les heures internes, qui font croire que la maintenance ne coûte que des pièces.</li><li>Noyer les imprévus dans les autres lignes : on ne sait plus ce qui a dérapé.</li><li>Ne regarder le budget qu’en fin d’année, quand il est trop tard pour corriger.</li></ul>")],
  faq=[("Quel pourcentage prévoir pour la maintenance ?","Aucun pourcentage ne convient à tous les sites. Partez de vos machines, de vos contrats et de votre historique, puis calculez le rapport entre le coût de maintenance et la valeur de remplacement du parc pour suivre son évolution d’une année sur l’autre."),("Comment faire un budget sans historique ?","Chiffrez d’abord ce qui est certain (contrats, contrôles, visites prévues), demandez à ceux qui réparent quelles pannes sont revenues, ajoutez une provision plus large la première année, et notez chaque intervention pour corriger dès le trimestre suivant.")],
  fiches=["fuites-air-comprime","compresseur-qui-fait-disjoncter"]))
+
+
+# ---- Compléments du 23/12/2026 (pages vues dans Search Console) ----
+_M = {m["slug"]: m for m in METHODES}
+_M["plan-de-maintenance-preventive"]["sections"] = list(_M["plan-de-maintenance-preventive"]["sections"]) + [
+ ("Exemple de plan de maintenance préventive à recopier",
+  "<p>Exemple d’illustration pour un petit atelier. Les fréquences sont des points de départ : la notice du constructeur passe toujours avant.</p>"
+  "<div class=\"tw\"><table><thead><tr><th>Machine (classe)</th><th>Tâche</th><th>Valeur attendue</th><th>Fréquence</th><th>Qui</th></tr></thead><tbody>"
+  "<tr><td>Pompe de reprise (A)</td><td>Écouter, regarder la garniture, température du palier</td><td>Pas de goutte, température habituelle</td><td>Chaque semaine</td><td>Opérateur</td></tr>"
+  "<tr><td>Pompe de reprise (A)</td><td>Mesure de vibration, mêmes points</td><td>Proche de la référence</td><td>Tous les 15 jours</td><td>Maintenance</td></tr>"
+  "<tr><td>Compresseur d’air (A)</td><td>Purger les condensats, contrôler le niveau d’huile</td><td>Entre mini et maxi</td><td>Chaque semaine</td><td>Opérateur</td></tr>"
+  "<tr><td>Compresseur d’air (A)</td><td>Nettoyer le refroidisseur, changer les filtres</td><td>Selon la notice</td><td>Heures de marche de la notice</td><td>Maintenance</td></tr>"
+  "<tr><td>Groupe électrogène (A)</td><td>Essai en charge, contrôle de la batterie</td><td>Démarre du premier coup</td><td>Chaque mois</td><td>Maintenance</td></tr>"
+  "<tr><td>Convoyeur à bande (B)</td><td>Centrage, rouleaux, jonction de bande</td><td>Bande centrée</td><td>Tous les 15 jours</td><td>Opérateur</td></tr>"
+  "<tr><td>Extracteur d’air (C)</td><td>Nettoyer les pales, contrôler la courroie</td><td>Pas de dépôt ni de vibration</td><td>Tous les 3 mois</td><td>Maintenance</td></tr></tbody></table></div>"
+  "<p>Notez chaque passage sur une <a href=\"/modeles/fiche-intervention/\">fiche d’intervention</a> et détaillez les tâches longues dans une <a href=\"/methodes/gamme-de-maintenance/\">gamme de maintenance</a>.</p>"),
+ ("Comment savoir si le plan fonctionne",
+  "<p>Suivez deux chiffres par mois : la part des tâches prévues réellement faites, et le nombre de pannes sur les machines de classe A. Si les tâches sont faites mais que les pannes ne baissent pas, le plan contrôle les mauvaises choses. Le <a href=\"/methodes/mtbf-mttr-disponibilite/\">MTBF</a> de chaque machine critique montre la tendance.</p>")]
+_M["mtbf-mttr-disponibilite"]["sections"] = [
+ ("Calculer directement", "<p>Heures, nombre de pannes, temps d’arrêt : le <a href=\"/calculateurs/mtbf-mttr-disponibilite/\">calculateur MTBF et MTTR gratuit</a> donne les trois indicateurs.</p>")] + list(_M["mtbf-mttr-disponibilite"]["sections"]) + [
+ ("Ce que rapporte un meilleur MTBF ou un meilleur MTTR",
+  "<p>Diviser le temps de réparation par deux donne la même disponibilité que doubler le temps entre pannes, et c’est souvent plus rapide à obtenir.</p>"
+  "<div class=\"tw\"><table><thead><tr><th>MTBF</th><th>MTTR</th><th>Disponibilité</th></tr></thead><tbody><tr><td>250 h</td><td>10 h</td><td>96,2 %</td></tr><tr><td>500 h</td><td>24 h</td><td>95,4 %</td></tr><tr><td>500 h</td><td>10 h</td><td>98,0 %</td></tr><tr><td>500 h</td><td>5 h</td><td>99,0 %</td></tr><tr><td>1 000 h</td><td>10 h</td><td>99,0 %</td></tr></tbody></table></div>"),
+ ("La disponibilité traduite en heures perdues",
+  "<p>Pour une machine qui doit tourner toute l’année (8 760 heures) : 95 % de disponibilité représentent 438 heures d’arrêt, 98 % en représentent 175, 99 % en représentent 88. Pour les convertir en euros, utilisez le <a href=\"/calculateur-cout-panne/\">calculateur du coût d’une panne</a>.</p>"),
+ ("Les erreurs qui faussent les chiffres",
+  "<ul><li>Compter les arrêts programmés comme des pannes.</li><li>Faire la moyenne de machines qui n’ont rien à voir entre elles.</li><li>Conclure à partir de deux ou trois pannes : avec si peu d’événements, la moyenne bouge beaucoup.</li><li>Changer de définition d’un mois à l’autre, par exemple inclure puis exclure l’attente de la pièce.</li></ul>")]
+_M["mtbf-mttr-disponibilite"]["faq"] = list(_M["mtbf-mttr-disponibilite"]["faq"]) + [("Un MTBF de 500 heures veut-il dire que la machine tournera 500 heures ?", "Non. Si les pannes arrivent au hasard, la chance de tenir un MTBF entier sans panne n’est que d’environ 37 %. Sur une semaine (168 heures) avec un MTBF de 500 heures, elle est d’environ 71 %.")]
