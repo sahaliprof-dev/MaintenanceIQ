@@ -1290,7 +1290,7 @@ urls = [("/", TODAY)] + [(f"/{t}/", TODAY) for t in ["mayotte","la-reunion","gua
        [(f"/calculateurs/{c['slug']}/", TODAY) for c in CALCS] + [(f"/modeles/{m['slug']}/", TODAY) for m in MODELES] + \
        [("/en/", TODAY), ("/en/guides/", TODAY), ("/en/methods/", TODAY), ("/en/about/", TODAY), ("/en/downtime-cost-calculator/", TODAY)] + \
        [(f"/en/guides/{g['slug']}/", max(g.get('date', TODAY), TODAY)) for g in GUIDES_EN] + [(f"/en/methods/{m['slug']}/", max(m.get('date', TODAY), TODAY)) for m in METHODS_EN] + \
-       [("/cgv/", "2026-11-20"), ("/mentions-legales/", "2026-11-20"), ("/confidentialite/", "2026-11-14")]
+       [("/cgv/", "2026-11-20"), ("/mentions-legales/", "2026-12-25"), ("/confidentialite/", "2026-12-25")]
 urls += [("/en/calculators/", MAJ_DATE)] + [(f"/en/calculators/{c['slug']}/", MAJ_DATE) for c in CALCS_EN]
 urls = [(u, max(d, MAJ.get(u, d))) for u, d in urls if u not in NOINDEX]
 open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
