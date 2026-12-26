@@ -128,6 +128,7 @@ Contact : sahali.prof@gmail.com · WhatsApp +33 6 98 71 18 48
 - [Électrovanne qui ne s’ouvre pas : causes](https://www.maintenanceiq.fr/fiches/electrovanne-ne-s-ouvre-pas/): Électrovanne bloquée, qui ne commute plus ou fuit fermée ? Tension, bobine, pression minimale, impuretés, membrane : les contrôles dans l’ordre.
 - [Compresseur qui fait disjoncter : causes](https://www.maintenanceiq.fr/fiches/compresseur-qui-fait-disjoncter/): Le disjoncteur saute quand le compresseur démarre ? Rallonge, tête restée sous pression, condensateur, isolement : les contrôles dans l’ordre.
 - [Porte sectionnelle bloquée : que vérifier](https://www.maintenanceiq.fr/fiches/porte-sectionnelle-bloquee/): Porte de quai ou d’atelier qui ne s’ouvre plus, remonte seule ou reste de travers ? Cellules, rails, ressort, câble : quoi vérifier, quoi ne pas toucher.
+- [Pompe à chaleur en défaut : que vérifier](https://www.maintenanceiq.fr/fiches/pompe-a-chaleur-en-defaut/): PAC air/eau en défaut haute ou basse pression, qui ne chauffe plus ou givre ? Pression d’eau, filtre, unité extérieure : les contrôles dans l’ordre.
 
 ## Méthodes (FR)
 - [Types de maintenance : corrective, préventive…](https://www.maintenanceiq.fr/methodes/types-de-maintenance/): Corrective, préventive systématique, conditionnelle, prévisionnelle : définitions, avantages, limites et comment les combiner sur un petit site.

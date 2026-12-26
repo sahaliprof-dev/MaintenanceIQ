@@ -398,6 +398,7 @@ REFS = {
  "Pompe": [REF_VIB], "Hydraulique": ["ISO 4406 : classes de propreté des fluides hydrauliques"],
  "Groupe froid": ["Réglementation sur les fluides frigorigènes : leur manipulation est réservée aux opérateurs titulaires d’une attestation de capacité"],
  "Climatisation": ["Réglementation sur les fluides frigorigènes : leur manipulation est réservée aux opérateurs titulaires d’une attestation de capacité"],
+ "Pompe à chaleur": ["Réglementation sur les fluides frigorigènes : leur manipulation est réservée aux opérateurs titulaires d’une attestation de capacité", "Décret n° 2020-912 du 28 juillet 2020 et arrêté du 24 juillet 2020 : entretien des systèmes thermodynamiques de 4 à 70 kW (France)"],
  "Chauffe-eau": ["NF EN 1487 : groupes de sécurité hydrauliques", REF_ELEC], "Groupe électrogène": [REF_ELEC], "Batterie": [],
  "Portes et portails": ["Arrêté du 21 décembre 1993 relatif aux portes et portails automatiques et semi-automatiques sur les lieux de travail (France)", "NF EN 13241 : portes et portails industriels, commerciaux et de garage"],
  "Onduleur": [REF_ELEC], "Automate programmable": [REF_ELEC], "Compresseur d’air": [], "Pneumatique": [], "Ventilation": [], "Chauffage": [],
@@ -1128,7 +1129,7 @@ FAM = [
  ("air", "Air comprimé et pneumatique", ["Compresseur d’air", "Pneumatique"]),
  ("hydraulique", "Hydraulique", ["Hydraulique"]),
  ("groupe", "Groupe électrogène ou batterie", ["Groupe électrogène", "Batterie"]),
- ("froid", "Froid et climatisation", ["Groupe froid", "Climatisation"]),
+ ("froid", "Froid, climatisation, pompe à chaleur", ["Groupe froid", "Climatisation", "Pompe à chaleur"]),
  ("elec", "Armoire, automate, électricité", ["Armoire électrique", "Électricité du bâtiment", "Onduleur", "Automate programmable"]),
  ("batiment", "Ventilation, chauffage, eau chaude, portes", ["Ventilateur", "Ventilation", "Chauffage", "Chauffe-eau", "Portes et portails"]),
 ]

@@ -148,3 +148,11 @@ CAS_TYPE.update({
 "compresseur-qui-fait-disjoncter": ("Le compresseur qui ne partait que cuve vide", "Dans un petit atelier, le compresseur démarre bien le matin, cuve vide, puis fait disjoncter à chaque redémarrage. On accuse d’abord le tableau électrique. En écoutant l’arrêt, on remarque un souffle d’air qui ne s’arrête pas sous le pressostat : le clapet anti-retour laisse revenir l’air de la cuve dans la tête. Cuve purgée et alimentation consignée, le clapet encrassé est remplacé ; le compresseur redémarre en charge sans faire disjoncter.", "Un compresseur qui part cuve vide et disjoncte en charge oriente d’abord vers la décompression, pas vers le tableau."),
 "porte-sectionnelle-bloquee": ("La porte de quai qui remontait toute seule", "Sur un quai de livraison, la porte descend de quelques centimètres puis remonte. L’équipe pense au moteur. Les ressorts et les câbles, regardés à distance, sont en bon état et la porte est bien droite. Une des deux cellules est couverte de poussière de carton. Essuyée, la porte redescend normalement. Le nettoyage des cellules est ajouté à la tournée de la semaine.", "Une porte qui remonte seule obéit souvent à une sécurité : on cherche ce qu’elle voit, on ne la neutralise pas."),
 })
+
+# ---- Ajouts du 26/12/2026 ----
+REPERES.update({
+"pompe-a-chaleur-en-defaut": [("Pression du circuit d’eau, installation froide","Souvent entre 1 et 2 bar : la valeur exacte est celle de l’installateur ou de la notice"),("Redémarrage après un arrêt","Le compresseur attend souvent quelques minutes avant de repartir : c’est une protection, pas une panne"),("Entretien obligatoire en France (PAC de 4 à 70 kW)","Tous les deux ans, par un professionnel (décret n° 2020-912)")],
+})
+CAS_TYPE.update({
+"pompe-a-chaleur-en-defaut": ("La PAC qui se mettait en sécurité chaque matin", "Dans des bureaux chauffés par une pompe à chaleur air/eau, un défaut haute pression apparaît tous les matins à la relance du chauffage. On soupçonne le fluide. Avant d’appeler le frigoriste, le responsable technique isole et ouvre le filtre du retour d’eau : le tamis est couvert de boues, arrivées après le remplacement de deux vieux radiateurs. Tamis rincé, circuit purgé et remis en pression, le défaut ne revient plus.", "En chauffage, un défaut haute pression se cherche d’abord du côté de l’eau."),
+})
