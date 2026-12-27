@@ -82,7 +82,7 @@ nav.sub a:first-child{color:var(--ink);text-decoration:underline;text-underline-
 .panel{background:var(--enamel);color:var(--on-enamel);position:relative;overflow:clip}
 .panel::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 70% at 85% -10%,rgba(240,243,233,.08),transparent 60%);}
 .hero{padding-bottom:34px;margin-bottom:30px;border-bottom:1px solid var(--enamel-line)}
-.hero h1{font-size:clamp(44px,6.6vw,84px);font-weight:900;line-height:.9;max-width:14ch;letter-spacing:-.005em}
+.hero h1{font-size:clamp(44px,5.6vw,72px);font-weight:900;line-height:.92;max-width:16ch;letter-spacing:-.005em}
 .hero h1 em{font-style:normal;color:var(--watch);white-space:nowrap}
 .hero .lead{margin-top:16px;color:var(--on-enamel-2)}
 .facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;list-style:none;font-weight:600;font-size:15px}
@@ -90,6 +90,7 @@ nav.sub a:first-child{color:var(--ink);text-decoration:underline;text-underline-
 .facts svg{width:17px;height:17px;color:var(--good);flex:none}
 .hero .btns{margin-top:22px}
 .hero .btn{background:var(--on-enamel);color:var(--enamel);border-color:var(--on-enamel)}
+.hero .btn.go{background:var(--watch);border-color:var(--watch);color:var(--zone-ink)}
 .hero .btn.ghost{background:none;color:var(--on-enamel);border-color:var(--enamel-line)}
 .hero .btn.ghost:hover{border-color:var(--on-enamel-2);background:var(--enamel-2)}
 
@@ -319,9 +320,9 @@ footer .legal a:hover{color:var(--ink)}
  <div class="lcol">
 <div class="hero">
   <h1>Votre machine a un souci&nbsp;? Sachez quoi faire <em>en 2&nbsp;minutes.</em></h1>
-  <p class="lead">Un diagnostic simple sur téléphone, sans capteur ni logiciel, puis des fiches pour résoudre les pannes, du plus simple au plus complexe, et des méthodes pour organiser la maintenance. Pour les sites industriels et les bâtiments, en France, en outre-mer et partout dans le monde.</p>
+  <p class="lead">Cochez ce que vous voyez et entendez : vous obtenez le niveau d’urgence, les causes à vérifier et quoi faire.</p>
+  <div class="btns"><a class="btn go" href="#ctl">Faire le diagnostic gratuit <svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn ghost" href="/trouver-ma-panne/">Trouver ma panne en 3 questions</a></div>
   <ul class="facts"><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Gratuit</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Sans capteur ni logiciel</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Sur votre téléphone</li></ul>
-  <div class="btns"><a class="btn" href="#ctl">Évaluer l’urgence maintenant <svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn ghost" href="/trouver-ma-panne/">Trouver ma panne en 3 questions</a></div>
 </div>
 
   <form id="ctl" onsubmit="return false">
