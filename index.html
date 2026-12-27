@@ -605,7 +605,9 @@ function upPf(){var t="Bonjour MaintenanceIQ,\n\nJe souhaite demander le pilote 
 $("pf-wa").href="https://wa.me/33698711848?text="+encodeURIComponent(t);$("pf-mail").href="mailto:sahali.prof@gmail.com?subject="+encodeURIComponent("Demande de pilote gratuit MaintenanceIQ")+"&body="+encodeURIComponent(t)}
 ["pf-ent","pf-ter","pf-nb"].forEach(function(i){$(i).addEventListener("input",upPf);$(i).addEventListener("change",upPf)});upPf();
 render();renderLog();
-if("IntersectionObserver" in window){var inF=false,inV=false;function upS(){$("vStrip").hidden=!(inF&&!inV)}
+if("IntersectionObserver" in window){var inF=false,inV=false;function upS(){$("vStrip").hidden=example||!(inF&&!inV)}
+// Pas de barre tant que l’exemple est affiché : elle apparaît au premier choix du visiteur.
+["click","input"].forEach(function(t){$("ctl").addEventListener(t,function(){setTimeout(upS,0)})});
 new IntersectionObserver(function(e){inF=e[0].isIntersecting;upS()},{rootMargin:"-30% 0px -20% 0px"}).observe($("ctl"));
 new IntersectionObserver(function(e){inV=e[0].isIntersecting;upS()}).observe($("verdict"))}
 })();
