@@ -9,6 +9,12 @@ from enrichi_fr import REPERES, CAS_TYPE
 from arbre_svg import arbre
 from schemas_fr import SCHEMAS, CAS
 from calcs_fr import CALCS, MODELES
+from calcs_plus import CALCS_PLUS, COMPLEMENTS, CHK_PLUS, OUTILS_FICHES
+CALCS.extend(CALCS_PLUS)
+for _c in CALCS:  # compléments des calculateurs déjà en ligne (titre, tableaux, questions)
+    _x = COMPLEMENTS.get(_c["slug"], {})
+    _c["faq"] = _c["faq"] + _x.get("faq", [])
+    _c.update({k: v for k, v in _x.items() if k != "faq"})
 from habilitations_fr import THEMES, LECTURE, QUIZ
 from symboles_fr import SYMBOLES, QZ, REDIRECTS
 from PIL import Image, ImageDraw, ImageFont
@@ -92,6 +98,9 @@ NAV_EN = ('<nav class="sub" aria-label="Menu"><div class="wrap"><a href="/en/gui
 MAJ = {f"/en/guides/{g['slug']}/": MAJ_DATE for g in GUIDES_EN}
 MAJ.update({f"/en/methods/{k}/": MAJ_DATE for k in METHOD_PLUS})
 MAJ.update({"/methodes/plan-de-maintenance-preventive/": MAJ_DATE, "/methodes/mtbf-mttr-disponibilite/": MAJ_DATE, "/en/": MAJ_DATE, "/calculateurs/": MAJ_DATE, "/calculateurs/desequilibre-tension/": MAJ_DATE, "/": MAJ_DATE})
+MAJ.update({f"/calculateurs/{s}/": "2026-12-27" for s in [c["slug"] for c in CALCS_PLUS] + list(COMPLEMENTS)})
+MAJ.update({f"/fiches/{s}/": "2026-12-27" for s in OUTILS_FICHES})
+MAJ.update({u: "2026-12-27" for u in ("/", "/calculateurs/", "/qcm-habilitation-electrique/", "/habilitation-electrique/br/")})
 def maj(path, d=None): return max(MAJ.get(path, TODAY), d or TODAY, TODAY)
 RESEAUX = ["https://www.youtube.com/@ateliercalibre", "https://www.tiktok.com/@yapas398", "https://www.threads.com/@ghos.t01000"]
 def typo(h):
@@ -422,6 +431,7 @@ def meta_courte(t, suite="", n=155):
     return t + suite
 
 META_HAB = {
+ "br": "Habilitation électrique BR : ce qu’elle permet en basse tension, la différence avec BS, B1V et BC, la durée de formation et un test corrigé de 8 questions.",
  "b0": "B0 : l’habilitation des personnes qui travaillent près d’une installation basse tension sans opération électrique. Rôle, limites et quiz corrigé.",
  "h0": "H0 : l’habilitation des non-électriciens qui travaillent dans un local haute tension, hors de la zone de voisinage. Quiz corrigé.",
  "hc": "HC : l’habilitation de la personne qui consigne et déconsigne les ouvrages haute tension. Rôle, formation, limites et quiz corrigé.",
@@ -446,6 +456,10 @@ def schema_block(slug):
            '<p class="muted">Valeurs courantes données à titre indicatif : la notice du constructeur et les consignes de votre site passent avant.</p>\n') if rows else ""
     return f'<h2>En un coup d’œil</h2>{fig}{tab}'
 
+def outils_fiche(slug):
+    L = OUTILS_FICHES.get(slug)
+    return ('<h2>Outils utiles pour cette panne</h2><ul>' + "".join(f'<li><a href="/calculateurs/{a}/">{b}</a></li>' for a, b in L) + '</ul>\n') if L else ""
+
 for f in FICHES:
     rel = "".join(f'<li><a href="/fiches/{r}/">{FICHES_BY_SLUG[r]["h1"]}</a></li>' for r in f["related"])
     causes = "".join(f"<tr><td>{c}</td><td>{v}</td></tr>" for c, v in f["causes"])
@@ -466,7 +480,7 @@ for f in FICHES:
 {faq_html}
 {refs_block(f)}
 <p class="muted noprint">Besoin d’un avis sur cette machine ? <a href="https://wa.me/33698711848" target="_blank" rel="noopener">Écrivez-nous sur WhatsApp</a>.</p>
-<h2>Fiches liées</h2>
+{outils_fiche(f["slug"])}<h2>Fiches liées</h2>
 <ul>{rel}</ul>'''
     url = SITE + f"/fiches/{f['slug']}/"
     ld = [ORG,
@@ -800,10 +814,19 @@ rss("/en/feed.xml", "MaintenanceIQ — troubleshooting guides and methods", "Pra
 
 # ---------- Calculateurs et modèles à imprimer ----------
 import html as _html
+def unites(h):
+    """Un nombre ne se sépare pas de son unité en fin de ligne (400 V, 6 mm², 1 500). Les schémas SVG ne sont pas touchés."""
+    out = []
+    for part in re.split(r"(<svg.*?</svg>)", h, flags=re.S):
+        if not part.startswith("<svg"):
+            part = re.sub(r"(?<=\d) (?=\d{3}\b)", "\u00a0", part)
+            part = re.sub(r"(?<=[\d'>]) (?=(?:V|kV|A|W|kW|CV|hp|mm²|µF|m|bar|psi|kPa|°C|Hz|cuivre)(?![\wà-ÿ]))", "\u00a0", part).replace("</strong> :", "</strong>\u00a0:")
+        out.append(part)
+    return "".join(out)
 def field_html(fd):
     if isinstance(fd[2], list):
         opts = "".join(f'<option value="{a}">{b}</option>' for a, b in fd[2])
-        return f'<label>{fd[1]}<br><select id="{fd[0]}" style="width:100%;margin-top:4px;padding:10px;font:500 17px var(--body);border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)">{opts}</select></label>'
+        return f'<label>{fd[1]}<br><select id="{fd[0]}">{opts}</select></label>'
     return f'<label>{fd[1]}<br><input id="{fd[0]}" type="number" inputmode="decimal" step="{fd[3]}" value="{fd[2]}"></label>'
 CALC_EN_OF = {c["fr"]: c["slug"] for c in CALCS_EN}
 CT = {"fr": dict(base="/calculateurs/", fil='<a href="/">Accueil</a> › <a href="/calculateurs/">Outils gratuits</a>', loc="fr-FR", err="Vérifiez les valeurs saisies.", f="La formule", e="Exemple chiffré", q="Questions fréquentes", o="Autres outils gratuits",
@@ -822,6 +845,7 @@ CHK = {
  "criticite-amdec": [("[v.g,v.o,v.d].some(function(x){return x<1||x>10})", "Chaque note va de 1 à 10.", "Each score goes from 1 to 10.")],
  "fleche-courroie": [("v.e<=0", "L’entraxe doit être supérieur à 0.", "")],
 }
+CHK.update(CHK_PLUS)
 VIDE = {"fr": "Remplissez toutes les cases avec des nombres positifs.", "en": "Fill in every field with positive numbers."}
 for lg, LST in (("fr", CALCS), ("en", CALCS_EN)):
   X = CT[lg]
@@ -837,14 +861,17 @@ for lg, LST in (("fr", CALCS), ("en", CALCS_EN)):
     faq_html = "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in c["faq"])
     see = f'<p>{"À lire" if lg == "fr" else "Read next"} : {c["see"]}</p>'.replace(" :", " :" if lg == "fr" else ":") if c.get("see") else ""
     path = f"{X['base']}{c['slug']}/"
+    if lg == "fr":
+        js = unites(js); c = {**c, **{k: unites(c[k]) for k in ("intro", "plus", "formule", "exemple") if c.get(k)}, "faq": [[unites(q), unites(a)] for q, a in c["faq"]]}
     body = f"""<p class="muted">{X["fil"]}</p>
 <h1>{c["h1"]}</h1>
 <p>{c["intro"]}</p>
 <form class="card" onsubmit="return false" style="display:grid;gap:12px">{"".join(field_html(fd) for fd in c["fields"])}</form>
 <div class="card" id="out" aria-live="polite"></div>
-{see}<h2>{X["f"]}</h2><p class="formule">{c["formule"]}</p>
+{see}{c.get("plus", "")}<h2>{X["f"]}</h2><p class="formule">{c["formule"]}</p>
 <h2>{X["e"]}</h2><p>{c["exemple"]}</p>
 <h2>{X["q"]}</h2>{faq_html}
+{('<h2>Références</h2><ul>' + "".join(f"<li>{z}</li>" for z in c["sources"]) + '</ul>') if c.get("sources") else ''}
 <p class="muted">{X["note"]}</p>
 <h2>{X["o"]}</h2><ul>{others}<li>{X["cout"]}</li></ul>{js}"""
     ld = [ORG, {"@type": "WebApplication", "name": c["title"], "url": SITE + path, "applicationCategory": "UtilitiesApplication", "operatingSystem": X["os"], "inLanguage": lg,
@@ -890,7 +917,7 @@ hub = ('<p class="muted"><a href="/">Accueil</a> › Outils gratuits</p><h1>Outi
        '<h2>Modèles à imprimer</h2><ul>' + "".join(f'<li><a href="/modeles/{m["slug"]}/"><strong>{m["h1"]}</strong></a><br><span class="muted">{m["desc"]}</span></li>' for m in MODELES) + '</ul>'
        '<div class="card">Un outil vous manque ? Écrivez-nous sur <a href="https://wa.me/33698711848">WhatsApp</a> : les demandes les plus fréquentes sont ajoutées en priorité.</div>')
 page("/calculateurs/", "Outils gratuits de maintenance : calculateurs et modèles — MaintenanceIQ",
-     "Calculateurs gratuits de maintenance (intensité moteur, chute de tension, MTBF, graissage, AMDEC, courroie, pression) et modèles à imprimer.", hub,
+     "Calculateurs gratuits : kW en CV, section de câble, couplage étoile-triangle, condensateur, intensité moteur, MTBF, pression. Modèles à imprimer.", hub,
      [ORG, {"@type": "CollectionPage", "name": "Outils gratuits de maintenance", "url": SITE + "/calculateurs/", "inLanguage": "fr"}, crumbs([("Accueil", "/"), ("Outils gratuits", "/calculateurs/")])], alt="/en/calculators/")
 
 
@@ -919,6 +946,18 @@ def _redirects():
         open(os.path.join(d, "index.html"), "w").write(f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="{u}"><meta http-equiv="refresh" content="0; url={u}"><title>Page déplacée</title></head><body><p>Cette page a déménagé : <a href="{u}">{u}</a></p></body></html>')
 _redirects()
 
+PLUS_HAB = {"br": """<p><a class="btn" href="#quiz">Passer le test BR (8 questions)</a></p>
+<h2>BR, BS, B1V ou BC : lequel vous faut-il ?</h2>
+<div class="tw"><table><thead><tr><th>Symbole</th><th>Pour quoi faire</th><th>Consigner</th></tr></thead><tbody>
+<tr><td><strong>BR</strong></td><td>Dépannage, raccordement, mise en service en basse tension</td><td>Pour son propre compte</td></tr>
+<tr><td><a href="/habilitation-electrique/bs/">BS</a></td><td>Remplacer à l’identique une lampe, un fusible, une prise</td><td>Met hors tension son circuit</td></tr>
+<tr><td><a href="/habilitation-electrique/b1v/">B1V</a></td><td>Exécuter des travaux électriques sous la direction d’un chargé de travaux</td><td>Non</td></tr>
+<tr><td><a href="/habilitation-electrique/bc/">BC</a></td><td>Consigner une installation pour qu’une équipe y travaille</td><td>Pour les autres</td></tr>
+</tbody></table></div>
+<p>Des quatre, seul BR permet de chercher une panne et de mesurer. Un technicien de maintenance qui dépanne seul et prépare aussi les consignations de ses collègues a souvent besoin de BR et de BC ensemble. L’employeur choisit d’après les tâches réelles, pas d’après l’intitulé du poste.</p>
+<h2>Une intervention BR, dans l’ordre</h2>
+<ol><li>Lire le schéma, repérer le départ et prévenir l’exploitant.</li><li>Rechercher la panne et mesurer, avec les équipements de protection et l’outillage isolant.</li><li>Consigner pour son propre compte : séparer, condamner, identifier, vérifier l’absence de tension.</li><li>Remplacer ou réparer hors tension.</li><li>Déconsigner, essayer, puis rendre la machine à l’exploitant.</li></ol>
+"""}
 def _hab():
     import html as H
     SLUG_OF = {"B0":"b0","B0 Chargé de chantier":"b0","H0":"h0","H0V":"h0v","BF-HF":"bf-hf","B1":"b1","B1V":"b1v","B2":"b2","B2V":"b2v","B2V Essai":"b2v-essai",
@@ -984,7 +1023,7 @@ def _hab():
 <h2>Pour qui ?</h2><ul>{li(x["qui"])}</ul>
 <h2>Ce que {short} autorise</h2><ul>{li(x["oui"])}</ul>
 <h2>Ce que {short} n’autorise pas</h2><ul>{li(x["non"])}</ul>
-<h2>Exemple sur le terrain</h2><div class="card cas">{x["exemple"]}</div>
+{PLUS_HAB.get(x["slug"], "")}<h2>Exemple sur le terrain</h2><div class="card cas">{x["exemple"]}</div>
 <h2>Formation et recyclage</h2><div class="tw"><table><tbody><tr><td>Formation initiale</td><td>{x["form"][0]}</td></tr><tr><td>Recyclage recommandé</td><td>{x["form"][1]}</td></tr><tr><td>Qui délivre le titre</td><td>L’employeur, après la formation et l’avis du formateur</td></tr></tbody></table></div>
 <p class="muted">Durées couramment pratiquées par les organismes ; la norme ne donne que des valeurs recommandées.</p>
 <h2 id="quiz">Questionnaire {short} : testez-vous ({len(QZ[x["slug"]])} questions)</h2>
@@ -998,7 +1037,7 @@ def _hab():
                     "author": {"@type": "Person", "name": "Abourare Sahali"}, "publisher": {"@id": SITE + "/#org"}, "datePublished": "2026-11-24", "dateModified": "2026-11-24", "image": SITE + "/og-image.png"},
               {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in x["faq"]]},
               crumbs([("Accueil", "/"), ("Habilitations électriques", "/habilitation-electrique/"), (short, u)])]
-        _t = "Habilitation travaux sous tension (T, N) : rôle, quiz" if x["slug"] == "travaux-sous-tension" else f"Habilitation électrique {SHORT(x)} : rôle, formation, quiz"
+        _t = "Habilitation électrique BR : rôle, formation, test corrigé" if x["slug"] == "br" else "Habilitation travaux sous tension (T, N) : rôle, quiz" if x["slug"] == "travaux-sous-tension" else f"Habilitation électrique {SHORT(x)} : rôle, formation, quiz"
         page(u, f"{_t} — MaintenanceIQ", META_HAB.get(x["slug"]) or meta_courte(x["resume"], " Quiz corrigé."), sb, sld, og_type="article")
     page("/habilitation-electrique/", "Habilitation électrique : tous les symboles par thème + quiz — MaintenanceIQ",
          "Tous les symboles d’habilitation électrique NF C 18-510 et NF C 18-550 rangés par thème, avec un questionnaire de 12 questions et les réponses.", body, ld, og_type="article")
@@ -1045,12 +1084,13 @@ window.scrollTo(0,$("qcm-res").offsetTop-20)};
 try{var h=JSON.parse(localStorage.getItem("miq_qcm")||"[]");if(h.length){var l=h[h.length-1];$("qcm-setup").insertAdjacentHTML("beforeend",'<p class="muted" style="margin:0">Votre dernier score sur cet appareil : '+l.s+" / "+l.n+" ("+h.length+" essai"+(h.length>1?"s":"")+").</p>")}}catch(_){}
 })()</script>'''
     app = app.replace("OPTS", opts).replace("BANK", json.dumps(bank, ensure_ascii=False)).replace("SYMS", json.dumps(SYM_NAME, ensure_ascii=False))
-    liens = " · ".join(f'<a href="/habilitation-electrique/{x["slug"]}/">{SHORT(x)}</a>' for x in SYMBOLES)
+    liens = " · ".join(f'<a href="/habilitation-electrique/{x["slug"]}/#quiz">Test {SHORT(x)}</a>' for x in SYMBOLES)
     body = f"""<p class="muted noprint"><a href="/">Accueil</a> › <a href="/habilitation-electrique/">Habilitations électriques</a> › QCM</p>
-<h1>QCM habilitation électrique gratuit : examen blanc corrigé</h1>
+<h1>QCM et test d’habilitation électrique gratuits, corrigés</h1>
 <p class="noprint">{len(bank)} questions corrigées sur tous les symboles de la NF C 18-510 et de la NF C 18-550 : B0, H0V, BS, BE Manœuvre, BR, BC, B1V, B2V, BP, BF-HF, haute tension et véhicules électriques. Choisissez un symbole ou mélangez tout, répondez, puis obtenez votre score et la correction détaillée, à imprimer ou enregistrer en PDF.</p>
 {app}
-<div class="noprint"><h2>Réviser symbole par symbole</h2><p>{liens}</p>
+<div class="noprint"><div class="card"><strong>Le QCM en PDF</strong><br>40 questions à faire sur papier, avec le corrigé expliqué à la fin. <a href="/modeles/qcm-habilitation-electrique-corrige.pdf">Télécharger le QCM corrigé (PDF gratuit)</a></div>
+<h2>Passer le test d’un seul symbole</h2><p>Chaque page explique ce que le symbole autorise, puis propose son questionnaire corrigé.</p><p>{liens}</p>
 <h2>Questions fréquentes</h2>
 <h3>Ce QCM délivre-t-il une habilitation ?</h3><p>Non. C’est un entraînement gratuit. L’habilitation est délivrée par l’employeur après une formation par un organisme.</p>
 <h3>Quel score viser ?</h3><p>Visez au moins 80 % avant une formation ou un recyclage, et relisez chaque erreur dans la correction.</p>
@@ -1064,7 +1104,7 @@ try{var h=JSON.parse(localStorage.getItem("miq_qcm")||"[]");if(h.length){var l=h
                 "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@id": SITE + "/#org"}},
           {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
           crumbs([("Accueil", "/"), ("Habilitations électriques", "/habilitation-electrique/"), ("QCM", "/qcm-habilitation-electrique/")])]
-    page("/qcm-habilitation-electrique/", "QCM habilitation électrique gratuit : examen blanc corrigé — MaintenanceIQ",
+    page("/qcm-habilitation-electrique/", "QCM et test habilitation électrique gratuit, corrigé PDF — MaintenanceIQ",
          f"Examen blanc gratuit d’habilitation électrique : {len(bank)} questions corrigées (B0, BS, BR, BC, B1V, B2V, H0V, BP, véhicules), score, correction PDF.", body, ld)
     # version intégrable (iframe) : page minimale, non indexée, lien retour
     css = open(os.path.join(ROOT, "assets/pages.css")).read() if False else ""

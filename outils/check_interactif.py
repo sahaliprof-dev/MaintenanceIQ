@@ -35,6 +35,11 @@ with sync_playwright() as p:
     # calculateurs : une case vide, un zéro ou une valeur absurde ne donnent jamais un résultat absurde
     for f in sorted(glob.glob("calculateurs/*/index.html")) + sorted(glob.glob("en/calculators/*/index.html")):
         u = "/" + f[:-len("index.html")]; pg.goto(BASE + u); errs.clear()
+        ct = pg.evaluate("""()=>{const L=c=>{const m=c.match(/[\\d.]+/g).slice(0,3).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*m[0]+.7152*m[1]+.0722*m[2]};
+            return Math.min(21,...[...document.querySelectorAll('form.card select,form.card input')].map(e=>{const s=getComputedStyle(e),a=L(s.color),b=L(s.backgroundColor);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)}))}""")
+        if ct < 4.5: bad.append(f"{u} : texte peu lisible dans un champ (contraste {ct:.1f})")
+        for h in pg.eval_on_selector_all("form.card select", "o => o.map(e => e.offsetHeight)"):
+            if h < 44: bad.append(f"{u} : liste déroulante trop petite pour le doigt ({h} px)")
         for i in pg.eval_on_selector_all("form.card input[type=number]", "o => o.map(x => x.id)"):
             ini = pg.input_value("#" + i)
             for val in ["", "0", "-5", "99999"]:

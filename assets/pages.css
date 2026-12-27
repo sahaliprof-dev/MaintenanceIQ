@@ -127,6 +127,8 @@ form.card label strong,.card.tmp label strong{color:#F0F3E9}
 form.card input,form.card select,.card.tmp input[type=search]{background:#183129;color:#F0F3E9;border:1px solid #47695F;border-radius:8px;margin-top:6px;caret-color:#F2CC55;font-variant-numeric:tabular-nums}
 @media (prefers-color-scheme:dark){form.card input,form.card select,.card.tmp input[type=search]{background:#152A24;border-color:#41645A}}
 form.card input::placeholder,.card.tmp input::placeholder{color:#BCCDC4;opacity:.85}
+form.card select{width:100%;min-height:46px;padding:10px;font:500 17px var(--body)}
+form.card select option{background:#183129;color:#F0F3E9}
 form.card input:focus,form.card select:focus,.card.tmp input[type=search]:focus{outline:none;border-color:#BCCDC4;box-shadow:0 0 0 3px rgba(242,204,85,.35)}
 form.card p,.card.tmp p{color:inherit}
 form.card strong#tot{display:block;font:900 52px/1 var(--display);color:#F2CC55;margin-top:6px;letter-spacing:.005em}
