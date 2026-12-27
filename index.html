@@ -161,6 +161,19 @@ details.mes[open] summary::after{transform:translateY(2px) rotate(225deg)}
 .demo ol{margin:12px 0 20px;padding-left:24px}.demo li{margin-bottom:5px}.demo li::marker{font-weight:700}
 @media(max-width:760px){.demo{grid-template-columns:minmax(0,1fr)}}
 
+/* Qui est derrière, et ce qu'on peut vérifier */
+.terrain{background:var(--enamel);color:var(--on-enamel)}
+.terrain .wrap{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:30px 56px;align-items:center}
+.terrain figure{margin:0}
+.terrain img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r-lg)}
+.terrain figcaption{margin-top:10px;font-size:15px;color:var(--on-enamel-2)}
+.terrain .lead{margin-top:16px;color:var(--on-enamel-2)}
+.terrain a:not(.btn){color:var(--on-enamel)}
+.terrain h3{margin-top:28px}
+.terrain ul{margin:12px 0 24px;padding-left:22px}.terrain li{margin-bottom:7px;max-width:62ch}.terrain li::marker{color:var(--good)}
+.terrain .btn{background:var(--on-enamel);color:var(--enamel);border-color:var(--on-enamel)}
+@media(max-width:760px){.terrain .wrap{grid-template-columns:minmax(0,1fr)}.terrain figure{order:2}.terrain img{aspect-ratio:4/3}}
+
 /* Boutons */
 .btns{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--btn);color:var(--btn-ink);border:1px solid var(--btn);border-radius:var(--r);padding:12px 17px;min-height:46px;font:600 16px var(--body);text-decoration:none;cursor:pointer;text-align:center;transition:transform .2s var(--ease),box-shadow .2s,background .2s,border-color .2s}
@@ -378,6 +391,15 @@ footer .legal a:hover{color:var(--ink)}
   <div class="head"><h2>Comment le niveau est choisi</h2><p class="lead">Des règles simples et publiques. Le niveau retenu est le plus grave des signes cochés.</p></div>
   <div class="tw"><table><thead><tr><th scope="col">Niveau</th><th scope="col">Signes</th><th scope="col">Délai conseillé</th></tr></thead><tbody id="rules"><tr><td><span class="dot" style="--c:var(--crit)"></span>Critique</td><td>Fumée, odeur de brûlé ou étincelles ; Fuite de carburant ou de gaz</td><td>Arrêt si possible et intervention immédiate</td></tr><tr><td><span class="dot" style="--c:var(--alert)"></span>Alerte</td><td>S’arrête seule ou ne démarre plus ; Le disjoncteur ou la protection saute ; Choc métallique répété</td><td>Intervention sous 72 h</td></tr><tr><td><span class="dot" style="--c:var(--watch)"></span>Surveillance</td><td>Vibre plus que d’habitude ; Bruit nouveau ; Chauffe plus que d’habitude (voyant ou thermomètre) ; Fuite d’huile ou d’eau ; Moins de débit, de pression, de froid ou de puissance ; Voyant ou alarme allumé ; Corrosion visible ; Entretien en retard</td><td>Contrôle sous 15 jours</td></tr></tbody></table></div>
   <p class="lead" style="margin-top:18px;font-size:16px">Plusieurs petits signes comptent aussi : une vibration avec un bruit ou une chauffe passe en Alerte, comme trois signes de surveillance réunis. Une vibration saisie est lue selon les zones de la norme ISO 10816, d’après la puissance.</p>
+</div></section>
+
+<section class="s terrain" id="terrain"><div class="wrap">
+  <figure><img src="/images/cas/thermostat-chauffe-eau-securite-1.jpg" width="800" height="1059" loading="lazy" decoding="async" alt="Thermostat d’un chauffe-eau électrique, capot retiré, avec le petit bouton rouge de réarmement de la sécurité"><figcaption>Cas réel : le ballon d’eau chaude de SAHALI s’était mis en sécurité. <a href="/fiches/chauffe-eau-electrique-plus-d-eau-chaude/">Lire ce qu’il a vérifié</a></figcaption></figure>
+  <div><h2>Une méthode née sur les lignes de production</h2>
+    <p class="lead">MaintenanceIQ est tenu par SAHALI, à Bourg-en-Bresse : plus de six ans en production industrielle, une formation d’agent de maintenance industrielle et l’habilitation électrique BR. <a href="/a-propos/">Lire son parcours</a></p>
+    <h3>Ce que vous pouvez vérifier vous-même</h3>
+    <ul><li>Les règles du diagnostic sont <a href="#methode">publiées sur cette page</a>.</li><li>Les fiches citent leurs références et rappellent que la notice du constructeur passe avant.</li><li>L’entreprise est immatriculée : SIREN 132 761 131, <a href="/mentions-legales/">mentions légales</a>.</li><li>Le pilote dure 30 jours, sans paiement : vous jugez sur vos propres machines.</li></ul>
+    <div class="btns"><a class="btn" href="#demande-pilote">Demander le pilote gratuit</a></div></div>
 </div></section>
 
 <section class="s alt" id="pilote"><div class="wrap">
