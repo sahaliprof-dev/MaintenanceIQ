@@ -1339,12 +1339,14 @@ def _guide():
 _guide()
 
 # ---------- sitemap et llms.txt ----------
+# Une page de liste change quand on y ajoute un élément : sa date est celle de l'élément le plus récent.
+def recent(items): return max([TODAY] + [x.get("date", TODAY) for x in items])
 urls = [("/", TODAY)] + [(f"/{t}/", TODAY) for t in ["mayotte","la-reunion","guadeloupe","martinique","guyane"]] + \
-       [("/fiches/", TODAY)] + [(f"/fiches/{f['slug']}/", max(f['date'], TODAY)) for f in FICHES] + \
-       [("/methodes/", TODAY)] + [(f"/methodes/{m['slug']}/", max(m.get('date', TODAY), TODAY)) for m in METHODES] + \
-       [("/trouver-ma-panne/", TODAY), (GUIDE, "2026-12-17"), ("/calculateur-cout-panne/", TODAY), ("/glossaire/", TODAY), ("/a-propos/", TODAY), ("/calculateurs/", TODAY), ("/carnet-idees/", TODAY), ("/habilitation-electrique/", TODAY), ("/qcm-habilitation-electrique/", TODAY), ("/qcm-habilitation-electrique/integrer/", TODAY)] + [(f"/habilitation-electrique/{x['slug']}/", TODAY) for x in SYMBOLES] + \
+       [("/fiches/", recent(FICHES))] + [(f"/fiches/{f['slug']}/", max(f['date'], TODAY)) for f in FICHES] + \
+       [("/methodes/", recent(METHODES))] + [(f"/methodes/{m['slug']}/", max(m.get('date', TODAY), TODAY)) for m in METHODES] + \
+       [("/trouver-ma-panne/", recent(FICHES)), (GUIDE, "2026-12-17"), ("/calculateur-cout-panne/", TODAY), ("/glossaire/", TODAY), ("/a-propos/", "2026-11-24"), ("/calculateurs/", TODAY), ("/carnet-idees/", "2026-11-24"), ("/habilitation-electrique/", TODAY), ("/qcm-habilitation-electrique/", TODAY), ("/qcm-habilitation-electrique/integrer/", TODAY)] + [(f"/habilitation-electrique/{x['slug']}/", TODAY) for x in SYMBOLES] + \
        [(f"/calculateurs/{c['slug']}/", TODAY) for c in CALCS] + [(f"/modeles/{m['slug']}/", TODAY) for m in MODELES] + \
-       [("/en/", TODAY), ("/en/guides/", TODAY), ("/en/methods/", TODAY), ("/en/about/", TODAY), ("/en/downtime-cost-calculator/", TODAY)] + \
+       [("/en/", TODAY), ("/en/guides/", recent(GUIDES_EN)), ("/en/methods/", recent(METHODS_EN)), ("/en/about/", "2026-11-22"), ("/en/downtime-cost-calculator/", "2026-11-22")] + \
        [(f"/en/guides/{g['slug']}/", max(g.get('date', TODAY), TODAY)) for g in GUIDES_EN] + [(f"/en/methods/{m['slug']}/", max(m.get('date', TODAY), TODAY)) for m in METHODS_EN] + \
        [("/cgv/", "2026-11-20"), ("/mentions-legales/", "2026-12-25"), ("/confidentialite/", "2026-12-25")]
 urls += [("/en/calculators/", MAJ_DATE)] + [(f"/en/calculators/{c['slug']}/", MAJ_DATE) for c in CALCS_EN]

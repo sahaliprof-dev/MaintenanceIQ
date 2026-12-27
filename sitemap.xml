@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://www.maintenanceiq.fr/</loc><lastmod>2026-12-27</lastmod></url>
-<url><loc>https://www.maintenanceiq.fr/fiches/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://www.maintenanceiq.fr/fiches/</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/fiches/cavitation-pompe/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/fiches/pompe-garniture-mecanique-fuit/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/fiches/roulement-qui-siffle-ou-gronde/</loc><lastmod>2026-12-03</lastmod></url>
@@ -62,7 +62,7 @@
 <url><loc>https://www.maintenanceiq.fr/fiches/compresseur-qui-fait-disjoncter/</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/fiches/porte-sectionnelle-bloquee/</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/fiches/pompe-a-chaleur-en-defaut/</loc><lastmod>2026-12-26</lastmod></url>
-<url><loc>https://www.maintenanceiq.fr/methodes/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://www.maintenanceiq.fr/methodes/</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/methodes/types-de-maintenance/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/methodes/courbe-p-f/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/methodes/criticite-des-machines/</loc><lastmod>2026-12-03</lastmod></url>
@@ -77,13 +77,13 @@
 <url><loc>https://www.maintenanceiq.fr/methodes/maintenance-de-premier-niveau/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/methodes/gamme-de-maintenance/</loc><lastmod>2026-12-14</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/methodes/budget-maintenance/</loc><lastmod>2026-12-21</lastmod></url>
-<url><loc>https://www.maintenanceiq.fr/trouver-ma-panne/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://www.maintenanceiq.fr/trouver-ma-panne/</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/guide-diagnostiquer-avant-la-panne/</loc><lastmod>2026-12-17</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/calculateur-cout-panne/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/glossaire/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://www.maintenanceiq.fr/a-propos/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://www.maintenanceiq.fr/a-propos/</loc><lastmod>2026-11-24</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/calculateurs/</loc><lastmod>2026-12-27</lastmod></url>
-<url><loc>https://www.maintenanceiq.fr/carnet-idees/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://www.maintenanceiq.fr/carnet-idees/</loc><lastmod>2026-11-24</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/habilitation-electrique/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/qcm-habilitation-electrique/</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/habilitation-electrique/b0/</loc><lastmod>2026-12-03</lastmod></url>
@@ -130,10 +130,10 @@
 <url><loc>https://www.maintenanceiq.fr/calculateurs/domaines-de-tension/</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/modeles/fiche-intervention/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/en/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://www.maintenanceiq.fr/en/guides/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://www.maintenanceiq.fr/en/methods/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://www.maintenanceiq.fr/en/about/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://www.maintenanceiq.fr/en/downtime-cost-calculator/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://www.maintenanceiq.fr/en/guides/</loc><lastmod>2026-12-21</lastmod></url>
+<url><loc>https://www.maintenanceiq.fr/en/methods/</loc><lastmod>2026-12-21</lastmod></url>
+<url><loc>https://www.maintenanceiq.fr/en/about/</loc><lastmod>2026-11-22</lastmod></url>
+<url><loc>https://www.maintenanceiq.fr/en/downtime-cost-calculator/</loc><lastmod>2026-11-22</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/en/guides/pump-cavitation/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/en/guides/noisy-bearing/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/en/guides/electric-motor-overheating/</loc><lastmod>2026-12-23</lastmod></url>
