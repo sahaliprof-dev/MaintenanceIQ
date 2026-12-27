@@ -810,13 +810,28 @@ CT = {"fr": dict(base="/calculateurs/", fil='<a href="/">Accueil</a> › <a href
                  note="Résultat indicatif, calculé sur votre téléphone : rien n’est envoyé. La notice du constructeur et les règles de votre site passent avant.", cout='<a href="/calculateur-cout-panne/">Calculer le coût d’une panne</a>', home=("Accueil", "/"), hub=("Outils gratuits", "/calculateurs/"), os="Tous"),
       "en": dict(base="/en/calculators/", fil='<a href="/en/">Home</a> › <a href="/en/calculators/">Calculators</a>', loc="en-US", err="Check the values entered.", f="Formula", e="Worked example", q="Frequently asked questions", o="Other free calculators",
                  note="Indicative result, calculated on your device: nothing is sent. The manufacturer’s manual and your site’s rules always come first.", cout='<a href="/en/downtime-cost-calculator/">Downtime cost calculator</a>', home=("Home", "/en/"), hub=("Calculators", "/en/calculators/"), os="Any")}
+# Saisies refusées : condition JavaScript -> message (clé = slug français). Les cases vides et les valeurs négatives sont refusées partout.
+CHK = {
+ "intensite-moteur-triphase": [("v.p<=0||v.u<=0", "La puissance et la tension doivent être supérieures à 0.", "Power and voltage must be above 0."),
+                               ("v.c<=0||v.c>1", "Le cos φ se situe entre 0 et 1 (exemple : 0,85).", "The power factor is between 0 and 1 (example: 0.85)."),
+                               ("v.r<=1||v.r>100", "Le rendement se saisit en %, jusqu’à 100 (exemple : 89).", "Enter the efficiency in %, up to 100 (example: 89).")],
+ "chute-de-tension-cable": [("v.s<=0", "La section du câble doit être supérieure à 0.", ""), ("v.c<=0||v.c>1", "Le cos φ se situe entre 0 et 1 (exemple : 0,85).", "")],
+ "mtbf-mttr-disponibilite": [("v.t<=0", "Le temps d’ouverture doit être supérieur à 0.", "The scheduled running time must be above 0."),
+                             ("v.a>=v.t", "Le temps d’arrêt doit être inférieur au temps d’ouverture.", "Downtime must be lower than the scheduled running time.")],
+ "quantite-graisse-roulement": [("v.d<=0||v.b<=0", "Le diamètre et la largeur doivent être supérieurs à 0.", "Diameter and width must be above 0.")],
+ "criticite-amdec": [("[v.g,v.o,v.d].some(function(x){return x<1||x>10})", "Chaque note va de 1 à 10.", "Each score goes from 1 to 10.")],
+ "fleche-courroie": [("v.e<=0", "L’entraxe doit être supérieur à 0.", "")],
+}
+VIDE = {"fr": "Remplissez toutes les cases avec des nombres positifs.", "en": "Fill in every field with positive numbers."}
 for lg, LST in (("fr", CALCS), ("en", CALCS_EN)):
   X = CT[lg]
   for c in LST:
     ids = [fd[0] for fd in c["fields"]]
+    signe = [fd[0] for fd in c["fields"] if "°C" in fd[1]]  # une température peut être négative
+    garde = "".join("if(" + cond + ")return '<p>" + (mfr if lg == "fr" else men) + "</p>';" for cond, mfr, men in CHK.get(c.get("fr", c["slug"]), []))
     js = ('<script>(function(){var ids=' + json.dumps(ids) + ';var f=function(n,d){return new Intl.NumberFormat("' + X["loc"] + '",{maximumFractionDigits:d,minimumFractionDigits:0}).format(n)};'
-          'function run(){var v={};ids.forEach(function(i){var x=parseFloat(String(document.getElementById(i).value).replace(",","."));v[i]=isNaN(x)?0:x});'
-          'var out;try{out=(function(v,f){' + c["js"] + '})(v,f)}catch(e){out="' + X["err"] + '"}document.getElementById("out").innerHTML=out}'
+          'function run(){var v={},ko=0;ids.forEach(function(i){var x=parseFloat(String(document.getElementById(i).value).replace(",","."));v[i]=x;if(isNaN(x)||(x<0&&' + json.dumps(signe) + '.indexOf(i)<0))ko=1});'
+          'var out;try{out=ko?"<p>' + VIDE[lg] + '</p>":(function(v,f){' + garde + c["js"] + '})(v,f)}catch(e){out="' + X["err"] + '"}document.getElementById("out").innerHTML=out}'
           'ids.forEach(function(i){var el=document.getElementById(i);el.addEventListener("input",run);el.addEventListener("change",run)});run()})()</script>')
     others = "".join(f'<li><a href="{X["base"]}{o["slug"]}/">{o["h1"]}</a></li>' for o in LST if o["slug"] != c["slug"])
     faq_html = "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in c["faq"])
@@ -1114,7 +1129,7 @@ def _carnet():
     mb = """<h1>Merci, votre note est bien arrivée</h1>
 <p>Elle sera lue sous 48 heures environ. Si vous avez laissé votre e-mail, vous recevrez une réponse.</p>
 <p><a class="btn" href="/carnet-idees/">Retour au carnet d’idées</a></p>
-<p>En attendant : <a href="/fiches/">les 50 fiches terrain</a> · <a href="/qcm-habilitation-electrique/">le QCM habilitation électrique</a> · <a href="/calculateurs/">les outils gratuits</a></p>"""
+<p>En attendant : <a href="/fiches/">les 60 fiches terrain</a> · <a href="/qcm-habilitation-electrique/">le QCM habilitation électrique</a> · <a href="/calculateurs/">les outils gratuits</a></p>"""
     page("/carnet-idees/merci/", "Merci pour votre note — MaintenanceIQ", "Votre note a bien été envoyée au carnet d’idées MaintenanceIQ.", mb, [ORG])
     fm = os.path.join(ROOT, "carnet-idees/merci/index.html"); h = open(fm).read()
     if 'name="robots"' not in h:

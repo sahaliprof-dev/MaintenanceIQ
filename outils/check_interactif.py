@@ -32,6 +32,15 @@ with sync_playwright() as p:
         u = "/" + f[:-len("index.html")]; pg.goto(BASE + u); errs.clear(); pg.wait_for_timeout(150)
         out = pg.evaluate("(document.getElementById('out')||document.getElementById('tot')||{}).innerText||''")
         if errs or not out.strip() or "Vérifiez" in out or "Check the values" in out or "NaN" in out or "Infinity" in out: bad.append(f"{u} calculateur : « {out[:80]} » {errs[:1]}")
+    # calculateurs : une case vide, un zéro ou une valeur absurde ne donnent jamais un résultat absurde
+    for f in sorted(glob.glob("calculateurs/*/index.html")) + sorted(glob.glob("en/calculators/*/index.html")):
+        u = "/" + f[:-len("index.html")]; pg.goto(BASE + u); errs.clear()
+        for i in pg.eval_on_selector_all("form.card input[type=number]", "o => o.map(x => x.id)"):
+            ini = pg.input_value("#" + i)
+            for val in ["", "0", "-5", "99999"]:
+                pg.fill("#" + i, val); out = pg.inner_text("#out")
+                if errs or not out.strip() or re.search(r"NaN|∞|Infinity|≈ -", out) or (val == "" and 'class="res"' in pg.inner_html("#out")): bad.append(f"{u} {i}={val!r} : « {out[:70]} » {errs[:1]}")
+            pg.fill("#" + i, ini)
     # accueil : l'exemple fictif s'efface dès que le visiteur choisit sa machine ou coche un signe
     pg.goto(BASE + "/"); errs.clear()
     pg.click('#machines .chip[data-k="pump"]')

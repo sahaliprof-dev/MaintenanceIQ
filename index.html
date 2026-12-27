@@ -500,7 +500,8 @@ function diagnose(s){
  var ones=on.filter(function(x){return x.l===1}).length;
  if(ones>=3||(s.sym.shake&&(s.sym.noise||s.sym.hot))||(s.sym.hot&&s.sym.noise))lv=Math.max(lv,2);
  if(s.kw>0&&s.vib>0){var z=zone(s.kw,s.vib);lv=Math.max(lv,z===3?3:z===2?2:z);
-  if(z>=2){c.push("Vibration trop élevée pour cette puissance");a.push("Faites contrôler alignement, équilibrage et roulements.")}}
+  if(z>=2){c.push("Vibration trop élevée pour cette puissance");a.push("Faites contrôler alignement, équilibrage et roulements.")}
+  else if(z===1){c.push("Vibration acceptable pour cette puissance, à suivre");a.push("Refaites la mesure au même point dans 15 jours et comparez.")}}
  if(s.salt&&on.length){c.push("Air salin : corrosion possible des bornes et des fixations")}
  if(!c.length){c=["Aucun signe coché pour l’instant"];a=["Si tout est normal, gardez l’entretien prévu et refaites ce contrôle à la prochaine ronde."]}
  return{lv:lv,c:c,a:a,vide:!on.length&&!(s.kw>0&&s.vib>0)};
