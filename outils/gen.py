@@ -436,7 +436,10 @@ META_HAB = {
  "h0": "H0 : l’habilitation des non-électriciens qui travaillent dans un local haute tension, hors de la zone de voisinage. Quiz corrigé.",
  "hc": "HC : l’habilitation de la personne qui consigne et déconsigne les ouvrages haute tension. Rôle, formation, limites et quiz corrigé.",
  "be-verification": "BE Vérification : l’habilitation des personnes qui contrôlent des installations électriques basse tension. Rôle, formation et quiz corrigé.",
- "br": "BR : l’habilitation du technicien de maintenance et du dépanneur électricien en basse tension. Rôle, formation, limites et quiz corrigé.",
+ "h2v": "H2 et H2V : les habilitations du chef d’équipe électricien en haute tension, pour diriger des travaux sur des ouvrages consignés. Quiz corrigé.",
+ "he-manoeuvre": "HE Manœuvre : l’habilitation des personnes qui manœuvrent des appareils haute tension, comme les interrupteurs d’un poste de livraison. Quiz corrigé.",
+ "bp": "BP : l’habilitation pour poser, raccorder et entretenir des panneaux solaires, sous tension dès qu’il y a de la lumière. Rôle et quiz corrigé.",
+ "b2v-essai": "B2V Essai : l’habilitation du chargé de travaux qui réalise aussi des essais, avec remise sous tension contrôlée. Rôle et quiz corrigé.",
  "b2v": "B2V : l’habilitation du chef d’équipe électricien en basse tension, y compris au voisinage de pièces sous tension. Rôle et quiz corrigé.",
  "b1v": "B1V : l’habilitation de l’électricien exécutant en basse tension, y compris au voisinage de pièces sous tension. Rôle et quiz corrigé.",
 }

@@ -71,7 +71,7 @@ Contact : sahali.prof@gmail.com · WhatsApp +33 6 98 71 18 48
 - [Calcul de section de câble électrique (mono et triphasé)](https://www.maintenanceiq.fr/calculateurs/section-cable/): Calcul gratuit de section de câble cuivre en monophasé 230 V ou triphasé 400 V : courant admissible et chute de tension selon la longueur. Tableau inclus.
 - [HTA, HTB, BT, TBT : domaines de tension et distances](https://www.maintenanceiq.fr/calculateurs/domaines-de-tension/): HTA ou HTB ? Entrez la tension : domaine (TBT, BT, HTA, HTB), distances de voisinage de la NF C 18-510 et lettre d’habilitation. Tableau et exemples.
 - [Check-list de ronde de maintenance à imprimer](https://www.maintenanceiq.fr/modeles/check-list-ronde/): Modèle gratuit de check-list de ronde hebdomadaire pour pompes, moteurs, compresseurs et armoires : bruit, vibration, température, fuites, niveaux.
-- [Fiche d’intervention maintenance : modèle gratuit à imprimer](https://www.maintenanceiq.fr/modeles/fiche-intervention/): Modèle gratuit de fiche d’intervention : symptôme, cause, travaux réalisés, pièces, temps d’arrêt, consignation. Pour garder l’historique de chaque machine.
+- [Fiche d’intervention maintenance : modèle gratuit à imprimer](https://www.maintenanceiq.fr/modeles/fiche-intervention/): Modèle gratuit de fiche d’intervention : symptôme, cause, travaux réalisés, pièces, temps d’arrêt, consignation. L’historique de chaque machine, à imprimer.
 
 ## Fiches terrain (FR)
 - [Pompe qui fait un bruit de gravier : la cavitation](https://www.maintenanceiq.fr/fiches/cavitation-pompe/): Bruit de gravier, vibration, baisse de débit : comment reconnaître la cavitation d’une pompe centrifuge, quoi vérifier et que faire avant la casse.

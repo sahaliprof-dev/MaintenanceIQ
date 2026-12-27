@@ -116,7 +116,7 @@ MODELES = [
 {"slug": "fiche-intervention",
  "title": "Fiche d’intervention maintenance : modèle gratuit à imprimer",
  "h1": "Fiche d’intervention de maintenance (à imprimer)",
- "desc": "Modèle gratuit de fiche d’intervention : symptôme, cause, travaux réalisés, pièces, temps d’arrêt, consignation. Pour garder l’historique de chaque machine.",
+ "desc": "Modèle gratuit de fiche d’intervention : symptôme, cause, travaux réalisés, pièces, temps d’arrêt, consignation. L’historique de chaque machine, à imprimer.",
  "intro": "Sans historique, chaque panne repart de zéro. Remplissez une fiche à chaque intervention et rangez-la par machine : au bout de quelques mois, vous saurez quelles machines coûtent le plus et pourquoi.",
  "head": ["Rubrique", "À remplir"],
  "rows": [["Date et heure de la demande", ""], ["Machine et repère", ""], ["Demandeur", ""], ["Symptôme constaté", ""], ["Consignation réalisée (oui / non, par qui)", ""],
