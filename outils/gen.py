@@ -1,4 +1,5 @@
 import json, os, re, sys, urllib.parse
+import html as html_mod
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fiches_data import FICHES, FICHES_BY_SLUG
 import contenu_fr_plus
@@ -115,6 +116,12 @@ def typo(h):
         out.append(part)
     return "".join(out)
 ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "MaintenanceIQ", "url": SITE + "/", "logo": SITE + "/apple-touch-icon.png", "sameAs": RESEAUX}
+
+def howto(nom, etapes, url, lang="fr"):
+    """Étapes « Que faire » de la fiche, telles qu'elles sont affichées, en données structurées HowTo."""
+    txt = lambda h: " ".join(html_mod.unescape(re.sub(r"<[^>]+>", "", h)).split())
+    return {"@type": "HowTo", "@id": url + "#que-faire", "name": nom, "inLanguage": lang, "mainEntityOfPage": url,
+            "step": [{"@type": "HowToStep", "position": i, "text": txt(e)} for i, e in enumerate(etapes, 1)]}
 
 def crumbs(items):
     return {"@type": "BreadcrumbList", "itemListElement": [
@@ -490,6 +497,7 @@ for f in FICHES:
           {"@type": "TechArticle", "headline": f["h1"], "description": f["desc"], "datePublished": f["date"], "dateModified": max(f["date"], TODAY),
            "inLanguage": "fr", "about": f["machine"], "author": {"@type": "Person", "@id": SITE + "/a-propos/#sahali", "name": "SAHALI", "url": SITE + "/a-propos/"},
            "publisher": {"@id": SITE + "/#org"}, "mainEntityOfPage": url, "image": SITE + "/og-image.png"},
+          howto("Que faire : " + f["h1"], f["faire"], url),
           {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in f["faq"]]},
           crumbs([("Accueil", "/"), ("Fiches terrain", "/fiches/"), (f["machine"], f"/fiches/{f['slug']}/")])]
     page(f"/fiches/{f['slug']}/", f'{f["title"]} — MaintenanceIQ', f["desc"], body, ld, og_type="article", alt=(f"/en/guides/{EN_OF[f['slug']]}/" if f["slug"] in EN_OF else None))
@@ -661,6 +669,7 @@ for g in GUIDES_EN:
     ld = [ORG, {"@type": "TechArticle", "headline": g["h1"], "description": g["desc"], "dateModified": upd, "datePublished": g.get("date", "2026-11-22"),
                 "inLanguage": "en", "about": g["machine"], "author": {"@type": "Person", "@id": SITE + "/a-propos/#sahali", "name": "SAHALI", "url": SITE + "/en/about/"},
                 "publisher": {"@id": SITE + "/#org"}, "mainEntityOfPage": url, "image": SITE + "/og-image.png"},
+          howto("What to do: " + g["h1"], g["faire"], url, "en"),
           {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in g["faq"]]},
           crumbs([("Home", "/en/"), ("Troubleshooting guides", "/en/guides/"), (g["machine"], f"/en/guides/{g['slug']}/")])]
     page(f"/en/guides/{g['slug']}/", f'{g["title"]} — MaintenanceIQ', g["desc"], body, ld, og_type="article", lang="en", alt=f"/fiches/{g['fr']}/")
