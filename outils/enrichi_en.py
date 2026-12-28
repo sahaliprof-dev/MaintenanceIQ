@@ -171,3 +171,9 @@ CALCS_EN = [
  "see": '<a href="/en/guides/pump-cavitation/">Pump making a gravel noise: cavitation</a>'},
 ]
 del _IN
+
+# ---- 28/12/2026 ----
+COURT.update({
+"bearing-hot-after-greasing": "A bearing that heats up right after greasing has usually been over-greased: the excess is churned and creates heat. Open the relief plug if there is one and watch the temperature; if it drops within a few hours, the surplus has been expelled. If it stays high, check grease compatibility and the bearing itself.",
+"pump-mechanical-seal-leaking": "A mechanical seal should not drip continuously. Record the leak rate on every round, order the replacement seal straight away and fit it at the next planned shutdown, then remove the cause: dry running, abrasive particles or vibration from misalignment.",
+})

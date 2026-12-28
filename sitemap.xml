@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://www.maintenanceiq.fr/</loc><lastmod>2026-12-27</lastmod></url>
-<url><loc>https://www.maintenanceiq.fr/fiches/</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://www.maintenanceiq.fr/fiches/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/fiches/cavitation-pompe/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/fiches/pompe-garniture-mecanique-fuit/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/fiches/roulement-qui-siffle-ou-gronde/</loc><lastmod>2026-12-03</lastmod></url>
@@ -62,7 +62,9 @@
 <url><loc>https://www.maintenanceiq.fr/fiches/compresseur-qui-fait-disjoncter/</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/fiches/porte-sectionnelle-bloquee/</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/fiches/pompe-a-chaleur-en-defaut/</loc><lastmod>2026-12-26</lastmod></url>
-<url><loc>https://www.maintenanceiq.fr/methodes/</loc><lastmod>2026-12-21</lastmod></url>
+<url><loc>https://www.maintenanceiq.fr/fiches/desalignement-accouplement/</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://www.maintenanceiq.fr/fiches/fuite-d-eau-compteur-qui-tourne/</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://www.maintenanceiq.fr/methodes/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/methodes/types-de-maintenance/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/methodes/courbe-p-f/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/methodes/criticite-des-machines/</loc><lastmod>2026-12-03</lastmod></url>
@@ -77,7 +79,8 @@
 <url><loc>https://www.maintenanceiq.fr/methodes/maintenance-de-premier-niveau/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/methodes/gamme-de-maintenance/</loc><lastmod>2026-12-14</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/methodes/budget-maintenance/</loc><lastmod>2026-12-21</lastmod></url>
-<url><loc>https://www.maintenanceiq.fr/trouver-ma-panne/</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://www.maintenanceiq.fr/methodes/gestion-des-interventions/</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://www.maintenanceiq.fr/trouver-ma-panne/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/guide-diagnostiquer-avant-la-panne/</loc><lastmod>2026-12-17</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/calculateur-cout-panne/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/glossaire/</loc><lastmod>2026-12-03</lastmod></url>
@@ -130,8 +133,8 @@
 <url><loc>https://www.maintenanceiq.fr/calculateurs/domaines-de-tension/</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/modeles/fiche-intervention/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/en/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://www.maintenanceiq.fr/en/guides/</loc><lastmod>2026-12-21</lastmod></url>
-<url><loc>https://www.maintenanceiq.fr/en/methods/</loc><lastmod>2026-12-21</lastmod></url>
+<url><loc>https://www.maintenanceiq.fr/en/guides/</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://www.maintenanceiq.fr/en/methods/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/en/about/</loc><lastmod>2026-11-22</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/en/downtime-cost-calculator/</loc><lastmod>2026-11-22</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/en/guides/pump-cavitation/</loc><lastmod>2026-12-23</lastmod></url>
@@ -151,6 +154,8 @@
 <url><loc>https://www.maintenanceiq.fr/en/guides/conveyor-belt-tracking-off-centre/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/en/guides/belt-squealing-or-slipping/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/en/guides/circuit-breaker-keeps-tripping/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://www.maintenanceiq.fr/en/guides/bearing-hot-after-greasing/</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://www.maintenanceiq.fr/en/guides/pump-mechanical-seal-leaking/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/en/methods/types-of-maintenance/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/en/methods/p-f-curve/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/en/methods/machine-criticality/</loc><lastmod>2026-12-03</lastmod></url>
@@ -161,6 +166,7 @@
 <url><loc>https://www.maintenanceiq.fr/en/methods/machine-lubrication/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/en/methods/first-level-maintenance/</loc><lastmod>2026-12-14</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/en/methods/spare-parts-management/</loc><lastmod>2026-12-21</lastmod></url>
+<url><loc>https://www.maintenanceiq.fr/en/methods/maintenance-procedure/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/cgv/</loc><lastmod>2026-11-20</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/mentions-legales/</loc><lastmod>2026-12-25</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/confidentialite/</loc><lastmod>2026-12-25</lastmod></url>

@@ -134,6 +134,8 @@ Contact : sahali.prof@gmail.com · WhatsApp +33 6 98 71 18 48
 - [Compresseur qui fait disjoncter : causes](https://www.maintenanceiq.fr/fiches/compresseur-qui-fait-disjoncter/): Le disjoncteur saute quand le compresseur démarre ? Rallonge, tête restée sous pression, condensateur, isolement : les contrôles dans l’ordre.
 - [Porte sectionnelle bloquée : que vérifier](https://www.maintenanceiq.fr/fiches/porte-sectionnelle-bloquee/): Porte de quai ou d’atelier qui ne s’ouvre plus, remonte seule ou reste de travers ? Cellules, rails, ressort, câble : quoi vérifier, quoi ne pas toucher.
 - [Pompe à chaleur en défaut : que vérifier](https://www.maintenanceiq.fr/fiches/pompe-a-chaleur-en-defaut/): PAC air/eau en défaut haute ou basse pression, qui ne chauffe plus ou givre ? Pression d’eau, filtre, unité extérieure : les contrôles dans l’ordre.
+- [Désalignement d’accouplement : signes et correction](https://www.maintenanceiq.fr/fiches/desalignement-accouplement/): Vibration axiale, roulements qui lâchent des deux côtés, élastomère en poussière : reconnaître un désalignement moteur-machine et réaligner dans l’ordre.
+- [Fuite d’eau : la trouver avec le compteur](https://www.maintenanceiq.fr/fiches/fuite-d-eau-compteur-qui-tourne/): Facture d’eau qui grimpe, compteur qui tourne robinets fermés ? La méthode pas à pas pour confirmer une fuite et la localiser avant d’appeler le plombier.
 
 ## Méthodes (FR)
 - [Types de maintenance : corrective, préventive…](https://www.maintenanceiq.fr/methodes/types-de-maintenance/): Corrective, préventive systématique, conditionnelle, prévisionnelle : définitions, avantages, limites et comment les combiner sur un petit site.
@@ -150,6 +152,7 @@ Contact : sahali.prof@gmail.com · WhatsApp +33 6 98 71 18 48
 - [Maintenance de premier niveau : mode d’emploi](https://www.maintenanceiq.fr/methodes/maintenance-de-premier-niveau/): Nettoyer, contrôler, purger, signaler : les tâches de maintenance de premier niveau confiées aux opérateurs, leurs limites et comment les organiser.
 - [Gamme de maintenance : comment la rédiger](https://www.maintenanceiq.fr/methodes/gamme-de-maintenance/): En-tête, opérations numérotées, critères d’acceptation, sécurité, retour terrain : la méthode pour écrire une gamme de maintenance qu’on suit vraiment.
 - [Budget maintenance : méthode et exemple](https://www.maintenanceiq.fr/methodes/budget-maintenance/): Préventif, pièces, contrats, correctif, imprévus : construire un budget de maintenance simple sur un petit site, avec un exemple chiffré à adapter.
+- [Gestion des interventions de maintenance](https://www.maintenanceiq.fr/methodes/gestion-des-interventions/): Demande d’intervention, priorités, bon de travail, clôture et historique : organiser simplement les interventions de maintenance sur un petit site.
 
 ## Guides (EN)
 - [Pump making a gravel noise: cavitation](https://www.maintenanceiq.fr/en/guides/pump-cavitation/): Gravel noise, vibration, falling flow: how to recognise cavitation in a centrifugal pump, what to check and what to do before it breaks.
@@ -169,6 +172,8 @@ Contact : sahali.prof@gmail.com · WhatsApp +33 6 98 71 18 48
 - [Conveyor belt mistracking: causes and adjustment](https://www.maintenanceiq.fr/en/guides/conveyor-belt-tracking-off-centre/): Belt rubbing on one side and fraying? Misaligned idlers, dirty pulley, off-centre loading, crooked splice: how to find and correct belt mistracking.
 - [Belt squealing or slipping: causes and fixes](https://www.maintenanceiq.fr/en/guides/belt-squealing-or-slipping/): Squeal at start-up, black dust, one worn edge: how to diagnose a slipping drive belt and check belt tension and pulley alignment.
 - [Circuit breaker keeps tripping: causes](https://www.maintenanceiq.fr/en/guides/circuit-breaker-keeps-tripping/): A breaker trips at the panel? How to tell an overload from a short circuit, find the faulty appliance, and know when to call an electrician.
+- [Bearing hot after greasing: too much grease?](https://www.maintenanceiq.fr/en/guides/bearing-hot-after-greasing/): Bearing heating up after a few strokes of the grease gun? Over-greasing, mixed greases, a closed relief plug: what is happening and how to grease properly.
+- [Pump mechanical seal leaking: causes](https://www.maintenanceiq.fr/en/guides/pump-mechanical-seal-leaking/): A mechanical seal should not drip continuously. Why seals leak (dry running, wear, particles, vibration), what to check, and how to avoid a breakdown.
 - [Types of maintenance: corrective, preventive, predictive](https://www.maintenanceiq.fr/en/methods/types-of-maintenance/): Corrective, time-based preventive, condition-based and predictive maintenance: definitions, pros, limits and how to combine them on a small site.
 - [The P-F curve and P-F interval explained](https://www.maintenanceiq.fr/en/methods/p-f-curve/): Point P (detectable defect), point F (failure) and the P-F interval: how this curve sets the frequency of your inspections.
 - [Machine criticality: the A, B, C grid](https://www.maintenanceiq.fr/en/methods/machine-criticality/): A simple four-criteria grid to rank your machines A, B or C and decide how often to inspect them. Worked example included.
@@ -179,6 +184,7 @@ Contact : sahali.prof@gmail.com · WhatsApp +33 6 98 71 18 48
 - [Machine lubrication: a simple method](https://www.maintenanceiq.fr/en/methods/machine-lubrication/): Greasing bearings, gearbox oil, cleanliness, intervals: how to organise lubrication on a site to prevent the most common breakdowns.
 - [First-level maintenance: a practical guide](https://www.maintenanceiq.fr/en/methods/first-level-maintenance/): Cleaning, checking, draining, reporting: the first-level maintenance tasks entrusted to operators, their limits and how to organise them.
 - [Spare parts management: a simple method](https://www.maintenanceiq.fr/en/methods/spare-parts-management/): Which spare parts to keep in stock, and how to work out the reorder point and safety stock, especially on a site far from its suppliers.
+- [How to write a maintenance procedure](https://www.maintenanceiq.fr/en/methods/maintenance-procedure/): Header, numbered steps, acceptance criteria, safety, feedback: how to write a maintenance procedure (job plan) that technicians really use.
 
 ## Calculators (EN)
 - [MTBF and MTTR calculator with availability](https://www.maintenanceiq.fr/en/calculators/mtbf-mttr-availability/): Free MTBF and MTTR calculator: enter hours, failures and downtime to get availability and the chance of a failure-free week. Formulas included.
