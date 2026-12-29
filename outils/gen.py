@@ -101,7 +101,7 @@ MAJ.update({f"/en/methods/{k}/": MAJ_DATE for k in METHOD_PLUS})
 MAJ.update({"/methodes/plan-de-maintenance-preventive/": MAJ_DATE, "/methodes/mtbf-mttr-disponibilite/": MAJ_DATE, "/en/": MAJ_DATE, "/calculateurs/": MAJ_DATE, "/calculateurs/desequilibre-tension/": MAJ_DATE, "/": MAJ_DATE})
 MAJ.update({f"/calculateurs/{s}/": "2026-12-27" for s in [c["slug"] for c in CALCS_PLUS] + list(COMPLEMENTS)})
 MAJ.update({f"/fiches/{s}/": "2026-12-27" for s in OUTILS_FICHES})
-MAJ.update({u: "2026-12-29" for u in ("/qcm-habilitation-electrique/", "/habilitation-electrique/")})
+MAJ.update({u: "2026-12-29" for u in ("/qcm-habilitation-electrique/", "/habilitation-electrique/", "/habilitation-electrique/bs/")})
 MAJ.update({u: "2026-12-27" for u in ("/", "/calculateurs/", "/habilitation-electrique/br/")})
 def maj(path, d=None): return max(MAJ.get(path, TODAY), d or TODAY, TODAY)
 RESEAUX = ["https://www.youtube.com/@ateliercalibre", "https://www.tiktok.com/@yapas398", "https://www.threads.com/@ghos.t01000"]
