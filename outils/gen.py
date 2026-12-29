@@ -101,7 +101,8 @@ MAJ.update({f"/en/methods/{k}/": MAJ_DATE for k in METHOD_PLUS})
 MAJ.update({"/methodes/plan-de-maintenance-preventive/": MAJ_DATE, "/methodes/mtbf-mttr-disponibilite/": MAJ_DATE, "/en/": MAJ_DATE, "/calculateurs/": MAJ_DATE, "/calculateurs/desequilibre-tension/": MAJ_DATE, "/": MAJ_DATE})
 MAJ.update({f"/calculateurs/{s}/": "2026-12-27" for s in [c["slug"] for c in CALCS_PLUS] + list(COMPLEMENTS)})
 MAJ.update({f"/fiches/{s}/": "2026-12-27" for s in OUTILS_FICHES})
-MAJ.update({u: "2026-12-27" for u in ("/", "/calculateurs/", "/qcm-habilitation-electrique/", "/habilitation-electrique/br/")})
+MAJ.update({u: "2026-12-29" for u in ("/qcm-habilitation-electrique/", "/habilitation-electrique/")})
+MAJ.update({u: "2026-12-27" for u in ("/", "/calculateurs/", "/habilitation-electrique/br/")})
 def maj(path, d=None): return max(MAJ.get(path, TODAY), d or TODAY, TODAY)
 RESEAUX = ["https://www.youtube.com/@ateliercalibre", "https://www.tiktok.com/@yapas398", "https://www.threads.com/@ghos.t01000"]
 def typo(h):
@@ -970,6 +971,9 @@ PLUS_HAB = {"br": """<p><a class="btn" href="#quiz">Passer le test BR (8 questio
 <h2>Une intervention BR, dans l’ordre</h2>
 <ol><li>Lire le schéma, repérer le départ et prévenir l’exploitant.</li><li>Rechercher la panne et mesurer, avec les équipements de protection et l’outillage isolant.</li><li>Consigner pour son propre compte : séparer, condamner, identifier, vérifier l’absence de tension.</li><li>Remplacer ou réparer hors tension.</li><li>Déconsigner, essayer, puis rendre la machine à l’exploitant.</li></ol>
 """}
+HQ_URL = "https://habiliquiz.pages.dev/"
+HQ_PHRASE = f'<a href="{HQ_URL}">HabiliQuiz, l’appli de révision du même auteur</a> (une partie est gratuite).'
+HQ_CARTE = f'''<div class="card noprint" id="hq"><strong>Continuer à réviser avec HabiliQuiz</strong><p>L’appli du même auteur, sur téléphone : 347 questions corrigées, des examens blancs de 20 minutes, 8 mises en situation et la liste de vos erreurs à revoir.</p><p>Une partie est gratuite. Le pack complet coûte 9,99 €, à payer une seule fois.</p><a class="btn" href="{HQ_URL}">Essayer gratuitement</a></div>'''
 def _hab():
     import html as H
     SLUG_OF = {"B0":"b0","B0 Chargé de chantier":"b0","H0":"h0","H0V":"h0v","BF-HF":"bf-hf","B1":"b1","B1V":"b1v","B2":"b2","B2V":"b2v","B2V Essai":"b2v-essai",
@@ -992,12 +996,12 @@ def _hab():
         if x["groupe"] not in _gs: _gs.append(x["groupe"])
     PAR_GROUPE = "<ul>" + "".join("<li><strong>" + g + " :</strong> " + " · ".join(f'<a href="/habilitation-electrique/{x["slug"]}/">{SHORT(x)}</a>' for x in SYMBOLES if x["groupe"] == g) + "</li>" for g in _gs) + "</ul>"
     body = f"""<p class="muted"><a href="/">Accueil</a> › <a href="/methodes/">Méthodes</a> › Habilitations électriques</p>
-<h1>Habilitation électrique : tous les symboles expliqués, par thème</h1>
-<p>B0, H0V, B1V, B2V, BR, BS, BC, BE Manœuvre, BP, BF-HF, B1L… Chaque symbole dit précisément ce qu’une personne a le droit de faire sur ou près d’une installation électrique. Voici la liste complète, rangée par thème, puis un questionnaire de 12 questions avec les réponses pour vérifier que tout est clair.</p>
+<h1>Habilitation électrique : tous les niveaux et symboles expliqués</h1>
+<p>B0, H0V, B1V, B2V, BR, BS, BC, BE Manœuvre, BP, BF-HF, B1L… Ce qu’on appelle souvent les « niveaux » d’habilitation électrique, la norme les appelle des symboles. Chacun dit précisément ce qu’une personne a le droit de faire sur ou près d’une installation électrique. Voici la liste complète, en tableaux rangés par thème, puis un questionnaire de 12 questions avec les réponses pour vérifier que tout est clair.</p>
 <div class="card"><strong>Rappel essentiel.</strong> L’habilitation n’est pas un diplôme : c’est l’<strong>employeur</strong> qui la délivre par écrit, après une formation adaptée et un avis favorable. Elle ne vaut que pour les opérations inscrites sur le titre, et se recycle en général tous les 3 ans.</div>
 <h2>Comment lire un symbole</h2><ul>{lect}</ul>
 <p>Exemple : <strong>B2V Essai</strong> = basse tension (B), chargé de travaux (2), au voisinage (V), autorisé à faire des essais (attribut).</p>
-<div class="card"><strong>Examen blanc :</strong> <a href="/qcm-habilitation-electrique/">QCM habilitation électrique gratuit, questions tirées au hasard, score et correction PDF</a>.</div>
+<div class="card"><strong>Examen blanc :</strong> <a href="/qcm-habilitation-electrique/">QCM habilitation électrique gratuit, questions tirées au hasard, score et correction PDF</a>.<br>Pour vous entraîner sur la durée : {HQ_PHRASE}</div>
 <h2>Une page par symbole</h2>{PAR_GROUPE}
 <h2>Sommaire par thème</h2><ul>{toc}<li><a href="#quiz">Questionnaire avec réponses</a></li></ul>
 {secs}
@@ -1015,8 +1019,8 @@ def _hab():
 <p class="muted">Page d’information. Seuls la norme NF C 18-510 (et NF C 18-550 pour les véhicules), votre formation et le titre délivré par votre employeur font foi. Sources : INRS (brochure ED 6127 et dossier Risques électriques).</p>
 <h2>Pour aller plus loin</h2><ul><li><a href="/methodes/">Les méthodes de maintenance</a></li><li><a href="/fiches/armoire-electrique-connexion-qui-chauffe/">Armoire électrique : connexion qui chauffe</a></li><li><a href="/calculateurs/intensite-moteur-triphase/">Calculer l’intensité d’un moteur triphasé</a></li><li><a href="/glossaire/">Glossaire</a></li></ul>"""
     url = SITE + "/habilitation-electrique/"
-    ld = [ORG, {"@type": "TechArticle", "headline": "Habilitation électrique : tous les symboles expliqués, par thème", "url": url, "inLanguage": "fr",
-                "author": {"@type": "Person", "name": "Abourare Sahali"}, "publisher": {"@id": SITE + "/#org"}, "datePublished": "2026-11-24", "dateModified": "2026-11-24", "image": SITE + "/og-image.png"},
+    ld = [ORG, {"@type": "TechArticle", "headline": "Habilitation électrique : tous les niveaux et symboles expliqués", "url": url, "inLanguage": "fr",
+                "author": {"@type": "Person", "name": "Abourare Sahali"}, "publisher": {"@id": SITE + "/#org"}, "datePublished": "2026-11-24", "dateModified": "2026-12-29", "image": SITE + "/og-image.png"},
           {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
           crumbs([("Accueil", "/"), ("Méthodes", "/methodes/"), ("Habilitations électriques", "/habilitation-electrique/")])]
 
@@ -1051,8 +1055,8 @@ def _hab():
               crumbs([("Accueil", "/"), ("Habilitations électriques", "/habilitation-electrique/"), (short, u)])]
         _t = "Habilitation électrique BR : rôle, formation, test corrigé" if x["slug"] == "br" else "Habilitation travaux sous tension (T, N) : rôle, quiz" if x["slug"] == "travaux-sous-tension" else f"Habilitation électrique {SHORT(x)} : rôle, formation, quiz"
         page(u, f"{_t} — MaintenanceIQ", META_HAB.get(x["slug"]) or meta_courte(x["resume"], " Quiz corrigé."), sb, sld, og_type="article")
-    page("/habilitation-electrique/", "Habilitation électrique : tous les symboles par thème + quiz — MaintenanceIQ",
-         "Tous les symboles d’habilitation électrique NF C 18-510 et NF C 18-550 rangés par thème, avec un questionnaire de 12 questions et les réponses.", body, ld, og_type="article")
+    page("/habilitation-electrique/", "Habilitation électrique : tous les niveaux, tableau et quiz — MaintenanceIQ",
+         "Les niveaux d’habilitation électrique expliqués : B0, BS, BR, BC, B1V, B2V, H0V… Tableau des symboles, métiers concernés et quiz corrigé.", body, ld, og_type="article")
 _hab()
 
 # ---------- QCM / examen blanc habilitation électrique ----------
@@ -1089,13 +1093,13 @@ var txt="J’ai eu "+ok+"/"+n+" au QCM habilitation électrique de MaintenanceIQ
 $("qcm-res").innerHTML='<div class="card"><p style="font-size:28px;margin:0"><strong>'+ok+" / "+n+"</strong> ("+p+" %)</p><p>"+m+'</p><p class="muted">Temps : '+Math.floor(s/60)+" min "+("0"+s%60).slice(-2)+' s · Objectif conseillé : 80 %</p>'+
 '<p class="noprint"><button class="btn" type="button" onclick="window.print()" style="border:0;cursor:pointer;font-size:17px">Imprimer ou enregistrer le corrigé en PDF</button></p>'+
 '<p class="noprint"><strong>Défiez vos collègues :</strong> <a href="https://wa.me/?text='+e+'" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://www.linkedin.com/sharing/share-offsite/?url='+u+'" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.facebook.com/sharer/sharer.php?u='+u+'" target="_blank" rel="noopener">Facebook</a></p>'+
-'<p class="noprint"><button class="btn" type="button" id="qagain" style="border:0;cursor:pointer;font-size:17px;background:var(--ink)">Refaire un examen</button></p></div><h2>Correction détaillée</h2><ol class="corr">'+c+"</ol>";
+'<p class="noprint"><button class="btn" type="button" id="qagain" style="border:0;cursor:pointer;font-size:17px;background:var(--ink)">Refaire un examen</button></p></div>HQCARTE<h2>Correction détaillée</h2><ol class="corr">'+c+"</ol>";
 $("qcm-run").hidden=true;$("qcm-res").hidden=false;$("qagain").onclick=function(){$("qcm-res").hidden=true;$("qcm-setup").hidden=false;window.scrollTo(0,0)};
 try{var h=JSON.parse(localStorage.getItem("miq_qcm")||"[]");h.push({d:Date.now(),s:ok,n:n});localStorage.setItem("miq_qcm",JSON.stringify(h.slice(-20)))}catch(_){}
 window.scrollTo(0,$("qcm-res").offsetTop-20)};
 try{var h=JSON.parse(localStorage.getItem("miq_qcm")||"[]");if(h.length){var l=h[h.length-1];$("qcm-setup").insertAdjacentHTML("beforeend",'<p class="muted" style="margin:0">Votre dernier score sur cet appareil : '+l.s+" / "+l.n+" ("+h.length+" essai"+(h.length>1?"s":"")+").</p>")}}catch(_){}
 })()</script>'''
-    app = app.replace("OPTS", opts).replace("BANK", json.dumps(bank, ensure_ascii=False)).replace("SYMS", json.dumps(SYM_NAME, ensure_ascii=False))
+    app = app.replace("HQCARTE", typo(HQ_CARTE)).replace("OPTS", opts).replace("BANK", json.dumps(bank, ensure_ascii=False)).replace("SYMS", json.dumps(SYM_NAME, ensure_ascii=False))
     liens = " · ".join(f'<a href="/habilitation-electrique/{x["slug"]}/#quiz">Test {SHORT(x)}</a>' for x in SYMBOLES)
     body = f"""<p class="muted noprint"><a href="/">Accueil</a> › <a href="/habilitation-electrique/">Habilitations électriques</a> › QCM</p>
 <h1>QCM et test d’habilitation électrique gratuits, corrigés</h1>
@@ -1107,7 +1111,7 @@ try{var h=JSON.parse(localStorage.getItem("miq_qcm")||"[]");if(h.length){var l=h
 <h3>Ce QCM délivre-t-il une habilitation ?</h3><p>Non. C’est un entraînement gratuit. L’habilitation est délivrée par l’employeur après une formation par un organisme.</p>
 <h3>Quel score viser ?</h3><p>Visez au moins 80 % avant une formation ou un recyclage, et relisez chaque erreur dans la correction.</p>
 <h3>Mes réponses sont-elles envoyées quelque part ?</h3><p>Non. Le QCM fonctionne sur votre téléphone ; seul votre dernier score est gardé sur cet appareil.</p>
-<div class="card">Formateur, organisme ou entreprise ? <a href="/qcm-habilitation-electrique/integrer/">Intégrez ce QCM gratuitement sur votre site</a>.</div></div>"""
+<div class="card">Formateur, organisme ou entreprise ? <a href="/qcm-habilitation-electrique/integrer/">Intégrez ce QCM gratuitement sur votre site</a>, ou voyez <a href="{HQ_URL}pro/">la licence HabiliQuiz pour 25 personnes</a>.</div></div>"""
     url = SITE + "/qcm-habilitation-electrique/"
     faq = [("Ce QCM délivre-t-il une habilitation ?", "Non. C’est un entraînement gratuit. L’habilitation est délivrée par l’employeur après une formation par un organisme."),
            ("Quel score viser ?", "Visez au moins 80 % avant une formation ou un recyclage, et relisez chaque erreur dans la correction."),
@@ -1123,7 +1127,7 @@ try{var h=JSON.parse(localStorage.getItem("miq_qcm")||"[]");if(h.length){var l=h
     emb = f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>QCM habilitation électrique — MaintenanceIQ</title><link rel="canonical" href="{url}"><link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/pages.css">
 <style>body{{margin:0;padding:12px;background:var(--bg,#fff)}}</style></head><body><main class="wrap">
-<p><strong>QCM habilitation électrique</strong> · {len(bank)} questions corrigées</p>{app}
+<p><strong>QCM habilitation électrique</strong> · {len(bank)} questions corrigées</p>{app.replace(typo(HQ_CARTE), "")}
 <p class="muted" style="text-align:center">QCM gratuit proposé par <a href="{url}" target="_blank" rel="noopener">MaintenanceIQ, QCM habilitation électrique</a></p></main></body></html>"""
     os.makedirs(os.path.join(ROOT, "embed/qcm-habilitation-electrique"), exist_ok=True)
     open(os.path.join(ROOT, "embed/qcm-habilitation-electrique/index.html"), "w").write(emb)
@@ -1374,7 +1378,7 @@ L = ["# MaintenanceIQ", "",
  "- [Accueil, diagnostic gratuit et offres](https://www.maintenanceiq.fr/)", "- [Trouver ma panne : assistant de diagnostic guidé](https://www.maintenanceiq.fr/trouver-ma-panne/)", "- [Guide « Diagnostiquer avant la panne » (PDF, 29 €)](https://www.maintenanceiq.fr/guide-diagnostiquer-avant-la-panne/)", "- [Fiches terrain](https://www.maintenanceiq.fr/fiches/)", "- [Méthodes de maintenance](https://www.maintenanceiq.fr/methodes/)",
  "- [Calculateur du coût d'une panne](https://www.maintenanceiq.fr/calculateur-cout-panne/)", "- [Glossaire](https://www.maintenanceiq.fr/glossaire/)", "- [À propos](https://www.maintenanceiq.fr/a-propos/)", "",
  "## English", "- [Home and plans](https://www.maintenanceiq.fr/en/)", "- [Troubleshooting guides](https://www.maintenanceiq.fr/en/guides/)", "- [Maintenance methods](https://www.maintenanceiq.fr/en/methods/)", "- [Downtime cost calculator](https://www.maintenanceiq.fr/en/downtime-cost-calculator/)", "- [About](https://www.maintenanceiq.fr/en/about/)", ""]
-L += ["## Habilitations électriques (FR)", f"- [Tous les symboles d'habilitation électrique par thème, avec quiz]({SITE}/habilitation-electrique/)", f"- [QCM habilitation électrique gratuit, examen blanc corrigé]({SITE}/qcm-habilitation-electrique/)"] + [f"- [{H1(x)}]({SITE}/habilitation-electrique/{x['slug']}/): {x['resume']}" for x in SYMBOLES] + [""]
+L += ["## Habilitations électriques (FR)", f"- [Tous les niveaux et symboles d'habilitation électrique, avec quiz]({SITE}/habilitation-electrique/)", f"- [QCM habilitation électrique gratuit, examen blanc corrigé]({SITE}/qcm-habilitation-electrique/)"] + [f"- [{H1(x)}]({SITE}/habilitation-electrique/{x['slug']}/): {x['resume']}" for x in SYMBOLES] + [""]
 L += ["## Outils gratuits (FR)"] + [f"- [{c['title']}]({SITE}/calculateurs/{c['slug']}/): {c['desc']}" for c in CALCS] + [f"- [{m['title']}]({SITE}/modeles/{m['slug']}/): {m['desc']}" for m in MODELES] + [""]
 L += ["## Fiches terrain (FR)"] + [f"- [{f['title']}]({SITE}/fiches/{f['slug']}/): {f['desc']}" for f in FICHES] + [""]
 L += ["## Méthodes (FR)"] + [f"- [{m['title']}]({SITE}/methodes/{m['slug']}/): {m['desc']}" for m in METHODES] + [""]
