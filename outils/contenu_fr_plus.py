@@ -189,7 +189,7 @@ dict(slug="tpm-et-trs", niveau="Avancé",
  sections=[
   ("La maintenance autonome","<p>Les opérateurs prennent en charge les gestes de base : nettoyage qui sert d’inspection, serrage, graissage simple, signalement des anomalies. La maintenance se concentre sur les interventions techniques et l’amélioration.</p>"),
   ("Les grandes pertes","<p>On cherche à supprimer les pertes : pannes, réglages et changements de série, micro-arrêts, ralentissements, défauts de qualité et rebuts, pertes au démarrage.</p>"),
-  ("Le TRS","<p><strong>TRS = disponibilité × performance × qualité</strong>. Exemple d’illustration : une ligne disponible 90 % du temps prévu, qui tourne à 85 % de sa cadence nominale et produit 98 % de pièces bonnes : TRS = 0,90 × 0,85 × 0,98 ≈ 75 %.</p>")],
+  ("Le TRS","<p><strong>TRS = disponibilité × performance × qualité</strong>. Exemple d’illustration : une ligne disponible 90 % du temps prévu, qui tourne à 85 % de sa cadence nominale et produit 98 % de pièces bonnes : TRS = 0,90 × 0,85 × 0,98 ≈ 75 %.</p><p>Pour faire le calcul avec vos propres chiffres et voir où part le temps : <a href=\"/calculateurs/trs-oee/\">calculateur de TRS gratuit</a>.</p>")],
  faq=[("La TPM convient-elle à un petit site ?","Oui, sous une forme simple : une routine de nettoyage-inspection par les opérateurs et un signalement systématique des anomalies apportent déjà beaucoup."),("Quelle différence entre TRS et disponibilité ?","La disponibilité ne mesure que le temps de marche ; le TRS ajoute la vitesse réelle et la qualité produite.")],
  fiches=["courroie-qui-siffle-ou-patine","ventilateur-qui-vibre"]),
 dict(slug="gestion-des-pieces-de-rechange", niveau="Intermédiaire",

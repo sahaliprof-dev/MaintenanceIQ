@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://www.maintenanceiq.fr/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://www.maintenanceiq.fr/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/fiches/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/fiches/cavitation-pompe/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/fiches/pompe-garniture-mecanique-fuit/</loc><lastmod>2026-12-03</lastmod></url>
@@ -72,7 +72,7 @@
 <url><loc>https://www.maintenanceiq.fr/methodes/amdec/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/methodes/analyse-des-causes-racines/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/methodes/plan-de-maintenance-preventive/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://www.maintenanceiq.fr/methodes/tpm-et-trs/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://www.maintenanceiq.fr/methodes/tpm-et-trs/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/methodes/gestion-des-pieces-de-rechange/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/methodes/consignation-securite-des-interventions/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/methodes/lubrification-des-machines/</loc><lastmod>2026-12-03</lastmod></url>
@@ -85,7 +85,7 @@
 <url><loc>https://www.maintenanceiq.fr/calculateur-cout-panne/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/glossaire/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/a-propos/</loc><lastmod>2026-11-24</lastmod></url>
-<url><loc>https://www.maintenanceiq.fr/calculateurs/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://www.maintenanceiq.fr/calculateurs/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/carnet-idees/</loc><lastmod>2026-11-24</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/habilitation-electrique/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/qcm-habilitation-electrique/</loc><lastmod>2026-12-29</lastmod></url>
@@ -131,6 +131,7 @@
 <url><loc>https://www.maintenanceiq.fr/calculateurs/couplage-etoile-triangle/</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/calculateurs/section-cable/</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/calculateurs/domaines-de-tension/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://www.maintenanceiq.fr/calculateurs/trs-oee/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/modeles/fiche-intervention/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/en/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/en/guides/</loc><lastmod>2026-12-28</lastmod></url>
