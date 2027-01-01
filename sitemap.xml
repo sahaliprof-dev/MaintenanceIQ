@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://www.maintenanceiq.fr/</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://www.maintenanceiq.fr/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/fiches/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/fiches/cavitation-pompe/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/fiches/pompe-garniture-mecanique-fuit/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://www.maintenanceiq.fr/fiches/roulement-qui-siffle-ou-gronde/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://www.maintenanceiq.fr/fiches/roulement-qui-siffle-ou-gronde/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/fiches/moteur-electrique-qui-chauffe/</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/fiches/moteur-qui-disjoncte/</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/fiches/groupe-electrogene-ne-demarre-pas/</loc><lastmod>2026-12-03</lastmod></url>
@@ -35,7 +35,7 @@
 <url><loc>https://www.maintenanceiq.fr/fiches/convoyeur-bande-qui-deporte/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/fiches/chaine-de-transmission-qui-saute/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/fiches/accouplement-qui-claque/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://www.maintenanceiq.fr/fiches/roulement-qui-chauffe-apres-graissage/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://www.maintenanceiq.fr/fiches/roulement-qui-chauffe-apres-graissage/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/fiches/reducteur-qui-fuit/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/fiches/reducteur-bruyant/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/fiches/pompe-hydraulique-bruyante/</loc><lastmod>2026-12-03</lastmod></url>
@@ -75,7 +75,7 @@
 <url><loc>https://www.maintenanceiq.fr/methodes/tpm-et-trs/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/methodes/gestion-des-pieces-de-rechange/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/methodes/consignation-securite-des-interventions/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://www.maintenanceiq.fr/methodes/lubrification-des-machines/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://www.maintenanceiq.fr/methodes/lubrification-des-machines/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/methodes/maintenance-de-premier-niveau/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/methodes/gamme-de-maintenance/</loc><lastmod>2026-12-14</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/methodes/budget-maintenance/</loc><lastmod>2026-12-21</lastmod></url>
@@ -85,7 +85,7 @@
 <url><loc>https://www.maintenanceiq.fr/calculateur-cout-panne/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/glossaire/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/a-propos/</loc><lastmod>2026-11-24</lastmod></url>
-<url><loc>https://www.maintenanceiq.fr/calculateurs/</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://www.maintenanceiq.fr/calculateurs/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/carnet-idees/</loc><lastmod>2026-11-24</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/habilitation-electrique/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/qcm-habilitation-electrique/</loc><lastmod>2026-12-29</lastmod></url>
@@ -132,6 +132,7 @@
 <url><loc>https://www.maintenanceiq.fr/calculateurs/section-cable/</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/calculateurs/domaines-de-tension/</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/calculateurs/trs-oee/</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://www.maintenanceiq.fr/calculateurs/duree-de-vie-roulement/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/modeles/fiche-intervention/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/en/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/en/guides/</loc><lastmod>2026-12-28</lastmod></url>
@@ -171,11 +172,12 @@
 <url><loc>https://www.maintenanceiq.fr/cgv/</loc><lastmod>2026-11-20</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/mentions-legales/</loc><lastmod>2026-12-25</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/confidentialite/</loc><lastmod>2026-12-25</lastmod></url>
-<url><loc>https://www.maintenanceiq.fr/en/calculators/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://www.maintenanceiq.fr/en/calculators/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/en/calculators/mtbf-mttr-availability/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/en/calculators/motor-full-load-current/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/en/calculators/voltage-unbalance/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/en/calculators/bearing-grease-quantity/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/en/calculators/fmea-rpn/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://www.maintenanceiq.fr/en/calculators/pressure-converter/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://www.maintenanceiq.fr/en/calculators/bearing-life-l10/</loc><lastmod>2027-01-01</lastmod></url>
 </urlset>

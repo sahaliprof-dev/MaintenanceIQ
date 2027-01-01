@@ -104,6 +104,7 @@ MAJ.update({f"/fiches/{s}/": "2026-12-27" for s in OUTILS_FICHES})
 MAJ.update({u: "2026-12-29" for u in ("/qcm-habilitation-electrique/", "/habilitation-electrique/", "/habilitation-electrique/bs/")})
 MAJ.update({u: "2026-12-27" for u in ("/", "/calculateurs/", "/habilitation-electrique/br/")})
 MAJ.update({u: "2026-12-30" for u in ("/calculateurs/trs-oee/", "/methodes/tpm-et-trs/", "/calculateurs/", "/")})
+MAJ.update({u: "2027-01-01" for u in ("/calculateurs/duree-de-vie-roulement/", "/en/calculators/bearing-life-l10/", "/en/calculators/", "/fiches/roulement-qui-siffle-ou-gronde/", "/fiches/roulement-qui-chauffe-apres-graissage/", "/methodes/lubrification-des-machines/", "/calculateurs/", "/")})
 def maj(path, d=None): return max(MAJ.get(path, TODAY), d or TODAY, TODAY)
 RESEAUX = ["https://www.youtube.com/@ateliercalibre", "https://www.tiktok.com/@yapas398", "https://www.threads.com/@ghos.t01000"]
 def typo(h):
